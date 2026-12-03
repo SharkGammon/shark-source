@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Analysis - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><span class="current" lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/05-analysis.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/05-analysis.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/05-analysis.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/05-analysis.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/05-analysis.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Help contents">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contents</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Getting started</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>The match screen</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Playing the cube</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html" class="current"><span class="num">6.</span>Analysis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Move marks</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR and playing levels</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>The bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Files</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Keyboard shortcuts</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossary</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career and Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ and What's new</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Analysis</h1>
+<p class="lead">Let SHARK check every move of a match, and learn how to read the result.</p>
+
+<h2 id="what">What analysis does</h2>
+<p>Analysis looks at every decision in a match: each checker play and each cube action. For every decision, SHARK works out which choice was best. Then it compares the choice that was made.</p>
+<p>The result is shown as <a href="07-move-marks.html">marks</a> next to the moves, as a <a href="#card">card</a> for each move, and as a <a href="06-game-review.html">Game Review</a> for the whole match.</p>
+<p>Analysis has one number at its heart: <strong>equity</strong>. Equity is SHARK's score for a position or a move. A higher number is better for you. The <em>difference</em> between the best move and the move you played is the equity you lost. A small loss is a small mistake. A big loss is a blunder.</p>
+
+<h2 id="start">How to analyze a match</h2>
+<h3>Automatically after a match</h3>
+<p>On the Play screen, switch on <span class="ui">Analyze after match</span>. When a match ends, SHARK analyzes it and opens the Game Review. This uses the level you chose in <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>.</p>
+
+<h3>A saved match</h3>
+<ol>
+  <li>On the start screen, click <span class="ui">Analyze</span>. Choose a match file.</li>
+  <li>The match opens in the <a href="02-match-screen.html#after">review layout</a>.</li>
+  <li>Click the <span class="btn primary">Analyze</span> button above the board.</li>
+  <li>SHARK analyzes the whole match. Then the Game Review opens by itself.</li>
+</ol>
+<p>The <span class="ui">Analyze</span> button uses the level that is set in <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. A long match at a deep level can take a while. Use the <a href="#stop">Stop button</a> if you want to interrupt it.</p>
+<p>Marks appear in the list of moves only after the match has been analyzed.</p>
+
+<h2 id="layout">The review layout</h2>
+<p>When you open a match or when a match ends, the screen looks like this:</p>
+<ul>
+  <li>The bar at the top left has <span class="ui">Home</span>, <span class="ui">Settings</span> and <span class="ui">Files</span>. The <span class="ui">Files</span> menu has <span class="ui">Open...</span>, <span class="ui">Save...</span> and <span class="ui">Export...</span>.</li>
+  <li>Above the board are two buttons: <span class="btn primary">Analyze</span> and <span class="btn">Game Review</span>. <span class="ui">Game Review</span> opens the <a href="06-game-review.html">review window</a>.</li>
+  <li>The right panel shows the list of moves and the analysis card.</li>
+  <li>The buttons at the top right are <span class="ui">More</span>, <span class="ui">Panel</span> and <span class="ui">Stop</span>.</li>
+</ul>
+
+<h3 id="more">The More menu</h3>
+<table>
+  <tr><th>Entry</th><th>What it does</th></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Lets you change the position on the board by hand.</td></tr>
+  <tr><td><span class="ui">Direction: play clockwise</span></td><td>Shows the board the other way round, so the checkers travel the other direction.</td></tr>
+  <tr><td><span class="ui">End game</span></td><td>Lets the computer play both sides until the game is over. It is not a resignation.</td></tr>
+  <tr><td><span class="ui">Copy position</span></td><td>A list: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> and <span class="ui">Position as text</span>. Each one copies the position to the clipboard so you can paste it somewhere else. You need a position from a game: click a move first.</td></tr>
+  <tr><td><span class="ui">Paste position</span></td><td>Pastes a position that you copied before.</td></tr>
+</table>
+
+<h3 id="panel">The Panel button</h3>
+<p><span class="ui">Panel</span> hides or shows the right panel. When the panel is hidden, the board gets more room.</p>
+
+<h3 id="stop">The Stop button</h3>
+<p><span class="ui">Stop</span> is at the top right, next to <span class="ui">Panel</span>. It interrupts the process that is running now. It is red while SHARK is working and gray when nothing is running.</p>
+
+<h2 id="card">The analysis card</h2>
+<p>Click a move in the list. The card at the bottom of the right panel shows what SHARK thinks about it.</p>
+
+<h3>The top of the card</h3>
+<ul>
+  <li>The two dice of the roll, the higher die first, for example <span class="die">6</span> <span class="die">5</span>.</li>
+  <li>If the roll was notably lucky or unlucky, a <a href="07-move-marks.html#luck">luck tag</a> and a small number.</li>
+  <li>If the roll was picked by <a href="04-shark-bite.html#analysis-card">Shark Bite</a>, a dark blue <span class="tag tag-sharkbite">Shark Bite</span> tag and a small box with a number, for example <span class="die rank">2</span>, instead of the luck tag.</li>
+  <li><em>Moved</em> and the move that was played, at the right.</li>
+  <li>Under it, the <a href="07-move-marks.html">tags</a> for the move: for example <span class="tag tag-best">Best move</span> or <span class="tag tag-blunder">Blunder</span>. If the cube decision was wrong, there is also a tag such as <em>Cube: mistake</em>.</li>
+</ul>
+
+<h3>The list of candidate moves</h3>
+<p>Under the header is a list of the moves SHARK likes best. Each row has:</p>
+<ul>
+  <li>A rank number: 1 is the best move.</li>
+  <li>The move, in bold.</li>
+  <li>On the right, a number. For the best move this is its equity. For every other move it is the loss compared with the best move, in brackets, for example (-0.075).</li>
+  <li>A <a href="07-move-marks.html">mark</a> that shows how that move would be rated.</li>
+  <li>Your chances: the chance to win, and in brackets the chance to win a gammon (<strong>G</strong>) and a backgammon (<strong>B</strong>).</li>
+</ul>
+<p>The move you played has a ring around its rank number and a pale blue background. The row you clicked is dark blue.</p>
+<p>By default the card shows the top 3 moves. The move you played is always shown as well. To show more moves, change <span class="ui">Moves shown in the analysis card</span> in <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. You can choose 3, 5, 10 or All.</p>
+
+<h3>The tabs and the level button</h3>
+<p>At the bottom of the card:</p>
+<ul>
+  <li>The tab <span class="ui">Checker</span> shows the analysis of the checker play.</li>
+  <li>The tab <span class="ui">Cube</span> shows the analysis of the cube decision. It appears when there is a cube decision to show. See <a href="03-playing-the-cube.html#review">Playing the cube</a>.</li>
+  <li>The button at the right end of the tab strip, for example <span class="ui">2-ply</span>, tells you which level analyzed this move. Click it to open a menu. Choose a level, and SHARK analyzes this one move again at that level. The menu also has <span class="ui">Rollout</span>. A rollout plays the position out many times with random dice. It takes much longer, and it is the most careful check you can ask for.</li>
+</ul>
+
+<h2 id="levels">Analysis levels</h2>
+<p>The analysis level decides how deeply SHARK thinks about each move. A stronger level is slower. But even the fast levels, from 2-ply upward, give a very strong analysis. You do not need the slowest level to get a reliable result.</p>
+<p>You choose the level in <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> &gt; <span class="ui">Analysis level</span>. The levels in the list are, from fastest to deepest:</p>
+<p><strong>0-ply, 1-ply, 2-ply, Instinct, Pulse, Wave, 3-ply, Deep, Fathom, Apex, 4-ply</strong></p>
+<p>The standard choice is 2-ply. The button <span class="ui">Advanced...</span> next to the level lets you set checker play and cube decisions separately.</p>
+
+<h3>The six SHARK levels</h3>
+<p>Instinct, Pulse, Wave, Deep, Fathom and Apex are SHARK's own levels. They do not look deeply at every move. They take a fast first look at each move. They look deeper only where it matters. This gives results close to a deep analysis in much less time.</p>
+<table>
+  <tr><th>Level</th><th>How it works</th></tr>
+  <tr><td><span class="ui">Instinct</span></td><td>A quick look at every move. A second, deeper look only when the first look finds a bigger error.</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td>A second look whenever the first look finds any error.</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td>Like Pulse. It also takes a second look when another move is close to the best one. Its results are very close to 3-ply.</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td>Looks deeper in steps. It goes to a deeper level only when the shallower look is not sure. Its results are closer to 4-ply than 3-ply is.</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td>Like Deep, but it goes to the deepest look more often.</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td>The most careful SHARK level. It goes to the deepest look whenever the two best moves are close.</td></tr>
+</table>
+<p>Cube decisions: Instinct, Pulse and Wave check them with a 2-ply look. Deep, Fathom and Apex look at cube decisions more closely.</p>
+
+<h3 id="times">How long does it take?</h3>
+<p>Here is an example. We analyzed one 7-point match of 5 games and 205 moves, one level after the other. Both checker plays and cube decisions were analyzed.</p>
+<table>
+  <tr><th>Level</th><th class="num">Time in seconds</th></tr>
+  <tr><td><span class="ui">2-ply</span></td><td class="num">1.2</td></tr>
+  <tr><td><span class="ui">Instinct</span></td><td class="num">2.9</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td class="num">4.2</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td class="num">5.3</td></tr>
+  <tr><td><span class="ui">3-ply</span></td><td class="num">8.5</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td class="num">17.5</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td class="num">38.2</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td class="num">84.7</td></tr>
+  <tr><td><span class="ui">4-ply</span></td><td class="num">155.2</td></tr>
+</table>
+<p>The times depend on your computer and on how the match was played. The SHARK levels take a second look at moves that look like mistakes. So a match with more mistakes needs more second looks and takes longer. Your times will be different.</p>
+<p class="small">The test used a computer with an AMD Ryzen 5 5600 processor (6 cores, 12 threads), all 12 threads, and luck analysis switched off. The times include about half a second to start the program and load the match.</p>
+
+<h3>Which level should I use?</h3>
+<ul>
+  <li><strong>0-ply and 1-ply:</strong> the fastest, but rough. Use them for a very quick look only.</li>
+  <li><strong>2-ply:</strong> the standard choice. Fast, and already a very strong analysis.</li>
+  <li><strong>Instinct, Pulse or Wave:</strong> a little slower than 2-ply and more careful. Wave comes very close to 3-ply.</li>
+  <li><strong>3-ply:</strong> when you want a deeper look at every move.</li>
+  <li><strong>Deep, Fathom, Apex or 4-ply:</strong> the most careful analysis. Use them when you can wait.</li>
+</ul>
+<p>SHARK levels are for analysis. When you play against the computer, you choose 0-ply to 4-ply.</p>
+
+<h2 id="settings">Other analysis settings</h2>
+<p>These are on the same page, <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>:</p>
+<ul>
+  <li><span class="ui">Rollout</span>: how many trials a rollout uses. The <span class="ui">Advanced...</span> button opens more rollout settings.</li>
+  <li><span class="ui">Moves shown in the analysis card</span>: 3, 5, 10 or All.</li>
+  <li><span class="ui">Mistake thresholds (equity loss)</span>: how big a loss must be to count as a <em>Minor mistake</em>, a <em>Mistake</em> or a <em>Blunder</em>. See <a href="07-move-marks.html#limits">Move marks</a>.</li>
+  <li><span class="ui">Luck thresholds</span>: how lucky or unlucky a roll must be to get a luck tag.</li>
+</ul>
+
+<h2 id="hint-tutor">Hint and Tutor</h2>
+<p>The <span class="ui">Hint</span> button and the Tutor use an analysis level as well. The Hint window itself is described in <a href="01-getting-started.html#hint">Getting started</a>.</p>
+<ul>
+  <li>In <span class="ui">Settings</span> &gt; <span class="ui">Game</span>, under <span class="ui">HINT AND TUTOR</span>, the switch <span class="ui">Hint and tutor use the analysis level</span> decides which level they use. On means the same level as the analysis. Off means their own level, which you set under <span class="ui">Advanced...</span>.</li>
+  <li>The <span class="ui">Tutor</span> switch turns on warnings <em>before</em> you play a bad move. <span class="ui">Tutor warns from</span> sets the smallest kind of mistake it speaks up about: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> or <span class="ui">Blunder</span>.</li>
+</ul>
+
+<div class="pager"><a href="04b-re-roll.html">&larr; 5. Re-roll</a><a href="06-game-review.html">7. Game review &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. PR und Spielstufen - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/08-pr-and-levels.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/08-pr-and-levels.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/08-pr-and-levels.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/08-pr-and-levels.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/08-pr-and-levels.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html" class="current"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>PR und Spielstufen</h1>
+<p class="lead">Eine Zahl, die Ihnen sagt, wie gut Sie gespielt haben, und die Stufe, die dazugehört.</p>
+
+<h2 id="what-is-pr">Was PR ist</h2>
+<p><strong>PR</strong> steht für Performance Rating. Es ist eine Zahl, die misst, wie gut ein Spieler in einem Match oder in einem Spiel gespielt hat.</p>
+<ul>
+  <li>Ein <strong>niedrigerer</strong> PR ist besser.</li>
+  <li>Ein PR von 0 bedeutet, dass jede Entscheidung die beste war.</li>
+  <li>Ein höherer PR bedeutet, dass durch Fehler mehr Equity verloren ging.</li>
+</ul>
+<p>Der PR hängt nicht vom Glück ab. Er betrachtet nur Ihre Entscheidungen. Sie können ein Match mit einem sehr guten PR verlieren, und Sie können mit einem schlechten gewinnen.</p>
+
+<h2 id="formula">Wie der PR berechnet wird</h2>
+<p>Der PR beruht auf der Equity, die Sie bei jeder Entscheidung verloren haben. Bei jeder Entscheidung ist der Verlust die Equity der besten Wahl minus die Equity Ihrer Wahl. Wenn Sie die beste Wahl gespielt haben, ist der Verlust 0.</p>
+<div class="tip">
+  <div class="box-title">Die Formel</div>
+  <p><strong>PR = 500 &times; (gesamte verlorene Equity &divide; Zahl der gezählten Entscheidungen)</strong></p>
+  <p>Das ist dasselbe wie der durchschnittliche Equity-Verlust pro Entscheidung, multipliziert mit 500.</p>
+</div>
+
+<h3>Ein Beispiel</h3>
+<p>Dieses Beispiel benutzt erfundene Zahlen. Nehmen wir an, Ihr Match hat 60 gezählte Entscheidungen. Im ganzen Match haben Sie durch Fehler insgesamt 0.42 Equity verloren.</p>
+<ol>
+  <li>Durchschnittlicher Verlust pro Entscheidung: 0.42 &divide; 60 = 0.007</li>
+  <li>PR: 0.007 &times; 500 = <strong>3.50</strong></li>
+</ol>
+<p>Ein PR von 3.50 liegt im Bereich Grandmaster. Siehe die Tabelle weiter unten.</p>
+
+<h3 id="counted">Welche Entscheidungen zählen</h3>
+<p>Nicht jede Entscheidung wird gezählt. Hier sind die Regeln, eine nach der anderen.</p>
+
+<h4>Spielzüge</h4>
+<p>Ein Spielzug wird gezählt, wenn beides zutrifft:</p>
+<ul>
+  <li>Es gab mehr als einen erlaubten Zug. Ein erzwungener Zug wird nicht gezählt.</li>
+  <li>Die Züge waren nicht alle gleich. Wenn der beste und der schlechteste Zug sich um weniger als 0.001 unterscheiden, wird der Spielzug nicht gezählt.</li>
+</ul>
+<p>Der Verlust ist die Equity des besten Zuges minus die Equity des Zuges, den Sie gespielt haben.</p>
+
+<h4>Entscheidungen mit dem Doppelwürfel</h4>
+<ul>
+  <li><strong>Double.</strong> Jede Verdopplung, die Sie machen, wird gezählt. Der Verlust ist 0, wenn das Verdoppeln richtig war. Wenn es ein Fehler war, ist der Verlust die Differenz zur besten Aktion mit dem Doppelwürfel.</li>
+  <li><strong>Take.</strong> Jedes Annehmen wird gezählt. Der Verlust ist 0, wenn das Annehmen richtig war. Wenn Passen besser war, ist der Verlust die Differenz.</li>
+  <li><strong>Pass.</strong> Jedes Passen wird gezählt. Der Verlust ist 0, wenn das Passen richtig war. Wenn Annehmen besser war, ist der Verlust die Differenz.</li>
+  <li><strong>No double.</strong> Ein Zug, in dem Sie hätten verdoppeln können, es aber nicht getan haben, wird <em>nur gezählt, wenn die Entscheidung knapp war</em>. Beides muss zutreffen:
+    <ul>
+      <li>Sie lagen vorn. Das heißt, die Equity ohne Verdopplung liegt über 0.</li>
+      <li>Verdoppeln wäre nicht viel schlechter gewesen als nicht zu verdoppeln. Nach einer Verdopplung wählt Ihr Gegner die Antwort (annehmen oder passen), die für ihn am besten ist. Ihre Equity nach dieser Antwort muss weniger als 0.200 unter Ihrer Equity ohne Verdopplung liegen.</li>
+    </ul>
+    Wenn Verdoppeln besser war, ist der Verlust die Differenz. Wenn Nicht-Verdoppeln richtig war, ist der Verlust 0. Wenn die Entscheidung nicht knapp ist, wird sie gar nicht gezählt.
+  </li>
+</ul>
+<p>Entscheidungen über eine Aufgabe werden nicht gezählt. Entscheidungen mit dem Doppelwürfel werden nur gezählt, wenn der Doppelwürfel im Spiel ist und das Match mit eingeschalteten Entscheidungen zum Doppelwürfel analysiert wurde.</p>
+
+<h4>Spielzüge und Doppelwürfel getrennt</h4>
+<p>Das Game Review zeigt den PR für Spielzüge und für Entscheidungen mit dem Doppelwürfel getrennt, und einen PR für beide zusammen. Jeder benutzt nur seine eigenen gezählten Entscheidungen.</p>
+
+<h3>Wie sehr man einem PR trauen kann</h3>
+<ul>
+  <li>Ein kurzes Spiel hat wenige Entscheidungen, daher kann sein PR stark nach oben oder unten springen. Ein ganzes Match ergibt eine stabilere Zahl.</li>
+  <li>Der PR hängt von der <a href="05-analysis.html#levels">Analysestufe</a> ab. Eine tiefere Stufe kann ein paar Fehler mehr finden. Vergleichen Sie PR-Zahlen nur, wenn sie von derselben Stufe stammen.</li>
+</ul>
+
+<h2 id="levels">Spielstufen</h2>
+<p>SHARK macht aus dem PR eine <strong>Spielstufe</strong>, einen Namen, der leichter zu verstehen ist. Die Stufe wird zusammen mit dem PR im <a href="06-game-review.html">Game Review</a> angezeigt.</p>
+<table>
+  <tr><th>PR</th><th>Spielstufe</th></tr>
+  <tr><td>Unter 2.50</td><td>Super Grandmaster (SGM)</td></tr>
+  <tr><td>2.50 bis 3.99</td><td>Grandmaster (GM)</td></tr>
+  <tr><td>4.00 bis 5.49</td><td>International Master (IM)</td></tr>
+  <tr><td>5.50 bis 6.99</td><td>Master (M)</td></tr>
+  <tr><td>7.00 bis 9.99</td><td>Expert</td></tr>
+  <tr><td>10.00 bis 14.99</td><td>Advanced</td></tr>
+  <tr><td>15.00 bis 19.99</td><td>Intermediate</td></tr>
+  <tr><td>20.00 bis 27.99</td><td>Novice</td></tr>
+  <tr><td>28.00 und darüber</td><td>Beginner</td></tr>
+</table>
+<p>Die Kurzformen SGM, GM, IM und M erscheinen in einigen Bot-Namen, zum Beispiel <em>SGM Carl</em> oder <em>IM Blake</em>.</p>
+
+<h3>Runden</h3>
+<p>Die Stufe wird aus dem PR gewählt, <em>so wie er angezeigt wird</em>, auf zwei Dezimalstellen gerundet. So sehen Sie nie einen PR neben einer Stufe, die nicht passt.</p>
+<p>Ein PR von 2.496 wird zum Beispiel als 2.50 angezeigt. Die Stufe ist dann Grandmaster, denn 2.50 ist der erste Wert des Bereichs Grandmaster. Ein PR von 2.494 wird als 2.49 angezeigt und ist Super Grandmaster.</p>
+
+<h3>Drei Stufen im Fenster Details</h3>
+<p>Das Fenster <span class="ui">Details</span> des Game Review hat auf jedem Reiter eine Zeile <span class="ui">Playing level</span>. Die Stufe auf dem Reiter <span class="ui">Overall</span> kommt aus dem Gesamt-PR. Die Stufe auf <span class="ui">Checker play</span> kommt aus dem PR der Spielzüge. Die Stufe auf <span class="ui">Cube play</span> kommt aus dem PR der Entscheidungen mit dem Doppelwürfel. Ein Spieler kann also auf den drei Reitern unterschiedliche Stufen haben.</p>
+<p>Wenn ein Spieler auf einem Reiter keine gezählten Entscheidungen hat, zeigen der PR und die Stufe <em>n/a</em>.</p>
+
+<h2 id="bots">PR und die Bots</h2>
+<p>Jeder Bot hat in der Bot-Liste einen <strong>Median PR</strong>. Das ist der typische PR dieses Bots über viele Matches. Er hilft Ihnen, einen Gegner zu wählen: Ein Bot mit einem Median PR nahe an Ihrem eigenen PR ist ein ebenbürtiger Gegner für Sie. Siehe <a href="01-getting-started.html#choose-bot">Einen Bot wählen</a>.</p>
+<div class="note">
+  <div class="box-title">Matchlänge und der PR eines Bots</div>
+  <p>In einem <strong>Match über 1 Punkt</strong> spielt ein Bot möglicherweise nicht auf seinem PR-Niveau. Wenn Sie einen Bot auf seinem PR-Niveau spielen sehen möchten, spielen Sie ein Match über <strong>mindestens 3 Punkte</strong>.</p>
+</div>
+
+<div class="pager"><a href="07-move-marks.html">&larr; 8. Zugmarkierungen</a><a href="09-the-bots.html">10. Die Bots &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

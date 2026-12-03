@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Giocare con il cubo - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/03-playing-the-cube.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/03-playing-the-cube.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/03-playing-the-cube.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/03-playing-the-cube.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/03-playing-the-cube.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="it" aria-current="true">Italiano</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenuti dell'Help">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenuti</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primi passi</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La schermata del match</a></li>
+    <li><a href="03-playing-the-cube.html" class="current"><span class="num">3.</span>Giocare con il cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analisi</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Segni sulle mosse</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR e livelli di gioco</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>I bot</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>File</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Scorciatoie da tastiera</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career e Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ e Novità</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Giocare con il cubo</h1>
+<p class="lead">Come raddoppiare, come rispondere a un raddoppio e le regole speciali legate al cubo.</p>
+
+<h2 id="what">Che cosa fa il cubo</h2>
+<p>Il cubo del raddoppio è un blocchetto con un numero. Il numero è il valore della partita in corso. Una partita inizia con il cubo a 1.</p>
+<p>Il giocatore che vince la partita riceve tanti punti quanti ne indica il cubo. Un gammon vale il doppio. Un backgammon vale il triplo.</p>
+<table>
+  <tr><th>Come finisce la partita</th><th>Punti vinti</th></tr>
+  <tr><td>Partita semplice</td><td>1 &times; il cubo</td></tr>
+  <tr><td>Gammon</td><td>2 &times; il cubo</td></tr>
+  <tr><td>Backgammon</td><td>3 &times; il cubo</td></tr>
+</table>
+<p>Quando un giocatore pensa di essere in vantaggio, può <strong>raddoppiare</strong>. Così raddoppia il valore della partita. L'altro giocatore deve poi decidere se <strong>accettare</strong> (Take) o <strong>rifiutare</strong> (Pass).</p>
+
+<h2 id="double">Raddoppiare</h2>
+<p>Si può raddoppiare solo all'inizio del proprio turno, prima di tirare i dadi.</p>
+<ol>
+  <li>Quando si può raddoppiare, sulla tavola compaiono due pulsanti: <span class="btn">Double</span> nella metà sinistra e <span class="btn primary">Roll</span> nella metà destra.</li>
+  <li>Fare clic su <span class="ui">Double</span> per offrire un raddoppio.</li>
+  <li>L'avversario risponde. Se accetta, il cubo si sposta dal suo lato e mostra il nuovo valore. Poi si tirano i dadi e si gioca il turno.</li>
+</ol>
+<p>Se i dadi vengono tirati automaticamente, in quel turno non si può raddoppiare. Succede quando <span class="ui">Auto Roll</span> è attivo oppure quando non è consentito raddoppiare.</p>
+
+<h3>Quando si può raddoppiare</h3>
+<p>SHARK mostra il pulsante <span class="ui">Double</span> solo quando il raddoppio è consentito. Si può raddoppiare quando sono vere tutte queste condizioni:</p>
+<ul>
+  <li>Il cubo è attivo per questo match.</li>
+  <li>La partita non è una partita Crawford.</li>
+  <li>Il cubo è al centro oppure è posseduto da chi gioca.</li>
+  <li>Il cubo non ha raggiunto il valore massimo.</li>
+  <li>In un match: vincere la partita al valore attuale del cubo non farebbe già vincere il match. In caso contrario un raddoppio non aggiunge nulla e SHARK non lo offre.</li>
+</ul>
+
+<h2 id="owning">Chi possiede il cubo</h2>
+<p>All'inizio di una partita il cubo è al centro. Nessuno lo possiede ed entrambi i giocatori possono raddoppiare.</p>
+<p>Dopo che un giocatore accetta un raddoppio, quel giocatore possiede il cubo. Solo il proprietario può raddoppiare di nuovo. Un secondo raddoppio del proprietario si chiama <strong>controraddoppio</strong> (redouble).</p>
+<p>Per questo, accettare un raddoppio dà qualcosa di prezioso. Si è l'unico giocatore che può alzare di nuovo la posta.</p>
+<p>Sulla tavola il cubo sta sul bordo sinistro. Quando nessuno lo possiede, è al centro e mostra <strong>64</strong>. È solo l'aspetto di un cubo senza proprietario. Il suo valore è 1. Dopo un raddoppio il cubo si sposta dal lato del proprietario e mostra il suo valore reale.</p>
+
+<h2 id="answer">Quando il computer raddoppia</h2>
+<p>Quando l'avversario raddoppia, il cubo offerto è mostrato nella metà sinistra della tavola. Nella metà destra compaiono due pulsanti:</p>
+<ul>
+  <li><span class="btn primary">Take</span> accetta il raddoppio. La partita continua al nuovo valore. Ora si possiede il cubo.</li>
+  <li><span class="btn">Pass</span> rinuncia alla partita. L'avversario vince i punti della partita al valore che il cubo aveva <em>prima</em> del raddoppio.</li>
+</ul>
+<p>Il registro della partita elenca le azioni, per esempio <em>Double to 2</em>, poi <em>Take</em> o <em>Pass</em>.</p>
+
+<h2 id="crawford">La partita Crawford</h2>
+<p>Questa regola esiste solo nei match con una lunghezza.</p>
+<p>Quando un giocatore è a un punto dalla vittoria del match, la partita successiva è la <strong>partita Crawford</strong>. In questa sola partita nessuno può raddoppiare. Dopo la partita Crawford il cubo torna in gioco.</p>
+<p>L'etichetta <span class="ui">Crawford game</span> sulla scheda del match si illumina durante la partita Crawford. Il pulsante <span class="ui">Double</span> non compare.</p>
+
+<h2 id="jacoby">La regola Jacoby e i beaver</h2>
+<p>Queste due regole contano solo nelle partite <span class="ui">Unlimited</span>. In una partita senza limite non c'è una lunghezza del match. Si gioca per punti, una partita alla volta.</p>
+<ul>
+  <li><strong>Jacoby.</strong> Quando questa regola è attiva, i gammon e i backgammon contano solo dopo che il cubo è stato girato. Se nessuno ha raddoppiato, un gammon vale come una partita semplice. La regola si attiva o disattiva con l'opzione <span class="ui">Jacoby</span> nella schermata Play. L'opzione viene mostrata solo quando la lunghezza del match è <span class="ui">Unlimited</span>.</li>
+  <li><strong>Beaver.</strong> Un beaver significa accettare un raddoppio, raddoppiare subito di nuovo e tenere il cubo. L'avversario deve poi accettare o rifiutare il nuovo raddoppio. Un pulsante <span class="ui">Beaver</span> può comparire accanto a <span class="ui">Take</span> e <span class="ui">Pass</span> quando le regole consentono i beaver. Viene mostrato solo nelle partite senza limite.</li>
+</ul>
+
+<h2 id="turn-off">Giocare senza il cubo</h2>
+<p>Disattivare l'opzione <span class="ui">Cube</span> nella schermata Play. Allora non ci sono né il cubo né il pulsante <span class="ui">Double</span>. Le partite valgono 1 punto, 2 per un gammon e 3 per un backgammon.</p>
+
+<h2 id="review">Le decisioni sul cubo nell'analisi</h2>
+<p>SHARK analizza anche le decisioni sul cubo. Ricevono gli stessi segni delle mosse delle pedine. Vedere <a href="05-analysis.html">Analisi</a> e <a href="07-move-marks.html">Segni sulle mosse</a>.</p>
+<p>La scheda di analisi per un raddoppio ha due opzioni:</p>
+<ul>
+  <li><span class="ui">Double</span> (oppure <span class="ui">Redouble</span> quando il cubo è posseduto)</li>
+  <li><span class="ui">No double</span></li>
+</ul>
+<p>L'opzione scelta ha uno sfondo blu. Sotto ogni opzione, una piccola nota la spiega, per esempio <em>proper cube action, the opponent takes</em>. Per una decisione di accettare o rifiutare, le due opzioni sono <span class="ui">Take</span> e <span class="ui">Pass</span>.</p>
+
+<div class="pager"><a href="02-match-screen.html">&larr; 2. La schermata del match</a><a href="04-shark-bite.html">4. Shark Bite &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

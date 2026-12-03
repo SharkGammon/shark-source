@@ -1,0 +1,64 @@
+﻿SHARK - THIRD-PARTY NOTICES
+===========================
+
+SHARK is free software based on GNU Backgammon (https://www.gnu.org/software/gnubg/), released under the GNU
+General Public License, version 3 or (at your option) any later version. The full text is in the file COPYING and
+in the program (Help > About SHARK > License).
+
+SHARK 1.0 is a modified version of GNU Backgammon 1.08.003. See the file SHARK-NOTICE.txt.
+
+Source code
+-----------
+The complete source code of this version of SHARK, including the build and packaging scripts and the patches
+used, is available from the download page of the SHARK website: https://sharkgammon.com
+
+Libraries that are shipped with SHARK (dynamic libraries, .dll files)
+---------------------------------------------------------------------
+These libraries come from the MSYS2 project (https://www.msys2.org). Their source code and build recipes are
+published at https://github.com/msys2/MINGW-packages and in the package pages at https://packages.msys2.org
+(search for the library name). The licenses named here are those given in the MSYS2 package data.
+The libraries under the LGPL are linked dynamically: you may replace them with your own compatible versions.
+
+  GTK 3, GDK-Pixbuf, GLib, Pango, ATK, librsvg ... GNU LGPL 2.1 or later    (https://www.gtk.org)
+  Cairo ........................................... GNU LGPL 2.1 or later, or MPL 1.1
+  GMP (libgmp) .................................... GNU LGPL 3 or GPL 2 or later (dual)   (https://gmplib.org)
+  GNU Readline (libreadline) ...................... GNU GPL 3 or later
+  termcap (libtermcap) ............................ GNU GPL 2 or later
+  libiconv, libintl (gettext) ..................... GNU LGPL 2.1 or later
+  libjbig (JBIG-KIT, used by libtiff) ............. GNU GPL 2
+  libstdc++, libgcc ............................... GNU GPL 3 or later with the GCC Runtime Library Exception
+  libwinpthread ................................... MIT and BSD 3-Clause
+  FreeType ........................................ GPL 2 or later, or the FreeType License
+  zlib ............................................ zlib License
+  libpng .......................................... libpng License
+  libjpeg-turbo ................................... BSD-style (IJG and Modified BSD)
+  libtiff ......................................... MIT-style
+  libwebp, libsharpyuv ............................ BSD 3-Clause
+  LERC ............................................ Apache License 2.0
+  xz (liblzma) .................................... 0BSD, LGPL 2.1 or later, GPL 2 or later
+  zstd ............................................ BSD 3-Clause, or GPL 2 or later
+  PCRE2, brotli, harfbuzz, pixman, libdeflate,
+  epoxy, expat, libffi, libxml2 ................... MIT or BSD-style
+  bzip2 ........................................... bzip2 License
+  fontconfig ...................................... MIT-style
+  SQLite .......................................... Public domain
+  Adwaita icon theme (share/icons/Adwaita) ........ GNU LGPL 3 or CC BY-SA 3.0   (https://gitlab.gnome.org/GNOME/adwaita-icon-theme)
+
+Files that come from GNU Backgammon
+-----------------------------------
+The neural network weights, bearoff databases, match equity tables, sounds, textures, flags, board definitions,
+scripts and translations come from the GNU Backgammon distribution and are covered by its license (GPL).
+They were made by the GNU Backgammon authors and contributors (see Help > About SHARK > Credits).
+The Bitstream Vera fonts keep their own license (share/gnubg/fonts/COPYRIGHT.TXT.gz).
+TR (board3d/tr.c) is by Brian Paul, GNU LGPL 2 or later.
+
+Files made for SHARK
+--------------------
+The SHARK program changes, the Help texts and the bot descriptions: copyright 2026 Caglar Ozturk, released
+under the GNU GPL 3 or later together with the program.
+Artwork: the 16 bot portraits were created with Google Gemini; the SHARK logo and the start screen picture were
+created with ChatGPT (OpenAI). The SHARK name, the logo and the artwork are not covered by the GPL; all rights
+in them are reserved by Caglar Ozturk.
+
+
+

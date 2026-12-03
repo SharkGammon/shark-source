@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Playing the cube - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><span class="current" lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/03-playing-the-cube.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/03-playing-the-cube.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/03-playing-the-cube.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/03-playing-the-cube.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/03-playing-the-cube.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Help contents">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contents</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Getting started</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>The match screen</a></li>
+    <li><a href="03-playing-the-cube.html" class="current"><span class="num">3.</span>Playing the cube</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analysis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Move marks</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR and playing levels</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>The bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Files</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Keyboard shortcuts</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossary</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career and Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ and What's new</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Playing the cube</h1>
+<p class="lead">How to double, how to answer a double, and the special rules that go with the cube.</p>
+
+<h2 id="what">What the cube does</h2>
+<p>The doubling cube is a block with a number on it. The number is the value of the current game. A game starts with the cube at 1.</p>
+<p>The player who wins the game gets as many points as the cube shows. A gammon counts double. A backgammon counts triple.</p>
+<table>
+  <tr><th>How the game ends</th><th>Points won</th></tr>
+  <tr><td>Single game</td><td>1 &times; the cube</td></tr>
+  <tr><td>Gammon</td><td>2 &times; the cube</td></tr>
+  <tr><td>Backgammon</td><td>3 &times; the cube</td></tr>
+</table>
+<p>When a player thinks they are ahead, they can <strong>double</strong>. That doubles the value of the game. The other player must then decide to <strong>take</strong> or to <strong>pass</strong>.</p>
+
+<h2 id="double">Doubling</h2>
+<p>You can double only at the start of your own turn, before you roll the dice.</p>
+<ol>
+  <li>When you may double, the board shows two buttons: <span class="btn">Double</span> on the left half and <span class="btn primary">Roll</span> on the right half.</li>
+  <li>Click <span class="ui">Double</span> to offer a double.</li>
+  <li>Your opponent answers. If they take, the cube moves to their side and shows the new value. Then you roll the dice and play your turn.</li>
+</ol>
+<p>If the dice are rolled for you automatically, you cannot double in that turn. This happens when <span class="ui">Auto Roll</span> is on, or when you are not allowed to double.</p>
+
+<h3>When you may double</h3>
+<p>SHARK shows the <span class="ui">Double</span> button only when doubling is allowed. You may double when all of these are true:</p>
+<ul>
+  <li>The cube is turned on for this match.</li>
+  <li>The game is not a Crawford game.</li>
+  <li>The cube is in the middle, or you own it.</li>
+  <li>The cube has not reached its highest value.</li>
+  <li>In a match: winning the game at the current cube value would not already win you the match. If it would, a double adds nothing, and SHARK does not offer it.</li>
+</ul>
+
+<h2 id="owning">Who owns the cube</h2>
+<p>At the start of a game the cube is in the middle. Nobody owns it, and both players may double.</p>
+<p>After a player takes a double, that player owns the cube. Only the owner may double again. A second double by the owner is called a <strong>redouble</strong>.</p>
+<p>Because of this, accepting a double gives you something valuable. You are the only player who can raise the stakes next.</p>
+<p>On the board the cube sits at the left edge. When nobody owns it, it is in the middle and shows <strong>64</strong>. This is only how an unowned cube looks. Its value is 1. After a double the cube moves to the side of its owner and shows its real value.</p>
+
+<h2 id="answer">When the computer doubles you</h2>
+<p>When the opponent doubles, the offered cube is shown on the left half of the board. Two buttons appear on the right half:</p>
+<ul>
+  <li><span class="btn primary">Take</span> accepts the double. The game continues at the new value. You now own the cube.</li>
+  <li><span class="btn">Pass</span> gives up the game. Your opponent wins the points of the game at the value the cube had <em>before</em> the double.</li>
+</ul>
+<p>The game record lists the actions, for example <em>Double to 2</em>, then <em>Take</em> or <em>Pass</em>.</p>
+
+<h2 id="crawford">The Crawford game</h2>
+<p>This rule exists only in matches with a length.</p>
+<p>When one player is one point away from winning the match, the next game is the <strong>Crawford game</strong>. In this one game, nobody may double. After the Crawford game, the cube is back in play.</p>
+<p>The <span class="ui">Crawford game</span> label on the match card lights up during the Crawford game. The <span class="ui">Double</span> button does not appear.</p>
+
+<h2 id="jacoby">The Jacoby rule and beavers</h2>
+<p>These two rules matter only in <span class="ui">Unlimited</span> games. In an unlimited game there is no match length. You play for points one game at a time.</p>
+<ul>
+  <li><strong>Jacoby.</strong> When this rule is on, gammons and backgammons count only after the cube has been turned. If nobody doubled, a gammon counts as a single game. You switch the rule on or off with the <span class="ui">Jacoby</span> option on the Play screen. The option is shown only when the match length is <span class="ui">Unlimited</span>.</li>
+  <li><strong>Beaver.</strong> A beaver means you accept a double and at once double again, and you keep the cube. Your opponent must then take or pass the new double. A <span class="ui">Beaver</span> button can appear next to <span class="ui">Take</span> and <span class="ui">Pass</span> when beavers are allowed in the rules. It is shown only in unlimited games.</li>
+</ul>
+
+<h2 id="turn-off">Playing without the cube</h2>
+<p>Switch off the <span class="ui">Cube</span> option on the Play screen. Then there is no cube and no <span class="ui">Double</span> button. Games are worth 1 point, 2 for a gammon and 3 for a backgammon.</p>
+
+<h2 id="review">Cube decisions in the analysis</h2>
+<p>SHARK also analyzes your cube decisions. They get the same marks as checker moves. See <a href="05-analysis.html">Analysis</a> and <a href="07-move-marks.html">Move marks</a>.</p>
+<p>The analysis card for a double has two options:</p>
+<ul>
+  <li><span class="ui">Double</span> (or <span class="ui">Redouble</span> when the cube is owned)</li>
+  <li><span class="ui">No double</span></li>
+</ul>
+<p>The option you chose has a blue background. Under each option, a small note explains it, for example <em>proper cube action, the opponent takes</em>. For a take or pass decision, the two options are <span class="ui">Take</span> and <span class="ui">Pass</span>.</p>
+
+<div class="pager"><a href="02-match-screen.html">&larr; 2. The match screen</a><a href="04-shark-bite.html">4. Shark Bite &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

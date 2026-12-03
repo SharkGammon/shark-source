@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Getting started - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><span class="current" lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/01-getting-started.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/01-getting-started.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/01-getting-started.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/01-getting-started.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/01-getting-started.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Help contents">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contents</a></li>
+    <li><a href="01-getting-started.html" class="current"><span class="num">1.</span>Getting started</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>The match screen</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Playing the cube</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analysis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Move marks</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR and playing levels</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>The bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Files</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Keyboard shortcuts</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossary</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career and Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ and What's new</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Getting started</h1>
+<p class="lead">Play your first match, learn how to move the checkers, and meet the cube.</p>
+
+<h2 id="start-screen">The start screen</h2>
+<p>When SHARK opens, you see the start screen. It has four big buttons:</p>
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td><span class="ui">Play</span></td><td>Start a new match against the computer or against a bot.</td></tr>
+  <tr><td><span class="ui">Analyze</span></td><td>Open a saved match and look at it move by move. See <a href="05-analysis.html">Analysis</a>.</td></tr>
+  <tr><td><span class="ui">Career</span></td><td>Coming soon. See <a href="13-career-and-training.html">Career and Training</a>.</td></tr>
+  <tr><td><span class="ui">Training</span></td><td>Coming soon. See <a href="13-career-and-training.html">Career and Training</a>.</td></tr>
+</table>
+<p>Below the big buttons are three small ones: <span class="ui">Settings</span>, <span class="ui">Help</span> and <span class="ui">About</span>. The <span class="ui">Quit</span> button in the bottom right corner closes the program.</p>
+
+<h2 id="first-match">Your first match</h2>
+<p>Click <span class="ui">Play</span>. The Play screen opens. It has three cards at the top and a row of options below them.</p>
+
+<h3>Step 1: Choose your opponent</h3>
+<p>You have three choices.</p>
+<ul>
+  <li><strong>vs Computer.</strong> Pick how deep the computer thinks: <span class="ui">0-ply</span>, <span class="ui">1-ply</span>, <span class="ui">2-ply</span>, <span class="ui">3-ply</span> or <span class="ui">4-ply</span>. More plies means a stronger and slower opponent. <span class="ui">2-ply</span> is selected when you start for the first time.</li>
+  <li><strong>vs Bots.</strong> Play against one of 16 bots. Each bot has its own style. See <a href="#choose-bot">Choosing a bot</a> below.</li>
+  <li><strong>Custom.</strong> Choose each side yourself. Every side can be a human, a computer or a bot. This lets you play two humans against each other, or watch two computers play.</li>
+</ul>
+<div class="tip">
+  <div class="box-title">What is a ply?</div>
+  <p>A ply is one turn of one player. A computer that looks 2 plies ahead thinks about its own move and your answer. A computer that looks 4 plies ahead thinks two moves further.</p>
+</div>
+
+<h3>Step 2: Set the options</h3>
+<p>The options are in a row under the cards.</p>
+<table>
+  <tr><th>Option</th><th>What it does</th></tr>
+  <tr><td><span class="ui">Match length</span></td><td>How many points a player needs to win the match. You can choose 1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 23 or 25 points, or <span class="ui">Unlimited</span>. The default is 7.</td></tr>
+  <tr><td><span class="ui">Dice</span></td><td><span class="ui">Normal</span>, <span class="ui">Shark Bite</span> or <span class="ui">Re-roll</span>. Normal dice are random. Shark Bite and Re-roll each have their own page: <a href="04-shark-bite.html">Shark Bite</a> and <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="ui">Cube</span></td><td>Turn the doubling cube on or off. It is on by default. See <a href="03-playing-the-cube.html">Playing the cube</a>.</td></tr>
+  <tr><td><span class="ui">Analyze after match</span></td><td>When this is on, SHARK analyzes the match for you as soon as it ends. When it is off, nothing is analyzed automatically. You can always analyze the match later.</td></tr>
+  <tr><td><span class="ui">Jacoby</span></td><td>Only shown when the match length is <span class="ui">Unlimited</span>. It is a rule for unlimited games. See <a href="03-playing-the-cube.html#jacoby">Playing the cube</a>.</td></tr>
+</table>
+<p>SHARK remembers your choices for next time.</p>
+
+<h3>Step 3: Start</h3>
+<p>Click <span class="btn primary">Start match</span>. The match screen opens. It is described in <a href="02-match-screen.html">The match screen</a>.</p>
+
+<h2 id="choose-bot">Choosing a bot</h2>
+<p>Click <span class="ui">Choose a bot</span> on the Play screen. A list of all 16 bots opens.</p>
+<p>The list is sorted by strength. The strongest bot is at the top. The weakest bot is at the bottom. All 16 bots are described on <a href="09-the-bots.html">The bots</a>.</p>
+<p>Each row shows the bot's number, picture and name, a short description of its style, and its <strong>Median PR</strong>. PR is a number that measures how well a player plays. A lower PR means stronger play. See <a href="08-pr-and-levels.html">PR and playing levels</a>.</p>
+<p>Click a row to select a bot. Then click <span class="btn primary">Play against selected bot</span>. A line at the bottom of the screen reminds you of the match length, the cube and the dice. You change these on the Play screen.</p>
+<p>Use the <span class="ui">Back</span> button at the top left to go back to the Play screen.</p>
+<div class="note">
+  <div class="box-title">Match length and a bot's PR</div>
+  <p>In a 1-point match, a bot may not play at its PR level. To see a bot play at its PR level, play a match of at least 3 points. See <a href="08-pr-and-levels.html#bots">PR and the bots</a>.</p>
+</div>
+
+<h2 id="moving">Moving your checkers</h2>
+<h3>Rolling the dice</h3>
+<p>In most turns the dice are rolled for you. At the start of a turn where you are allowed to double, the board shows two buttons instead:</p>
+<ul>
+  <li><span class="btn primary">Roll</span> on the right half of the board.</li>
+  <li><span class="btn">Double</span> on the left half of the board.</li>
+</ul>
+<p>Click <span class="ui">Roll</span> to roll the dice. See <a href="03-playing-the-cube.html">Playing the cube</a> for the other button.</p>
+<p>If you want the dice rolled for you every time, switch on <span class="ui">Auto Roll</span> in the left menu. Then you cannot double before you roll.</p>
+
+<h3>Making a move</h3>
+<p>Each die you rolled lets you move one checker by that many points. If you roll doubles, you play each die twice.</p>
+<ul>
+  <li><strong>Click a checker.</strong> A left click moves the checker by the die on the left. A right click moves it by the die on the right.</li>
+  <li><strong>Drag a checker.</strong> Drag it to the point where you want it and let go.</li>
+</ul>
+<p>A die fades when you have used it.</p>
+
+<h3>Finishing your move</h3>
+<p>When you have used all your dice, click the dice to confirm your move. The computer then plays.</p>
+<p>If you do not want to click the dice, switch on <span class="ui">Auto confirm</span> in the left menu. Then SHARK plays your move as soon as it is complete.</p>
+
+<h3>Taking a move back</h3>
+<p>After you move a checker, an <span class="btn">Undo</span> button appears on the left half of the board. It takes your move back before you confirm it.</p>
+<p>By default, <span class="ui">Undo</span> takes back all the checkers you moved this turn. You can change it to one checker at a time in <span class="ui">Settings</span> &gt; <span class="ui">Game</span> &gt; <span class="ui">Undo takes back</span>.</p>
+
+<h3>Other buttons above the board</h3>
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td><span class="ui">Hint</span></td><td>Opens a window with the best moves for your roll, best first. See <a href="#hint">The Hint window</a> below.</td></tr>
+  <tr><td><span class="ui">Resign</span></td><td>Gives up the game. A small menu opens with two choices. The first choice is <span class="ui">Resign game</span>, <span class="ui">Resign gammon</span> or <span class="ui">Resign backgammon</span>, followed by the number of points you give away. SHARK picks the one that fits your position. The second choice is <span class="ui">Resign match</span>, which gives up the whole match. The resignation counts at once. The opponent does not need to agree.</td></tr>
+</table>
+
+<p>There is no Save button above the board. To save a match, press <span class="ui">Ctrl+S</span>. See <a href="10-files.html#save">Files</a>.</p>
+
+<h3 id="hint">The Hint window</h3>
+<p>Click <span class="ui">Hint</span> when it is your turn and you have rolled. A small window opens with a table of the best moves for your roll, best first.</p>
+<table>
+  <tr><th>Column</th><th>What it shows</th></tr>
+  <tr><td><span class="ui">#</span></td><td>The rank of the move. 1 is the best move.</td></tr>
+  <tr><td><span class="ui">Move</span></td><td>The move itself.</td></tr>
+  <tr><td><span class="ui">Equity</span></td><td>SHARK's score for the position after this move. A higher number is better for you.</td></tr>
+  <tr><td><span class="ui">Diff.</span></td><td>How much worse this move is than the best move. The best move has no number here.</td></tr>
+  <tr><td><span class="ui">Win</span>, <span class="ui">Gammon</span>, <span class="ui">Backgammon</span></td><td>Your chances after this move, in percent.</td></tr>
+</table>
+<ul>
+  <li>The window shows the best 3 moves. Click <span class="ui">Show more</span> to see the best 10. Click <span class="ui">Show fewer</span> to go back.</li>
+  <li>Click a row to see the move as arrows on the board.</li>
+  <li>With a row selected, click <span class="ui">Play this move</span> to play it.</li>
+  <li>Click <span class="ui">Close</span> when you are done.</li>
+</ul>
+<p>The Hint uses an analysis level. See <a href="05-analysis.html#hint-tutor">Hint and Tutor</a>.</p>
+
+<h2 id="cube">The doubling cube</h2>
+<p>The cube is the block with a number on it. It raises the stakes of a game. You can offer a double before you roll. The other player then decides to take or to pass.</p>
+<p>The full rules are on <a href="03-playing-the-cube.html">Playing the cube</a>. You can also play a whole match with the cube turned off. Switch it off with the <span class="ui">Cube</span> option on the Play screen.</p>
+
+<h2 id="leaving">Leaving a match</h2>
+<p>Click <span class="ui">Home</span> in the left menu to go back to the start screen. If a match is still running, SHARK asks <em>Leave this match?</em> You can choose <span class="ui">Cancel</span>, <span class="ui">Leave</span> or <span class="ui">Save and leave</span>.</p>
+<p>When a match ends, the screen changes so you can look back at the match. See <a href="05-analysis.html">Analysis</a> and <a href="06-game-review.html">Game review</a>.</p>
+
+<div class="pager"><a href="index.html">&larr; Contents</a><a href="02-match-screen.html">2. The match screen &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

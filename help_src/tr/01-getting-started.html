@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Başlarken - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/01-getting-started.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/01-getting-started.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/01-getting-started.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/01-getting-started.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/01-getting-started.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html" class="current"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Başlarken</h1>
+<p class="lead">İlk maçınızı oynayın, pulları nasıl oynayacağınızı öğrenin ve küple tanışın.</p>
+
+<h2 id="start-screen">Başlangıç ekranı</h2>
+<p>SHARK açıldığında başlangıç ekranını görürsünüz. Dört büyük butonu vardır:</p>
+<table>
+  <tr><th>Buton</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Play</span></td><td>Bilgisayara veya bir bota karşı yeni bir maç başlatır.</td></tr>
+  <tr><td><span class="ui">Analyze</span></td><td>Kayıtlı bir maçı açar ve hamle hamle incelemenizi sağlar. Bkz. <a href="05-analysis.html">Analiz</a>.</td></tr>
+  <tr><td><span class="ui">Career</span></td><td>Yakında. Bkz. <a href="13-career-and-training.html">Career ve Training</a>.</td></tr>
+  <tr><td><span class="ui">Training</span></td><td>Yakında. Bkz. <a href="13-career-and-training.html">Career ve Training</a>.</td></tr>
+</table>
+<p>Büyük butonların altında üç küçük buton vardır: <span class="ui">Settings</span>, <span class="ui">Help</span> ve <span class="ui">About</span>. Sağ alt köşedeki <span class="ui">Quit</span> butonu programı kapatır.</p>
+
+<h2 id="first-match">İlk maçınız</h2>
+<p><span class="ui">Play</span> butonuna tıklayın. Play ekranı açılır. Üstte üç kart, altlarında da bir sıra seçenek vardır.</p>
+
+<h3>1. Adım: Rakibinizi seçin</h3>
+<p>Üç seçeneğiniz var.</p>
+<ul>
+  <li><strong>vs Computer.</strong> Bilgisayarın ne kadar derin düşüneceğini seçin: <span class="ui">0-ply</span>, <span class="ui">1-ply</span>, <span class="ui">2-ply</span>, <span class="ui">3-ply</span> veya <span class="ui">4-ply</span>. Ply sayısı arttıkça rakip daha güçlü ve daha yavaş olur. İlk kez başladığınızda <span class="ui">2-ply</span> seçilidir.</li>
+  <li><strong>vs Bots.</strong> 16 bottan birine karşı oynayın. Her botun kendi oyun tarzı vardır. Aşağıdaki <a href="#choose-bot">Bot seçmek</a> bölümüne bakın.</li>
+  <li><strong>Custom.</strong> Her tarafı kendiniz seçin. Her taraf bir insan, bir bilgisayar veya bir bot olabilir. Böylece iki insanı birbirine karşı oynatabilir ya da iki bilgisayarın oynamasını izleyebilirsiniz.</li>
+</ul>
+<div class="tip">
+  <div class="box-title">Ply nedir?</div>
+  <p>Ply, bir oyuncunun bir sırasıdır. 2 ply ileriye bakan bir bilgisayar kendi hamlesini ve sizin cevabınızı düşünür. 4 ply ileriye bakan bir bilgisayar iki hamle daha ileriyi düşünür.</p>
+</div>
+
+<h3>2. Adım: Seçenekleri ayarlayın</h3>
+<p>Seçenekler kartların altında bir sıra halindedir.</p>
+<table>
+  <tr><th>Seçenek</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Match length</span></td><td>Bir oyuncunun maçı kazanmak için kaç puana ihtiyacı olduğunu belirler. 1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 23 veya 25 puan ya da <span class="ui">Unlimited</span> seçebilirsiniz. Varsayılan 7'dir.</td></tr>
+  <tr><td><span class="ui">Dice</span></td><td><span class="ui">Normal</span>, <span class="ui">Shark Bite</span> veya <span class="ui">Re-roll</span>. Normal zarlar rastgeledir. Shark Bite ve Re-roll'un her birinin kendi sayfası vardır: <a href="04-shark-bite.html">Shark Bite</a> ve <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="ui">Cube</span></td><td>Katlama küpünü açar veya kapatır. Varsayılan olarak açıktır. Bkz. <a href="03-playing-the-cube.html">Küp ile oynamak</a>.</td></tr>
+  <tr><td><span class="ui">Analyze after match</span></td><td>Açıkken SHARK, maç biter bitmez maçı sizin için analiz eder. Kapalıyken hiçbir şey kendiliğinden analiz edilmez. Maçı istediğiniz zaman sonradan da analiz edebilirsiniz.</td></tr>
+  <tr><td><span class="ui">Jacoby</span></td><td>Yalnızca maç uzunluğu <span class="ui">Unlimited</span> olduğunda görünür. Sınırsız oyunlar için bir kuraldır. Bkz. <a href="03-playing-the-cube.html#jacoby">Küp ile oynamak</a>.</td></tr>
+</table>
+<p>SHARK seçimlerinizi bir sonraki sefer için hatırlar.</p>
+
+<h3>3. Adım: Başlayın</h3>
+<p><span class="btn primary">Start match</span> butonuna tıklayın. Maç ekranı açılır. Bu ekran <a href="02-match-screen.html">Maç ekranı</a> sayfasında anlatılır.</p>
+
+<h2 id="choose-bot">Bot seçmek</h2>
+<p>Play ekranında <span class="ui">Choose a bot</span> butonuna tıklayın. 16 botun tamamının listesi açılır.</p>
+<p>Liste güce göre sıralanmıştır. En güçlü bot en üsttedir. En zayıf bot en alttadır. 16 botun hepsi <a href="09-the-bots.html">Botlar</a> sayfasında anlatılır.</p>
+<p>Her satırda botun numarası, resmi ve adı, oyun tarzının kısa bir tanımı ve <strong>Median PR</strong> değeri gösterilir. PR, bir oyuncunun ne kadar iyi oynadığını ölçen bir sayıdır. Düşük PR daha güçlü oyun demektir. Bkz. <a href="08-pr-and-levels.html">PR ve oyun seviyeleri</a>.</p>
+<p>Bir bot seçmek için satırına tıklayın. Sonra <span class="btn primary">Play against selected bot</span> butonuna tıklayın. Ekranın altındaki bir satır size maç uzunluğunu, küpü ve zarları hatırlatır. Bunları Play ekranında değiştirirsiniz.</p>
+<p>Play ekranına dönmek için sol üstteki <span class="ui">Back</span> butonunu kullanın.</p>
+<div class="note">
+  <div class="box-title">Maç uzunluğu ve botun PR'si</div>
+  <p>1 puanlık bir maçta bir bot PR seviyesinde oynamayabilir. Bir botun PR seviyesinde oynadığını görmek için en az 3 puanlık bir maç oynayın. Bkz. <a href="08-pr-and-levels.html#bots">PR ve botlar</a>.</p>
+</div>
+
+<h2 id="moving">Pullarınızı oynamak</h2>
+<h3>Zar atmak</h3>
+<p>Çoğu sırada zarlar sizin için atılır. Katlama hakkınızın olduğu bir sıranın başında tahtada bunun yerine iki buton görünür:</p>
+<ul>
+  <li>Tahtanın sağ yarısında <span class="btn primary">Roll</span>.</li>
+  <li>Tahtanın sol yarısında <span class="btn">Double</span>.</li>
+</ul>
+<p>Zar atmak için <span class="ui">Roll</span> butonuna tıklayın. Diğer buton için <a href="03-playing-the-cube.html">Küp ile oynamak</a> sayfasına bakın.</p>
+<p>Zarların her seferinde sizin için atılmasını istiyorsanız sol menüde <span class="ui">Auto Roll</span> seçeneğini açın. O zaman zar atmadan önce katlayamazsınız.</p>
+
+<h3>Hamle yapmak</h3>
+<p>Attığınız her zar, bir pulu o sayı kadar ok ilerletmenizi sağlar. Çift atarsanız (iki zar aynı gelirse) her zarı iki kez oynarsınız.</p>
+<ul>
+  <li><strong>Bir pula tıklayın.</strong> Sol tık, pulu soldaki zarın sayısı kadar oynatır. Sağ tık, sağdaki zarın sayısı kadar oynatır.</li>
+  <li><strong>Bir pulu sürükleyin.</strong> İstediğiniz oka sürükleyin ve bırakın.</li>
+</ul>
+<p>Kullandığınız zar soluklaşır.</p>
+
+<h3>Hamlenizi bitirmek</h3>
+<p>Tüm zarlarınızı kullandığınızda hamlenizi onaylamak için zarlara tıklayın. Sonra bilgisayar oynar.</p>
+<p>Zarlara tıklamak istemiyorsanız sol menüde <span class="ui">Auto confirm</span> seçeneğini açın. O zaman SHARK hamleniz tamamlanır tamamlanmaz onu oynar.</p>
+
+<h3>Bir hamleyi geri almak</h3>
+<p>Bir pulu oynattıktan sonra tahtanın sol yarısında bir <span class="btn">Undo</span> butonu belirir. Hamleyi siz onaylamadan önce geri alır.</p>
+<p>Varsayılan olarak <span class="ui">Undo</span>, bu sırada oynattığınız tüm pulları geri alır. Bunu <span class="ui">Settings</span> &gt; <span class="ui">Game</span> &gt; <span class="ui">Undo takes back</span> yolundan, her seferinde bir pul geri alacak şekilde değiştirebilirsiniz.</p>
+
+<h3>Tahtanın üstündeki diğer butonlar</h3>
+<table>
+  <tr><th>Buton</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Hint</span></td><td>Zarınız için en iyi hamleleri, en iyisi önde olacak şekilde gösteren bir pencere açar. Aşağıdaki <a href="#hint">Hint penceresi</a> bölümüne bakın.</td></tr>
+  <tr><td><span class="ui">Resign</span></td><td>Oyunu bırakır. İki seçenekli küçük bir menü açılır. İlk seçenek <span class="ui">Resign game</span>, <span class="ui">Resign gammon</span> veya <span class="ui">Resign backgammon</span> olur ve yanında vermiş olacağınız puan sayısı yazar. SHARK, konumunuza uyanı seçer. İkinci seçenek <span class="ui">Resign match</span> olup tüm maçı bırakır. Çekilme hemen geçerli olur. Rakibin onay vermesi gerekmez.</td></tr>
+</table>
+
+<p>Tahtanın üstünde Save butonu yoktur. Bir maçı kaydetmek için <span class="ui">Ctrl+S</span> tuşlarına basın. Bkz. <a href="10-files.html#save">Dosyalar</a>.</p>
+
+<h3 id="hint">Hint penceresi</h3>
+<p>Sıra sizdeyken ve zarı attıktan sonra <span class="ui">Hint</span> butonuna tıklayın. Zarınız için en iyi hamlelerin, en iyisi önde olacak şekilde bir tablosunu gösteren küçük bir pencere açılır.</p>
+<table>
+  <tr><th>Sütun</th><th>Ne gösterir</th></tr>
+  <tr><td><span class="ui">#</span></td><td>Hamlenin sırası. 1 en iyi hamledir.</td></tr>
+  <tr><td><span class="ui">Move</span></td><td>Hamlenin kendisi.</td></tr>
+  <tr><td><span class="ui">Equity</span></td><td>Bu hamleden sonraki konum için SHARK'ın verdiği puan. Daha yüksek sayı sizin için daha iyidir.</td></tr>
+  <tr><td><span class="ui">Diff.</span></td><td>Bu hamlenin en iyi hamleden ne kadar daha kötü olduğu. En iyi hamlenin burada sayısı yoktur.</td></tr>
+  <tr><td><span class="ui">Win</span>, <span class="ui">Gammon</span>, <span class="ui">Backgammon</span></td><td>Bu hamleden sonraki şanslarınız, yüzde olarak.</td></tr>
+</table>
+<ul>
+  <li>Pencere en iyi 3 hamleyi gösterir. En iyi 10 hamleyi görmek için <span class="ui">Show more</span> butonuna tıklayın. Geri dönmek için <span class="ui">Show fewer</span> butonuna tıklayın.</li>
+  <li>Hamleyi tahtada oklarla görmek için bir satıra tıklayın.</li>
+  <li>Bir satır seçiliyken hamleyi oynamak için <span class="ui">Play this move</span> butonuna tıklayın.</li>
+  <li>İşiniz bitince <span class="ui">Close</span> butonuna tıklayın.</li>
+</ul>
+<p>Hint bir analiz seviyesi kullanır. Bkz. <a href="05-analysis.html#hint-tutor">Hint ve Tutor</a>.</p>
+
+<h2 id="cube">Katlama küpü</h2>
+<p>Küp, üzerinde bir sayı olan bloktur. Bir oyunun bahsini yükseltir. Zar atmadan önce bir katlama önerebilirsiniz. Diğer oyuncu da kabul etmeye ya da pas geçmeye karar verir.</p>
+<p>Tüm kurallar <a href="03-playing-the-cube.html">Küp ile oynamak</a> sayfasındadır. Bir maçın tamamını küp kapalı olarak da oynayabilirsiniz. Play ekranındaki <span class="ui">Cube</span> seçeneğiyle küpü kapatın.</p>
+
+<h2 id="leaving">Bir maçtan ayrılmak</h2>
+<p>Başlangıç ekranına dönmek için sol menüdeki <span class="ui">Home</span> butonuna tıklayın. Bir maç hâlâ sürüyorsa SHARK <em>Leave this match?</em> diye sorar. <span class="ui">Cancel</span>, <span class="ui">Leave</span> veya <span class="ui">Save and leave</span> seçeneklerinden birini seçebilirsiniz.</p>
+<p>Bir maç bittiğinde ekran, maça geriye dönüp bakabilmeniz için değişir. Bkz. <a href="05-analysis.html">Analiz</a> ve <a href="06-game-review.html">Game Review</a>.</p>
+
+<div class="pager"><a href="index.html">&larr; İçindekiler</a><a href="02-match-screen.html">2. Maç ekranı &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

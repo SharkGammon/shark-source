@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Der Match-Bildschirm - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/02-match-screen.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/02-match-screen.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/02-match-screen.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/02-match-screen.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/02-match-screen.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html" class="current"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Der Match-Bildschirm</h1>
+<p class="lead">Ein Rundgang durch alles, was Sie beim Spielen sehen: das Brett, das linke Menü, die Spielerkarten, die Schaltflächen und das rechte Panel.</p>
+
+<h2 id="overview">Das große Ganze</h2>
+<p>Der Match-Bildschirm hat fünf Hauptbereiche, von links nach rechts:</p>
+<ol>
+  <li>Das <a href="#left-menu">linke Menü</a> mit den Schnelleinstellungen.</li>
+  <li>Die <a href="#cards">Spielerkarten</a>: Ihr Gegner oben, das Match in der Mitte, Sie unten.</li>
+  <li>Das <a href="#board">Brett</a> mit den Schaltflächen <a href="#toolbar">darüber</a>.</li>
+  <li>Das <a href="#panel">rechte Panel</a> mit der Zugliste und der Analysekarte.</li>
+  <li>Die Statuszeile ganz unten. Sie sagt Ihnen, was gerade passiert ist, zum Beispiel <em>Betty moves 24/18(2) 13/7(2).</em></li>
+</ol>
+
+<h2 id="left-menu">Das linke Menü</h2>
+<p>Das dunkelblaue Menü auf der linken Seite hat drei Teile.</p>
+<ul>
+  <li><span class="ui">Home</span> oben. Es bringt Sie zurück zum Startbildschirm. Wenn Ihr Match noch läuft, fragt SHARK vorher nach.</li>
+  <li><span class="ui">QUICK SETTINGS</span> in der Mitte. Jede davon ist ein Schalter, den Sie jederzeit ändern können, auch mitten in einem Spiel.</li>
+  <li><span class="ui">Settings</span> unten. Es öffnet das vollständige Einstellungsfenster.</li>
+</ul>
+<p>Ein kleiner Reiter am rechten Rand des Menüs blendet es aus. Klicken Sie noch einmal auf den Reiter, um das Menü wieder zu zeigen. Blenden Sie das Menü aus, wenn Sie mehr Platz für das Brett möchten.</p>
+
+<h3>Schnelleinstellungen</h3>
+<table>
+  <tr><th>Schalter</th><th>Was er tut</th></tr>
+  <tr><td><span class="ui">Sound</span></td><td>Schaltet alle Töne ein oder aus.</td></tr>
+  <tr><td><span class="ui">Auto Roll</span></td><td>Ein: Ihre Würfel werden immer für Sie geworfen, daher können Sie vor dem Würfeln nicht verdoppeln. Aus: Sie klicken auf <span class="ui">Roll</span>, wenn Sie verdoppeln dürfen. Wenn Sie nicht verdoppeln dürfen, werden die Würfel trotzdem für Sie geworfen.</td></tr>
+  <tr><td><span class="ui">Auto confirm</span></td><td>Ein: SHARK spielt Ihren Zug, sobald er vollständig ist. Sie müssen nicht auf die Würfel klicken. Aus: Sie klicken selbst auf die Würfel.</td></tr>
+  <tr><td><span class="ui">Pip counts</span></td><td>Zeigt oder verbirgt die Pip Counts auf der Bar des Bretts. Siehe <a href="#pips">Pip Count</a> weiter unten.</td></tr>
+  <tr><td><span class="ui">Rotate board</span></td><td>Spiegelt das Brett, sodass die Steine in die andere Richtung um das Brett laufen.</td></tr>
+  <tr><td><span class="ui">Animation</span></td><td>Wie sich die Steine auf dem Brett bewegen: <span class="ui">Off</span>, <span class="ui">Normal</span>, <span class="ui">Fast</span> oder <span class="ui">Very fast</span>.</td></tr>
+</table>
+
+<h2 id="cards">Die Spielerkarten</h2>
+<p>Die Spalte links neben dem Brett hat drei Karten.</p>
+<ul>
+  <li><strong>Die obere Karte</strong> zeigt Ihren Gegner: ein Bild, den Namen und den Spielstand.</li>
+  <li><strong>Die mittlere Karte</strong> zeigt das Match. Sie zeigt die Matchlänge in großen Zahlen. Darunter steht ein Label, <span class="ui">Crawford game</span>. Das Label ist meistens blass. Es leuchtet auf, wenn das aktuelle Spiel das Crawford-Spiel ist. Siehe <a href="03-playing-the-cube.html#crawford">Mit dem Doppelwürfel spielen</a>. In einem Spiel ohne Limit steht stattdessen das Label <span class="ui">Jacoby</span>.</li>
+  <li><strong>Die untere Karte</strong> zeigt Sie.</li>
+</ul>
+<p>Die Bilder funktionieren so:</p>
+<ul>
+  <li>Ein Bot zeigt sein eigenes Porträt.</li>
+  <li>Der einfache Computergegner zeigt die SHARK-Flosse.</li>
+  <li>Ein menschlicher Spieler zeigt den ersten Buchstaben des Namens in einem blauen Quadrat. Sie können stattdessen Ihr eigenes Foto verwenden. Klicken Sie auf Ihr Bild und wählen Sie ein Foto.</li>
+</ul>
+<p>Ein kleiner Kreis neben jedem Namen zeigt die Farbe der Steine dieses Spielers.</p>
+
+<h2 id="board">Das Brett</h2>
+<p>Das Brett ist der Hauptteil des Bildschirms.</p>
+<ul>
+  <li>Die 24 Punkte sind entlang der Ränder nummeriert. Die Nummern 1 bis 6 sind Ihr Heimfeld, wenn das Brett nicht gedreht ist. Sie liegen unten rechts.</li>
+  <li>Die Bar ist der senkrechte Streifen in der Mitte. Geschlagene Steine warten dort.</li>
+  <li>Die Ablagefächer zum Abtragen liegen auf der rechten Seite des Bretts.</li>
+  <li>Die beiden Würfel erscheinen auf der rechten Brettseite. Ein Würfel wird blass, nachdem Sie ihn benutzt haben.</li>
+</ul>
+
+<h3 id="cube-on-board">Der Doppelwürfel</h3>
+<p>Der Doppelwürfel steht am linken Rand des Bretts.</p>
+<ul>
+  <li>Wenn niemand den Doppelwürfel besitzt, steht er in der Mitte. Er zeigt <strong>64</strong>. So sieht ein Doppelwürfel aus, der niemandem gehört. Der Wert des Spiels ist trotzdem 1.</li>
+  <li>Nach einer Verdopplung wandert der Doppelwürfel auf die Seite des Spielers, der ihn besitzt. Er zeigt jetzt seinen echten Wert, zum Beispiel 2.</li>
+</ul>
+<p>Mehr dazu unter <a href="03-playing-the-cube.html">Mit dem Doppelwürfel spielen</a>.</p>
+
+<h3 id="reroll-dots">Re-roll-Punkte</h3>
+<p>Im Würfelmodus <span class="ui">Re-roll</span> stehen drei kleine Punkte auf der Bar, neben dem Pip Count jedes Spielers. Sie zeigen die Re-rolls, die dieser Spieler in diesem Spiel noch hat. Ein gefüllter Punkt ist ein Re-roll, der noch da ist. Ein Ring ist ein Re-roll, der schon benutzt wurde. Siehe <a href="04b-re-roll.html">Re-roll</a>.</p>
+
+<h3 id="pips">Pip Count</h3>
+<p>Ein Pip Count ist die Zahl der Pips, die ein Spieler noch ziehen muss, um alle seine Steine ins Heimfeld zu bringen und vom Brett zu tragen. Eine niedrigere Zahl bedeutet, dass der Spieler im Rennen vorn liegt.</p>
+<p>Wenn <span class="ui">Pip counts</span> eingeschaltet ist, wird der Pip Count jedes Spielers auf der Bar angezeigt. Die obere Zahl gehört dem Spieler oben auf dem Brett. Die untere Zahl gehört dem Spieler unten auf dem Brett.</p>
+<p>Unter <span class="ui">Settings</span> &gt; <span class="ui">Appearance</span> können Sie wählen, was die Zahlen zeigen: <span class="ui">Off</span>, <span class="ui">Pips</span> oder <span class="ui">EPC</span>.</p>
+
+<h3>Schaltflächen auf dem Brett</h3>
+<p>Manche Schaltflächen erscheinen auf dem Brett nur dann, wenn Sie sie benutzen können.</p>
+<table>
+  <tr><th>Schaltfläche</th><th>Wo</th><th>Wann sie erscheint</th></tr>
+  <tr><td><span class="btn primary">Roll</span></td><td>Rechte Hälfte</td><td>Zu Beginn Ihres Zuges, wenn Sie verdoppeln dürfen und Auto Roll aus ist.</td></tr>
+  <tr><td><span class="btn">Double</span></td><td>Linke Hälfte</td><td>Zu Beginn Ihres Zuges, zur gleichen Zeit wie <span class="ui">Roll</span>.</td></tr>
+  <tr><td><span class="btn">Undo</span></td><td>Linke Hälfte</td><td>Nachdem Sie einen Stein gezogen haben und bevor Sie den Zug bestätigen.</td></tr>
+  <tr><td><span class="btn">Re-roll</span> und <span class="btn primary">Confirm</span></td><td>Linke Hälfte und rechte Hälfte</td><td>Nur im Würfelmodus <span class="ui">Re-roll</span>: nachdem Sie gewürfelt haben, wenn Sie noch einen Re-roll haben. Siehe <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="btn primary">Take</span> und <span class="btn">Pass</span></td><td>Rechte Hälfte</td><td>Wenn der Gegner Sie verdoppelt. Der angebotene Doppelwürfel wird auf der linken Hälfte gezeigt.</td></tr>
+</table>
+<p>Die Schaltflächen ändern ihre Farbe, wenn der Zeiger darüber steht.</p>
+
+<h2 id="toolbar">Die Schaltflächen über dem Brett</h2>
+<p>Zwei Schaltflächen stehen über der Mitte des Bretts: <span class="ui">Hint</span> und <span class="ui">Resign</span>. Sie werden unter <a href="01-getting-started.html#moving">Erste Schritte</a> erklärt.</p>
+<p>Zwei weitere Schaltflächen sind oben rechts:</p>
+<ul>
+  <li><span class="ui">Panel</span> blendet das rechte Panel aus oder ein. Blenden Sie es aus, damit das Brett mehr Platz hat.</li>
+  <li><span class="ui">Stop</span> unterbricht den Vorgang, der gerade läuft. Wenn nichts läuft, ist die Schaltfläche grau. Sie wird rot, solange SHARK beschäftigt ist, zum Beispiel bei einem Match zwischen zwei Computern.</li>
+</ul>
+
+<h2 id="panel">Das rechte Panel</h2>
+<p>Das rechte Panel hat zwei Karten.</p>
+
+<h3>Die Zugliste</h3>
+<p>Die obere Karte listet jeden Zug des Matches auf.</p>
+<ul>
+  <li>Das Menü oben wählt das Spiel aus. Zum Beispiel <span class="ui">Game 1: 0 - 0</span>.</li>
+  <li>Die Spalten zeigen die Zugnummer und dann eine Spalte für jeden Spieler. Jede Zelle enthält einen Zug wie <em>13/7 8/7</em> oder eine Aktion mit dem Doppelwürfel wie <em>Double to 2</em> oder <em>Take</em>.</li>
+  <li>Klicken Sie auf einen Zug, um das Brett so zu sehen, wie es in diesem Moment war. Mit den Pfeiltasten links und rechts gehen Sie durch die Züge.</li>
+</ul>
+<p>Nachdem ein Match analysiert wurde, erscheinen kleine Markierungen neben den Zügen. Siehe <a href="07-move-marks.html">Zugmarkierungen</a>.</p>
+
+<h3>Die Analysekarte</h3>
+<p>Die untere Karte zeigt die Analyse des Zuges, den Sie ausgewählt haben. Solange Sie das Match nicht analysiert haben, steht dort <em>No analysis available</em>. Siehe <a href="05-analysis.html">Analyse</a>.</p>
+
+<h2 id="after">Nach dem Match</h2>
+<p>Wenn ein Match zu Ende ist oder wenn Sie ein gespeichertes Match öffnen, wechselt der Bildschirm in die <strong>Review-Ansicht</strong>:</p>
+<ul>
+  <li>Das linke Menü ist weg. Das Brett bekommt mehr Platz.</li>
+  <li>Eine Leiste oben links hat <span class="ui">Home</span>, <span class="ui">Settings</span> und <span class="ui">Files</span>.</li>
+  <li>Zwei Schaltflächen über dem Brett: <span class="ui">Analyze</span> und <span class="ui">Game Review</span>.</li>
+  <li>Die Schaltflächen <span class="ui">More</span>, <span class="ui">Panel</span> und <span class="ui">Stop</span> sind oben rechts.</li>
+  <li>Das rechte Panel öffnet sich von selbst.</li>
+</ul>
+<p>Nach einem Match, das Sie selbst gestartet haben, erscheint unten auf der Match-Karte eine Schaltfläche <span class="btn primary">Rematch</span>. Sie startet ein neues Match mit denselben Spielern, derselben Matchlänge, demselben Doppelwürfel und denselben Würfeln.</p>
+<p>Die Review-Ansicht wird unter <a href="05-analysis.html">Analyse</a> und <a href="06-game-review.html">Game Review</a> beschrieben.</p>
+
+<div class="pager"><a href="01-getting-started.html">&larr; 1. Erste Schritte</a><a href="03-playing-the-cube.html">3. Mit dem Doppelwürfel spielen &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

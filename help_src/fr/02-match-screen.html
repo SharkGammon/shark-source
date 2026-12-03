@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. L'écran de match - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/02-match-screen.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/02-match-screen.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/02-match-screen.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/02-match-screen.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/02-match-screen.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html" class="current"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>L'écran de match</h1>
+<p class="lead">Une visite de tout ce que vous voyez pendant que vous jouez&nbsp;: le plateau, le menu de gauche, les cartes des joueurs, les boutons et le panneau de droite.</p>
+
+<h2 id="overview">Vue d'ensemble</h2>
+<p>L'écran de match a cinq zones principales, de gauche à droite&nbsp;:</p>
+<ol>
+  <li>Le <a href="#left-menu">menu de gauche</a>, avec les réglages rapides.</li>
+  <li>Les <a href="#cards">cartes des joueurs</a>&nbsp;: votre adversaire en haut, le match au milieu, vous en bas.</li>
+  <li>Le <a href="#board">plateau</a>, avec les boutons <a href="#toolbar">au-dessus</a>.</li>
+  <li>Le <a href="#panel">panneau de droite</a>, avec la liste des coups et la carte d'analyse.</li>
+  <li>La ligne d'état tout en bas. Elle vous dit ce qui vient de se passer, par exemple <em>Betty moves 24/18(2) 13/7(2).</em></li>
+</ol>
+
+<h2 id="left-menu">Le menu de gauche</h2>
+<p>Le menu bleu foncé à gauche a trois parties.</p>
+<ul>
+  <li><span class="ui">Home</span> en haut. Il vous ramène à l'écran d'accueil. Si votre match est encore en cours, SHARK demande avant de partir.</li>
+  <li><span class="ui">QUICK SETTINGS</span> au milieu. Chacun est un interrupteur que vous pouvez changer à tout moment, même au milieu d'une partie.</li>
+  <li><span class="ui">Settings</span> en bas. Il ouvre la fenêtre Settings complète.</li>
+</ul>
+<p>Un petit onglet au bord droit du menu le cache. Cliquez de nouveau sur l'onglet pour afficher le menu. Cachez le menu quand vous voulez plus de place pour le plateau.</p>
+
+<h3>Réglages rapides</h3>
+<table>
+  <tr><th>Interrupteur</th><th>Ce qu'il fait</th></tr>
+  <tr><td><span class="ui">Sound</span></td><td>Active ou désactive tous les sons.</td></tr>
+  <tr><td><span class="ui">Auto Roll</span></td><td>Activé&nbsp;: vos dés sont toujours lancés pour vous, vous ne pouvez donc pas doubler avant de lancer. Désactivé&nbsp;: vous cliquez sur <span class="ui">Roll</span> quand vous pouvez doubler. Quand vous ne pouvez pas doubler, les dés sont lancés pour vous de toute façon.</td></tr>
+  <tr><td><span class="ui">Auto confirm</span></td><td>Activé&nbsp;: SHARK joue votre coup dès qu'il est complet. Vous n'avez pas besoin de cliquer sur les dés. Désactivé&nbsp;: vous cliquez vous-même sur les dés.</td></tr>
+  <tr><td><span class="ui">Pip counts</span></td><td>Affiche ou cache les décomptes de pips sur la barre du plateau. Voir <a href="#pips">Décomptes de pips</a> plus bas.</td></tr>
+  <tr><td><span class="ui">Rotate board</span></td><td>Retourne le plateau en miroir, de sorte que les pions le parcourent dans l'autre sens.</td></tr>
+  <tr><td><span class="ui">Animation</span></td><td>La façon dont les pions bougent sur le plateau&nbsp;: <span class="ui">Off</span>, <span class="ui">Normal</span>, <span class="ui">Fast</span> ou <span class="ui">Very fast</span>.</td></tr>
+</table>
+
+<h2 id="cards">Les cartes des joueurs</h2>
+<p>La colonne à gauche du plateau a trois cartes.</p>
+<ul>
+  <li><strong>La carte du haut</strong> montre votre adversaire&nbsp;: une image, le nom et le score.</li>
+  <li><strong>La carte du milieu</strong> montre le match. Elle affiche la longueur du match en gros chiffres. En dessous se trouve une étiquette, <span class="ui">Crawford game</span>. L'étiquette est pâle la plupart du temps. Elle s'allume quand la partie en cours est la partie Crawford. Voir <a href="03-playing-the-cube.html#crawford">Jouer avec le videau</a>. Dans une partie illimitée, l'étiquette est <span class="ui">Jacoby</span> à la place.</li>
+  <li><strong>La carte du bas</strong> vous montre.</li>
+</ul>
+<p>Les images fonctionnent ainsi&nbsp;:</p>
+<ul>
+  <li>Un bot montre son propre portrait.</li>
+  <li>L'adversaire ordinateur simple montre l'aileron de SHARK.</li>
+  <li>Un joueur humain montre la première lettre de son nom dans un carré bleu. Vous pouvez utiliser votre propre photo à la place. Cliquez sur votre image et choisissez une photo.</li>
+</ul>
+<p>Un petit cercle à côté de chaque nom montre la couleur des pions de ce joueur.</p>
+
+<h2 id="board">Le plateau</h2>
+<p>Le plateau est la partie principale de l'écran.</p>
+<ul>
+  <li>Les 24 points sont numérotés le long des bords. Les numéros 1 à 6 forment votre jan intérieur quand le plateau n'est pas tourné. Ils sont en bas à droite.</li>
+  <li>La barre est la bande verticale au milieu. Les pions frappés y attendent.</li>
+  <li>Les bacs de sortie sont sur le côté droit du plateau.</li>
+  <li>Les deux dés apparaissent sur la moitié droite du plateau. Un dé devient pâle après que vous l'avez utilisé.</li>
+</ul>
+
+<h3 id="cube-on-board">Le videau</h3>
+<p>Le videau est posé au bord gauche du plateau.</p>
+<ul>
+  <li>Quand personne ne possède le videau, il est au milieu. Il affiche <strong>64</strong>. C'est l'aspect d'un videau qui n'appartient à personne. La valeur de la partie est toujours 1.</li>
+  <li>Après un double, le videau passe du côté du joueur qui le possède. Il affiche alors sa vraie valeur, par exemple 2.</li>
+</ul>
+<p>Pour en savoir plus, voir <a href="03-playing-the-cube.html">Jouer avec le videau</a>.</p>
+
+<h3 id="reroll-dots">Points Re-roll</h3>
+<p>Dans le mode de dés <span class="ui">Re-roll</span>, trois petits points se trouvent sur la barre, à côté du décompte de pips de chaque joueur. Ils montrent les re-rolls qui restent à ce joueur dans cette partie. Un point plein est un re-roll qui reste. Un anneau est un re-roll déjà utilisé. Voir <a href="04b-re-roll.html">Re-roll</a>.</p>
+
+<h3 id="pips">Décomptes de pips</h3>
+<p>Le décompte de pips est le nombre de pips dont un joueur a encore besoin pour ramener tous ses pions à la maison et les sortir du plateau. Un nombre plus bas signifie que le joueur est en avance dans la course.</p>
+<p>Quand <span class="ui">Pip counts</span> est activé, le décompte de chaque joueur est dessiné sur la barre. Le nombre du haut appartient au joueur du haut du plateau. Le nombre du bas appartient au joueur du bas.</p>
+<p>Dans <span class="ui">Settings</span> &gt; <span class="ui">Appearance</span>, vous pouvez choisir ce que les nombres montrent&nbsp;: <span class="ui">Off</span>, <span class="ui">Pips</span> ou <span class="ui">EPC</span>.</p>
+
+<h3>Boutons sur le plateau</h3>
+<p>Certains boutons apparaissent sur le plateau seulement quand vous pouvez les utiliser.</p>
+<table>
+  <tr><th>Bouton</th><th>Où</th><th>Quand il apparaît</th></tr>
+  <tr><td><span class="btn primary">Roll</span></td><td>Moitié droite</td><td>Au début de votre tour, quand vous pouvez doubler et que Auto Roll est désactivé.</td></tr>
+  <tr><td><span class="btn">Double</span></td><td>Moitié gauche</td><td>Au début de votre tour, en même temps que <span class="ui">Roll</span>.</td></tr>
+  <tr><td><span class="btn">Undo</span></td><td>Moitié gauche</td><td>Après que vous avez déplacé un pion et avant que vous ne confirmiez le coup.</td></tr>
+  <tr><td><span class="btn">Re-roll</span> et <span class="btn primary">Confirm</span></td><td>Moitié gauche et moitié droite</td><td>Seulement dans le mode de dés <span class="ui">Re-roll</span>&nbsp;: après que vous avez lancé les dés, quand il vous reste un re-roll. Voir <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="btn primary">Take</span> et <span class="btn">Pass</span></td><td>Moitié droite</td><td>Quand l'adversaire vous double. Le videau proposé est affiché sur la moitié gauche.</td></tr>
+</table>
+<p>Les boutons changent de couleur quand le pointeur est dessus.</p>
+
+<h2 id="toolbar">Les boutons au-dessus du plateau</h2>
+<p>Deux boutons se trouvent au-dessus du milieu du plateau : <span class="ui">Hint</span> et <span class="ui">Resign</span>. Ils sont expliqués dans <a href="01-getting-started.html#moving">Premiers pas</a>.</p>
+<p>Deux autres boutons sont en haut à droite&nbsp;:</p>
+<ul>
+  <li><span class="ui">Panel</span> cache ou affiche le panneau de droite. Cachez-le pour donner plus de place au plateau.</li>
+  <li><span class="ui">Stop</span> interrompt le processus en cours. Il est grisé quand rien ne tourne. Il devient rouge pendant que SHARK travaille, par exemple pendant un match entre deux ordinateurs.</li>
+</ul>
+
+<h2 id="panel">Le panneau de droite</h2>
+<p>Le panneau de droite a deux cartes.</p>
+
+<h3>La liste des coups de la partie</h3>
+<p>La carte du haut liste chaque coup du match.</p>
+<ul>
+  <li>Le menu du haut sélectionne la partie. Par exemple, <span class="ui">Game 1: 0 - 0</span>.</li>
+  <li>Les colonnes montrent le numéro du coup, puis une colonne par joueur. Chaque cellule contient un coup comme <em>13/7 8/7</em> ou une action de videau comme <em>Double to 2</em> ou <em>Take</em>.</li>
+  <li>Cliquez sur un coup pour voir le plateau tel qu'il était à ce moment. Les flèches gauche et droite du clavier parcourent les coups.</li>
+</ul>
+<p>Une fois le match analysé, de petites marques apparaissent à côté des coups. Voir <a href="07-move-marks.html">Marques des coups</a>.</p>
+
+<h3>La carte d'analyse</h3>
+<p>La carte du bas montre l'analyse du coup que vous avez sélectionné. Tant que vous n'avez pas analysé le match, elle affiche <em>No analysis available</em>. Voir <a href="05-analysis.html">Analyse</a>.</p>
+
+<h2 id="after">Après le match</h2>
+<p>Quand un match se termine, ou quand vous ouvrez un match enregistré, l'écran passe à l'<strong>affichage de revue</strong>&nbsp;:</p>
+<ul>
+  <li>Le menu de gauche disparaît. Le plateau a plus de place.</li>
+  <li>Une barre en haut à gauche contient <span class="ui">Home</span>, <span class="ui">Settings</span> et <span class="ui">Files</span>.</li>
+  <li>Deux boutons au-dessus du plateau&nbsp;: <span class="ui">Analyze</span> et <span class="ui">Game Review</span>.</li>
+  <li>Les boutons <span class="ui">More</span>, <span class="ui">Panel</span> et <span class="ui">Stop</span> sont en haut à droite.</li>
+  <li>Le panneau de droite s'ouvre tout seul.</li>
+</ul>
+<p>Après un match que vous avez démarré vous-même, un bouton <span class="btn primary">Rematch</span> apparaît au bas de la carte du match. Il démarre un nouveau match avec les mêmes joueurs, la même longueur de match, le même videau et les mêmes dés.</p>
+<p>L'affichage de revue est décrit dans <a href="05-analysis.html">Analyse</a> et <a href="06-game-review.html">Game Review</a>.</p>
+
+<div class="pager"><a href="01-getting-started.html">&larr; 1. Premiers pas</a><a href="03-playing-the-cube.html">3. Jouer avec le videau &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

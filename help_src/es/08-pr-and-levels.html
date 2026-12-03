@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. PR y niveles de juego - SHARK Ayuda</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Ayuda</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/08-pr-and-levels.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/08-pr-and-levels.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/08-pr-and-levels.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/08-pr-and-levels.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="es" aria-current="true">Español</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/08-pr-and-levels.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenido de la ayuda">
+  <h2>SHARK Ayuda</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenido</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primeros pasos</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La pantalla del partido</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jugar con el cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Análisis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marcas de jugada</a></li>
+    <li><a href="08-pr-and-levels.html" class="current"><span class="num">9.</span>PR y niveles de juego</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Los bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Archivos</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Atajos de teclado</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glosario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career y Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>Preguntas frecuentes y Novedades</a></li>
+  </ol>
+</nav>
+<main>
+<h1>PR y niveles de juego</h1>
+<p class="lead">Un número que le dice qué tan bien jugó y el nivel que le corresponde.</p>
+
+<h2 id="what-is-pr">Qué es el PR</h2>
+<p><strong>PR</strong> significa Performance Rating (índice de rendimiento). Es un número que mide qué tan bien jugó un jugador en un partido o en una partida.</p>
+<ul>
+  <li>Un PR <strong>más bajo</strong> es mejor.</li>
+  <li>Un PR de 0 significa que todas las decisiones fueron la mejor opción.</li>
+  <li>Un PR más alto significa que se perdió más equity por errores.</li>
+</ul>
+<p>El PR no depende de la suerte. Solo mira sus decisiones. Se puede perder un partido con un PR muy bueno y se puede ganar con uno malo.</p>
+
+<h2 id="formula">Cómo se calcula el PR</h2>
+<p>El PR se basa en el equity que usted perdió en cada decisión. Para cada decisión, la pérdida es el equity de la mejor opción menos el equity de su opción. Si usted eligió la mejor opción, la pérdida es 0.</p>
+<div class="tip">
+  <div class="box-title">La fórmula</div>
+  <p><strong>PR = 500 &times; (equity total perdido &divide; número de decisiones contadas)</strong></p>
+  <p>Es lo mismo que la pérdida media de equity por decisión, multiplicada por 500.</p>
+</div>
+
+<h3>Un ejemplo</h3>
+<p>Este ejemplo usa números inventados. Supongamos que su partido tiene 60 decisiones contadas. En todo el partido usted perdió un total de 0.42 de equity por errores.</p>
+<ol>
+  <li>Pérdida media por decisión: 0.42 &divide; 60 = 0.007</li>
+  <li>PR: 0.007 &times; 500 = <strong>3.50</strong></li>
+</ol>
+<p>Un PR de 3.50 está en el rango Grandmaster. Vea la tabla de más abajo.</p>
+
+<h3 id="counted">Qué decisiones cuentan</h3>
+<p>No todas las decisiones se cuentan. Estas son las reglas, una por una.</p>
+
+<h4>Jugadas de fichas</h4>
+<p>Una jugada de fichas se cuenta cuando se cumplen las dos condiciones siguientes:</p>
+<ul>
+  <li>Había más de una jugada legal. Una jugada forzada no se cuenta.</li>
+  <li>Las jugadas no eran todas iguales. Si la mejor y la peor jugada difieren en menos de 0.001, la jugada no se cuenta.</li>
+</ul>
+<p>La pérdida es el equity de la mejor jugada menos el equity de la jugada que usted hizo.</p>
+
+<h4>Decisiones con el cubo</h4>
+<ul>
+  <li><strong>Doblar.</strong> Se cuenta cada doble que usted hace. La pérdida es 0 si doblar era lo correcto. Si fue un error, la pérdida es cuánto peor fue que la mejor acción con el cubo.</li>
+  <li><strong>Aceptar.</strong> Se cuenta cada vez que acepta. La pérdida es 0 si aceptar era lo correcto. Si rechazar era mejor, la pérdida es la diferencia.</li>
+  <li><strong>Rechazar.</strong> Se cuenta cada vez que rechaza. La pérdida es 0 si rechazar era lo correcto. Si aceptar era mejor, la pérdida es la diferencia.</li>
+  <li><strong>No doblar.</strong> Un turno en el que podía haber doblado pero no lo hizo se cuenta <em>solo cuando la decisión estaba reñida</em>. Deben cumplirse las dos condiciones siguientes:
+    <ul>
+      <li>Usted iba por delante. Eso significa que el equity de no doblar es mayor que 0.</li>
+      <li>Doblar no habría sido mucho peor que no doblar. Después de un doble, su rival elige la respuesta (aceptar o rechazar) que mejor le conviene. Su equity después de esa respuesta debe estar a menos de 0.200 por debajo de su equity de no doblar.</li>
+    </ul>
+    Si doblar era mejor, la pérdida es la diferencia. Si no doblar era lo correcto, la pérdida es 0. Cuando la decisión no está reñida, no se cuenta en absoluto.
+  </li>
+</ul>
+<p>Las decisiones sobre abandonar no se cuentan. Las decisiones con el cubo se cuentan solo cuando el cubo está en uso y el partido se analizó con las decisiones con el cubo activadas.</p>
+
+<h4>Jugadas de fichas y juego con el cubo por separado</h4>
+<p>El Game Review muestra el PR de las jugadas de fichas y de las decisiones con el cubo por separado, y un PR para ambos juntos. Cada uno usa solo sus propias decisiones contadas.</p>
+
+<h3>Cuánto confiar en un PR</h3>
+<ul>
+  <li>Una partida corta tiene pocas decisiones, así que su PR puede subir o bajar mucho. Un partido entero da un número más estable.</li>
+  <li>El PR depende del <a href="05-analysis.html#levels">nivel de análisis</a>. Un nivel más profundo puede encontrar algunos errores más. Compare números de PR solo cuando provengan del mismo nivel.</li>
+</ul>
+
+<h2 id="levels">Niveles de juego</h2>
+<p>SHARK convierte el PR en un <strong>nivel de juego</strong>, un nombre más fácil de entender. El nivel se muestra con el PR en el <a href="06-game-review.html">Game Review</a>.</p>
+<table>
+  <tr><th>PR</th><th>Nivel de juego</th></tr>
+  <tr><td>Menos de 2.50</td><td>Super Grandmaster (SGM)</td></tr>
+  <tr><td>2.50 a 3.99</td><td>Grandmaster (GM)</td></tr>
+  <tr><td>4.00 a 5.49</td><td>International Master (IM)</td></tr>
+  <tr><td>5.50 a 6.99</td><td>Master (M)</td></tr>
+  <tr><td>7.00 a 9.99</td><td>Expert</td></tr>
+  <tr><td>10.00 a 14.99</td><td>Advanced</td></tr>
+  <tr><td>15.00 a 19.99</td><td>Intermediate</td></tr>
+  <tr><td>20.00 a 27.99</td><td>Novice</td></tr>
+  <tr><td>28.00 o más</td><td>Beginner</td></tr>
+</table>
+<p>Las abreviaturas SGM, GM, IM y M aparecen en algunos nombres de bots, por ejemplo <em>SGM Carl</em> o <em>IM Blake</em>.</p>
+
+<h3>Redondeo</h3>
+<p>El nivel se elige a partir del PR <em>tal como se muestra</em>, redondeado a dos decimales. Así nunca ve un PR junto a un nivel que no le corresponde.</p>
+<p>Por ejemplo, un PR de 2.496 se muestra como 2.50. Por eso el nivel es Grandmaster, porque 2.50 es el primer valor del rango Grandmaster. Un PR de 2.494 se muestra como 2.49 y es Super Grandmaster.</p>
+
+<h3>Tres niveles en la ventana Details</h3>
+<p>La ventana <span class="ui">Details</span> del Game Review tiene una fila <span class="ui">Playing level</span> en cada pestaña. El nivel de la pestaña <span class="ui">Overall</span> viene del PR general. El nivel de <span class="ui">Checker play</span> viene del PR de las jugadas de fichas. El nivel de <span class="ui">Cube play</span> viene del PR del cubo. Por eso un mismo jugador puede tener niveles distintos en las tres pestañas.</p>
+<p>Si un jugador no tiene decisiones contadas en una pestaña, el PR y el nivel muestran <em>n/a</em>.</p>
+
+<h2 id="bots">PR y los bots</h2>
+<p>Cada bot tiene un <strong>Median PR</strong> en la lista de bots. Es el PR típico de ese bot a lo largo de muchos partidos. Le ayuda a elegir un rival: un bot con un Median PR cercano a su propio PR es un rival equilibrado para usted. Vea <a href="01-getting-started.html#choose-bot">Elegir un bot</a>.</p>
+<div class="note">
+  <div class="box-title">Longitud del partido y PR de un bot</div>
+  <p>En un <strong>partido a 1 punto</strong>, un bot puede no jugar a su nivel de PR. Para ver a un bot jugar a su nivel de PR, juegue un partido de <strong>al menos 3 puntos</strong>.</p>
+</div>
+
+<div class="pager"><a href="07-move-marks.html">&larr; 8. Marcas de jugada</a><a href="09-the-bots.html">10. Los bots &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. PR and playing levels - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><span class="current" lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/08-pr-and-levels.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/08-pr-and-levels.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/08-pr-and-levels.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/08-pr-and-levels.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/08-pr-and-levels.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Help contents">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contents</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Getting started</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>The match screen</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Playing the cube</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analysis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Move marks</a></li>
+    <li><a href="08-pr-and-levels.html" class="current"><span class="num">9.</span>PR and playing levels</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>The bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Files</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Keyboard shortcuts</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossary</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career and Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ and What's new</a></li>
+  </ol>
+</nav>
+<main>
+<h1>PR and playing levels</h1>
+<p class="lead">One number that tells you how well you played, and the level that goes with it.</p>
+
+<h2 id="what-is-pr">What PR is</h2>
+<p><strong>PR</strong> means Performance Rating. It is a number that measures how well a player played in a match or in a game.</p>
+<ul>
+  <li>A <strong>lower</strong> PR is better.</li>
+  <li>A PR of 0 means that every decision was the best one.</li>
+  <li>A higher PR means more equity was lost through mistakes.</li>
+</ul>
+<p>PR does not depend on luck. It looks only at your decisions. You can lose a match with a very good PR, and you can win with a poor one.</p>
+
+<h2 id="formula">How PR is calculated</h2>
+<p>PR is based on the equity you lost on each decision. For each decision, the loss is the equity of the best choice minus the equity of your choice. If you played the best choice, the loss is 0.</p>
+<div class="tip">
+  <div class="box-title">The formula</div>
+  <p><strong>PR = 500 &times; (total equity lost &divide; number of counted decisions)</strong></p>
+  <p>This is the same as the average equity loss per decision, multiplied by 500.</p>
+</div>
+
+<h3>An example</h3>
+<p>This example uses made-up numbers. Say your match has 60 counted decisions. Over the whole match you lost a total of 0.42 equity by mistakes.</p>
+<ol>
+  <li>Average loss per decision: 0.42 &divide; 60 = 0.007</li>
+  <li>PR: 0.007 &times; 500 = <strong>3.50</strong></li>
+</ol>
+<p>A PR of 3.50 is in the Grandmaster range. See the table below.</p>
+
+<h3 id="counted">Which decisions count</h3>
+<p>Not every decision is counted. Here are the rules, one by one.</p>
+
+<h4>Checker plays</h4>
+<p>A checker play is counted when both of these are true:</p>
+<ul>
+  <li>There was more than one legal move. A forced move is not counted.</li>
+  <li>The moves were not all equal. If the best and the worst move differ by less than 0.001, the play is not counted.</li>
+</ul>
+<p>The loss is the equity of the best move minus the equity of the move you played.</p>
+
+<h4>Cube decisions</h4>
+<ul>
+  <li><strong>Double.</strong> Every double you make is counted. The loss is 0 if doubling was right. If it was a mistake, the loss is how much worse it was than the best cube action.</li>
+  <li><strong>Take.</strong> Every take is counted. The loss is 0 if taking was right. If passing was better, the loss is the difference.</li>
+  <li><strong>Pass.</strong> Every pass is counted. The loss is 0 if passing was right. If taking was better, the loss is the difference.</li>
+  <li><strong>No double.</strong> A turn where you could have doubled but did not is counted <em>only when the decision was close</em>. Both of these must be true:
+    <ul>
+      <li>You were ahead. That means the equity of not doubling is above 0.</li>
+      <li>Doubling would not have been much worse than not doubling. After a double, your opponent picks the answer (take or pass) that is best for them. Your equity after that answer must be less than 0.200 below your equity of not doubling.</li>
+    </ul>
+    If doubling was better, the loss is the difference. If not doubling was right, the loss is 0. When the decision is not close, it is not counted at all.
+  </li>
+</ul>
+<p>Decisions about resigning are not counted. Cube decisions are counted only when the cube is in use and the match was analyzed with cube decisions switched on.</p>
+
+<h4>Checker play and cube play separately</h4>
+<p>The Game Review shows PR for checker play and for cube decisions separately, and one PR for both together. Each one uses only its own counted decisions.</p>
+
+<h3>How much to trust a PR</h3>
+<ul>
+  <li>A short game has few decisions, so its PR can jump up or down. A whole match gives a steadier number.</li>
+  <li>PR depends on the <a href="05-analysis.html#levels">analysis level</a>. A deeper level can find a few more mistakes. Compare PR numbers only when they come from the same level.</li>
+</ul>
+
+<h2 id="levels">Playing levels</h2>
+<p>SHARK turns the PR into a <strong>playing level</strong>, a name that is easier to understand. The level is shown with the PR in the <a href="06-game-review.html">Game Review</a>.</p>
+<table>
+  <tr><th>PR</th><th>Playing level</th></tr>
+  <tr><td>Below 2.50</td><td>Super Grandmaster (SGM)</td></tr>
+  <tr><td>2.50 to 3.99</td><td>Grandmaster (GM)</td></tr>
+  <tr><td>4.00 to 5.49</td><td>International Master (IM)</td></tr>
+  <tr><td>5.50 to 6.99</td><td>Master (M)</td></tr>
+  <tr><td>7.00 to 9.99</td><td>Expert</td></tr>
+  <tr><td>10.00 to 14.99</td><td>Advanced</td></tr>
+  <tr><td>15.00 to 19.99</td><td>Intermediate</td></tr>
+  <tr><td>20.00 to 27.99</td><td>Novice</td></tr>
+  <tr><td>28.00 and above</td><td>Beginner</td></tr>
+</table>
+<p>The short forms SGM, GM, IM and M appear in some bot names, for example <em>SGM Carl</em> or <em>IM Blake</em>.</p>
+
+<h3>Rounding</h3>
+<p>The level is chosen from the PR <em>as it is shown</em>, rounded to two decimals. So you never see a PR next to a level that does not fit.</p>
+<p>For example, a PR of 2.496 is shown as 2.50. So the level is Grandmaster, because 2.50 is the first value of the Grandmaster range. A PR of 2.494 is shown as 2.49 and is Super Grandmaster.</p>
+
+<h3>Three levels in the Details window</h3>
+<p>The <span class="ui">Details</span> window of the Game Review has a <span class="ui">Playing level</span> row on each tab. The level on the <span class="ui">Overall</span> tab comes from the overall PR. The level on <span class="ui">Checker play</span> comes from the checker PR. The level on <span class="ui">Cube play</span> comes from the cube PR. So one player can have different levels on the three tabs.</p>
+<p>If a player has no counted decisions on a tab, the PR and the level show <em>n/a</em>.</p>
+
+<h2 id="bots">PR and the bots</h2>
+<p>Every bot has a <strong>Median PR</strong> in the bot list. It is the typical PR of that bot over many matches. It helps you choose an opponent: a bot with a Median PR close to your own PR is a fair match for you. See <a href="01-getting-started.html#choose-bot">Choosing a bot</a>.</p>
+<div class="note">
+  <div class="box-title">Match length and a bot's PR</div>
+  <p>In a <strong>1-point match</strong>, a bot may not play at its PR level. To see a bot play at its PR level, play a match of <strong>at least 3 points</strong>.</p>
+</div>
+
+<div class="pager"><a href="07-move-marks.html">&larr; 8. Move marks</a><a href="09-the-bots.html">10. The bots &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

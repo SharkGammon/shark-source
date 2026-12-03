@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Analiz - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/05-analysis.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/05-analysis.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/05-analysis.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/05-analysis.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/05-analysis.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html" class="current"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Analiz</h1>
+<p class="lead">SHARK'ın bir maçın her hamlesini kontrol etmesini sağlayın ve sonucu nasıl okuyacağınızı öğrenin.</p>
+
+<h2 id="what">Analiz ne yapar</h2>
+<p>Analiz, bir maçtaki her kararı inceler: her pul hamlesini ve her küp eylemini. Her karar için SHARK hangi seçimin en iyi olduğunu bulur. Sonra yapılan seçimi onunla karşılaştırır.</p>
+<p>Sonuç, hamlelerin yanında <a href="07-move-marks.html">işaretler</a> olarak, her hamle için bir <a href="#card">kart</a> olarak ve tüm maç için bir <a href="06-game-review.html">Game Review</a> olarak gösterilir.</p>
+<p>Analizin merkezinde bir sayı vardır: <strong>equity</strong>. Equity, SHARK'ın bir konuma ya da bir hamleye verdiği puandır. Daha yüksek sayı sizin için daha iyidir. En iyi hamle ile oynadığınız hamle arasındaki <em>fark</em>, kaybettiğiniz equity'dir. Küçük bir kayıp küçük bir hatadır. Büyük bir kayıp blunder'dır.</p>
+
+<h2 id="start">Bir maç nasıl analiz edilir</h2>
+<h3>Maçtan sonra otomatik olarak</h3>
+<p>Play ekranında <span class="ui">Analyze after match</span> seçeneğini açın. Bir maç bittiğinde SHARK onu analiz eder ve Game Review'u açar. Bu, <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> bölümünde seçtiğiniz seviyeyi kullanır.</p>
+
+<h3>Kayıtlı bir maç</h3>
+<ol>
+  <li>Başlangıç ekranında <span class="ui">Analyze</span> butonuna tıklayın. Bir maç dosyası seçin.</li>
+  <li>Maç, <a href="02-match-screen.html#after">inceleme düzeninde</a> açılır.</li>
+  <li>Tahtanın üstündeki <span class="btn primary">Analyze</span> butonuna tıklayın.</li>
+  <li>SHARK tüm maçı analiz eder. Sonra Game Review kendiliğinden açılır.</li>
+</ol>
+<p><span class="ui">Analyze</span> butonu, <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> bölümünde ayarlanan seviyeyi kullanır. Derin bir seviyede uzun bir maç biraz zaman alabilir. Kesmek isterseniz <a href="#stop">Stop butonunu</a> kullanın.</p>
+<p>İşaretler hamle listesinde yalnızca maç analiz edildikten sonra görünür.</p>
+
+<h2 id="layout">İnceleme düzeni</h2>
+<p>Bir maçı açtığınızda ya da bir maç bittiğinde ekran şöyle görünür:</p>
+<ul>
+  <li>Sol üstteki çubukta <span class="ui">Home</span>, <span class="ui">Settings</span> ve <span class="ui">Files</span> vardır. <span class="ui">Files</span> menüsünde <span class="ui">Open...</span>, <span class="ui">Save...</span> ve <span class="ui">Export...</span> bulunur.</li>
+  <li>Tahtanın üstünde iki buton vardır: <span class="btn primary">Analyze</span> ve <span class="btn">Game Review</span>. <span class="ui">Game Review</span>, <a href="06-game-review.html">inceleme penceresini</a> açar.</li>
+  <li>Sağ panel hamle listesini ve analiz kartını gösterir.</li>
+  <li>Sağ üstteki butonlar <span class="ui">More</span>, <span class="ui">Panel</span> ve <span class="ui">Stop</span> butonlarıdır.</li>
+</ul>
+
+<h3 id="more">More menüsü</h3>
+<table>
+  <tr><th>Madde</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Tahtadaki konumu elle değiştirmenizi sağlar.</td></tr>
+  <tr><td><span class="ui">Direction: play clockwise</span></td><td>Tahtayı ters yönde gösterir; böylece pullar diğer yöne doğru ilerler.</td></tr>
+  <tr><td><span class="ui">End game</span></td><td>Oyun bitene kadar bilgisayarın iki tarafı da oynamasını sağlar. Bu bir çekilme değildir.</td></tr>
+  <tr><td><span class="ui">Copy position</span></td><td>Bir liste: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> ve <span class="ui">Position as text</span>. Her biri konumu panoya kopyalar; böylece başka bir yere yapıştırabilirsiniz. Bir oyundan bir konum gerekir: önce bir hamleye tıklayın.</td></tr>
+  <tr><td><span class="ui">Paste position</span></td><td>Daha önce kopyaladığınız bir konumu yapıştırır.</td></tr>
+</table>
+
+<h3 id="panel">Panel butonu</h3>
+<p><span class="ui">Panel</span>, sağ paneli gizler veya gösterir. Panel gizlendiğinde tahta daha fazla yer kazanır.</p>
+
+<h3 id="stop">Stop butonu</h3>
+<p><span class="ui">Stop</span> sağ üsttedir, <span class="ui">Panel</span> butonunun yanında. Şu anda çalışan işlemi durdurur. SHARK çalışırken kırmızıdır, hiçbir şey çalışmıyorken gridir.</p>
+
+<h2 id="card">Analiz kartı</h2>
+<p>Listeden bir hamleye tıklayın. Sağ panelin altındaki kart, SHARK'ın o hamle hakkında ne düşündüğünü gösterir.</p>
+
+<h3>Kartın üst kısmı</h3>
+<ul>
+  <li>Atışın iki zarı, büyük olan önce, örneğin <span class="die">6</span> <span class="die">5</span>.</li>
+  <li>Atış belirgin şekilde şanslı ya da şanssızsa bir <a href="07-move-marks.html#luck">şans etiketi</a> ve küçük bir sayı.</li>
+  <li>Atış <a href="04-shark-bite.html#analysis-card">Shark Bite</a> tarafından seçildiyse, şans etiketi yerine koyu mavi bir <span class="tag tag-sharkbite">Shark Bite</span> etiketi ve içinde sayı olan küçük bir kutu, örneğin <span class="die rank">2</span>.</li>
+  <li>Sağda <em>Moved</em> ve oynanan hamle.</li>
+  <li>Altında, hamlenin <a href="07-move-marks.html">etiketleri</a>: örneğin <span class="tag tag-best">Best move</span> veya <span class="tag tag-blunder">Blunder</span>. Küp kararı yanlışsa <em>Cube: mistake</em> gibi bir etiket de vardır.</li>
+</ul>
+
+<h3>Aday hamlelerin listesi</h3>
+<p>Başlığın altında, SHARK'ın en çok beğendiği hamlelerin bir listesi vardır. Her satırda şunlar bulunur:</p>
+<ul>
+  <li>Bir sıra numarası: 1 en iyi hamledir.</li>
+  <li>Hamlenin kendisi, kalın harflerle.</li>
+  <li>Sağda bir sayı. En iyi hamle için bu, onun equity'sidir. Diğer her hamle için en iyi hamleyle karşılaştırıldığında kayıptır; parantez içinde, örneğin (-0.075).</li>
+  <li>O hamlenin nasıl değerlendirileceğini gösteren bir <a href="07-move-marks.html">işaret</a>.</li>
+  <li>Şansınız: kazanma şansı ve parantez içinde mars (<strong>G</strong>) ve backgammon (<strong>B</strong>) kazanma şansı.</li>
+</ul>
+<p>Oynadığınız hamlenin sıra numarasının etrafında bir halka ve soluk mavi bir arka plan vardır. Tıkladığınız satır koyu mavidir.</p>
+<p>Varsayılan olarak kart ilk 3 hamleyi gösterir. Oynadığınız hamle de her zaman gösterilir. Daha fazla hamle göstermek için <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> içindeki <span class="ui">Moves shown in the analysis card</span> ayarını değiştirin. 3, 5, 10 veya All seçebilirsiniz.</p>
+
+<h3>Sekmeler ve seviye butonu</h3>
+<p>Kartın altında:</p>
+<ul>
+  <li><span class="ui">Checker</span> sekmesi pul hamlesinin analizini gösterir.</li>
+  <li><span class="ui">Cube</span> sekmesi küp kararının analizini gösterir. Gösterilecek bir küp kararı olduğunda görünür. Bkz. <a href="03-playing-the-cube.html#review">Küp ile oynamak</a>.</li>
+  <li>Sekme şeridinin sağ ucundaki buton, örneğin <span class="ui">2-ply</span>, bu hamleyi hangi seviyenin analiz ettiğini söyler. Bir menü açmak için ona tıklayın. Bir seviye seçin; SHARK bu tek hamleyi o seviyede yeniden analiz eder. Menüde ayrıca <span class="ui">Rollout</span> da vardır. Rollout, konumu rastgele zarlarla çok kez baştan sona oynar. Çok daha uzun sürer ve isteyebileceğiniz en dikkatli kontroldür.</li>
+</ul>
+
+<h2 id="levels">Analiz seviyeleri</h2>
+<p>Analiz seviyesi, SHARK'ın her hamleyi ne kadar derin düşüneceğini belirler. Daha güçlü bir seviye daha yavaştır. Ama 2-ply'dan başlayarak hızlı seviyeler bile çok güçlü bir analiz verir. Güvenilir bir sonuç için en yavaş seviyeye ihtiyacınız yok.</p>
+<p>Seviyeyi <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> &gt; <span class="ui">Analysis level</span> bölümünde seçersiniz. Listedeki seviyeler, en hızlıdan en derine doğru şunlardır:</p>
+<p><strong>0-ply, 1-ply, 2-ply, Instinct, Pulse, Wave, 3-ply, Deep, Fathom, Apex, 4-ply</strong></p>
+<p>Standart seçim 2-ply'dır. Seviyenin yanındaki <span class="ui">Advanced...</span> butonu, pul hamlelerini ve küp kararlarını ayrı ayrı ayarlamanızı sağlar.</p>
+
+<h3>Altı SHARK seviyesi</h3>
+<p>Instinct, Pulse, Wave, Deep, Fathom ve Apex, SHARK'ın kendi seviyeleridir. Her hamleye derinlemesine bakmazlar. Her hamleye hızlı bir ilk bakış atarlar. Daha derine yalnızca önemli olan yerde bakarlar. Bu, derin bir analize yakın sonuçları çok daha kısa sürede verir.</p>
+<table>
+  <tr><th>Seviye</th><th>Nasıl çalışır</th></tr>
+  <tr><td><span class="ui">Instinct</span></td><td>Her hamleye hızlı bir bakış. İkinci, daha derin bir bakış yalnızca ilk bakış daha büyük bir hata bulduğunda.</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td>İlk bakış herhangi bir hata bulduğunda bir ikinci bakış.</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td>Pulse gibi. Ayrıca başka bir hamle en iyiye yakın olduğunda da ikinci bir bakış atar. Sonuçları 3-ply'a çok yakındır.</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td>Adım adım daha derine bakar. Daha derin bir seviyeye yalnızca daha sığ bakış emin olmadığında geçer. Sonuçları 4-ply'a, 3-ply'ın olduğundan daha yakındır.</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td>Deep gibi, ama en derin bakışa daha sık geçer.</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td>En dikkatli SHARK seviyesi. En iyi iki hamle birbirine yakın olduğunda her seferinde en derin bakışa geçer.</td></tr>
+</table>
+<p>Küp kararları: Instinct, Pulse ve Wave onları 2-ply bir bakışla kontrol eder. Deep, Fathom ve Apex küp kararlarına daha yakından bakar.</p>
+
+<h3 id="times">Ne kadar sürer?</h3>
+<p>İşte bir örnek. 5 oyunluk ve 205 hamlelik 7 puanlık bir maçı, seviyeleri birbiri ardına kullanarak analiz ettik. Hem pul hamleleri hem de küp kararları analiz edildi.</p>
+<table>
+  <tr><th>Seviye</th><th class="num">Saniye olarak süre</th></tr>
+  <tr><td><span class="ui">2-ply</span></td><td class="num">1.2</td></tr>
+  <tr><td><span class="ui">Instinct</span></td><td class="num">2.9</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td class="num">4.2</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td class="num">5.3</td></tr>
+  <tr><td><span class="ui">3-ply</span></td><td class="num">8.5</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td class="num">17.5</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td class="num">38.2</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td class="num">84.7</td></tr>
+  <tr><td><span class="ui">4-ply</span></td><td class="num">155.2</td></tr>
+</table>
+<p>Süreler bilgisayarınıza ve maçın nasıl oynandığına bağlıdır. SHARK seviyeleri, hata gibi görünen hamlelere ikinci bir bakış atar. Yani daha çok hata içeren bir maç daha çok ikinci bakışa ihtiyaç duyar ve daha uzun sürer. Sizin süreleriniz farklı olacaktır.</p>
+<p class="small">Testte AMD Ryzen 5 5600 işlemcili (6 çekirdek, 12 iş parçacığı) bir bilgisayar kullanıldı; 12 iş parçacığının hepsi kullanıldı ve şans analizi kapatıldı. Süreler, programı başlatmak ve maçı yüklemek için geçen yaklaşık yarım saniyeyi de içerir.</p>
+
+<h3>Hangi seviyeyi kullanmalıyım?</h3>
+<ul>
+  <li><strong>0-ply ve 1-ply:</strong> en hızlılar ama kabalar. Yalnızca çok hızlı bir bakış için kullanın.</li>
+  <li><strong>2-ply:</strong> standart seçim. Hızlı ve zaten çok güçlü bir analiz.</li>
+  <li><strong>Instinct, Pulse veya Wave:</strong> 2-ply'dan biraz daha yavaş ve daha dikkatli. Wave, 3-ply'a çok yaklaşır.</li>
+  <li><strong>3-ply:</strong> her hamleye daha derin bir bakış istediğinizde.</li>
+  <li><strong>Deep, Fathom, Apex veya 4-ply:</strong> en dikkatli analiz. Bekleyebiliyorsanız kullanın.</li>
+</ul>
+<p>SHARK seviyeleri analiz içindir. Bilgisayara karşı oynarken 0-ply ile 4-ply arasında seçersiniz.</p>
+
+<h2 id="settings">Diğer analiz ayarları</h2>
+<p>Bunlar aynı sayfada, <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> içindedir:</p>
+<ul>
+  <li><span class="ui">Rollout</span>: bir rollout'un kaç deneme kullanacağı. <span class="ui">Advanced...</span> butonu daha fazla rollout ayarı açar.</li>
+  <li><span class="ui">Moves shown in the analysis card</span>: 3, 5, 10 veya All.</li>
+  <li><span class="ui">Mistake thresholds (equity loss)</span>: bir kaybın <em>Minor mistake</em>, <em>Mistake</em> veya <em>Blunder</em> sayılması için ne kadar büyük olması gerektiği. Bkz. <a href="07-move-marks.html#limits">Hamle işaretleri</a>.</li>
+  <li><span class="ui">Luck thresholds</span>: bir atışın şans etiketi alması için ne kadar şanslı ya da şanssız olması gerektiği.</li>
+</ul>
+
+<h2 id="hint-tutor">Hint ve Tutor</h2>
+<p><span class="ui">Hint</span> butonu ve Tutor da bir analiz seviyesi kullanır. Hint penceresinin kendisi <a href="01-getting-started.html#hint">Başlarken</a> sayfasında anlatılır.</p>
+<ul>
+  <li><span class="ui">Settings</span> &gt; <span class="ui">Game</span> içinde, <span class="ui">HINT AND TUTOR</span> başlığı altında <span class="ui">Hint and tutor use the analysis level</span> anahtarı, hangi seviyeyi kullanacaklarına karar verir. Açık, analizle aynı seviye demektir. Kapalı, kendi seviyeleri demektir; bunu <span class="ui">Advanced...</span> altında ayarlarsınız.</li>
+  <li><span class="ui">Tutor</span> anahtarı, kötü bir hamleyi oynamadan <em>önce</em> uyarıları açar. <span class="ui">Tutor warns from</span>, Tutor'un hangi en küçük hata türünden itibaren sizi uyaracağını belirler: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> veya <span class="ui">Blunder</span>.</li>
+</ul>
+
+<div class="pager"><a href="04b-re-roll.html">&larr; 5. Re-roll</a><a href="06-game-review.html">7. Game Review &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

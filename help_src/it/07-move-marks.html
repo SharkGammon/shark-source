@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Segni sulle mosse - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/07-move-marks.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/07-move-marks.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/07-move-marks.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/07-move-marks.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/07-move-marks.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="it" aria-current="true">Italiano</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenuti dell'Help">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenuti</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primi passi</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La schermata del match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Giocare con il cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analisi</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html" class="current"><span class="num">8.</span>Segni sulle mosse</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR e livelli di gioco</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>I bot</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>File</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Scorciatoie da tastiera</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career e Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ e Novità</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Segni sulle mosse</h1>
+<p class="lead">Che cosa significano i segni e le etichette colorati e dove si vedono.</p>
+
+<h2 id="overview">I segni in sintesi</h2>
+<p>Dopo che SHARK ha analizzato un match, ogni mossa può ricevere un segno. Il segno dice quanto era buona la mossa. Ogni segno ha un nome, un colore e un simbolo.</p>
+<table class="legend">
+  <tr><th>Etichetta</th><th>Segno</th><th>Che cosa significa</th></tr>
+  <tr>
+    <td><span class="tag tag-best">Best move</span></td>
+    <td><span class="mark mark-best">&#9733;</span></td>
+    <td>Si è giocata la mossa che SHARK valuta come la migliore.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-great">Great move</span></td>
+    <td><span class="mark mark-great">!</span></td>
+    <td>Si è trovata una mossa difficile da trovare.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-brilliant">Brilliant move</span></td>
+    <td><span class="mark mark-brilliant">!!</span></td>
+    <td>Si è trovata una mossa ancora più difficile da trovare.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-minor">Minor mistake</span></td>
+    <td><span class="mark mark-minor">?!</span></td>
+    <td>Un piccolo errore. Era disponibile una mossa migliore.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-mistake">Mistake</span></td>
+    <td><span class="mark mark-mistake">?</span></td>
+    <td>Un errore evidente. Si è perso una parte apprezzabile della propria posizione.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-blunder">Blunder</span></td>
+    <td><span class="mark mark-blunder">??</span></td>
+    <td>Un errore grave. Si è perso molto.</td>
+  </tr>
+</table>
+<p>C'è ancora un segno: un piccolo punto grigio <span class="mark mark-plain"></span>. Compare nell'elenco delle mosse candidate nella scheda di analisi, per una mossa che non è la migliore, ma non è nemmeno un errore.</p>
+
+<h2 id="best-great-brilliant">Best, Great e Brilliant</h2>
+<p>Questi tre segni sono per il buon gioco.</p>
+<ul>
+  <li><strong>Best move.</strong> Si è giocata la mossa migliore dell'analisi.</li>
+  <li><strong>Great move.</strong> La mossa migliore era difficile da trovare e si è trovata.</li>
+  <li><strong>Brilliant move.</strong> La mossa migliore era ancora più difficile da trovare e si è trovata.</li>
+</ul>
+<p>Una great move o una brilliant move è sempre anche la mossa migliore. Per questo la scheda di analisi mostra due etichette affiancate, per esempio <span class="tag tag-best">Best move</span> <span class="tag tag-great">Great move</span>.</p>
+
+<h2 id="limits">Minor mistake, Mistake e Blunder</h2>
+<p>Questi tre segni sono per gli errori. La dimensione dell'errore decide quale segno si riceve.</p>
+<p>SHARK confronta la mossa giocata con la mossa migliore. La differenza è l'equity persa. Una perdita più grande riceve un segno più forte.</p>
+<p>Ogni segno parte da una <strong>soglia</strong>: una perdita di equity da cui in poi una mossa riceve quel segno. Le soglie standard sono:</p>
+<table>
+  <tr><th>Segno</th><th class="num">Parte da una perdita di equity di</th></tr>
+  <tr><td><span class="tag tag-minor">Minor mistake</span></td><td class="num">0.030</td></tr>
+  <tr><td><span class="tag tag-mistake">Mistake</span></td><td class="num">0.060</td></tr>
+  <tr><td><span class="tag tag-blunder">Blunder</span></td><td class="num">0.120</td></tr>
+</table>
+<p>Per esempio, una mossa che perde 0.045 è un Minor mistake. Una mossa che perde 0.150 è un Blunder.</p>
+
+<h3 id="change-limits">Cambiare le soglie</h3>
+<p>Le soglie si possono cambiare. Aprire <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> e guardare <span class="ui">Mistake thresholds (equity loss)</span>.</p>
+<p>Una modifica incide su <strong>che cosa viene chiamato errore</strong>. Non incide su <strong>quanto si è perso</strong>.</p>
+<ul>
+  <li><strong>Non cambia</strong> il modo in cui si calcolano la perdita di equity e il <a href="08-pr-and-levels.html">PR</a>. Una mossa che ha perso 0.045 ha comunque perso 0.045.</li>
+  <li><strong>Cambia</strong> quali mosse vengono contate come minor mistake, mistake e blunder. Quindi cambiano i numeri nel <a href="06-game-review.html#overall">Game Review</a> e anche i segni nell'elenco delle mosse.</li>
+</ul>
+<p>SHARK usa le soglie quando analizza un match. Se si cambia una soglia dopo che un match è stato analizzato, analizzare di nuovo il match. Così i segni nell'elenco e i numeri nel Game Review concordano con le nuove soglie.</p>
+
+<h3 id="limits-used">Dove si usano le soglie</h3>
+<p>Le stesse tre soglie sono usate in tutti questi posti:</p>
+<ul>
+  <li>I segni nell'elenco delle mosse.</li>
+  <li>Le etichette nella scheda di analisi, per esempio <span class="tag tag-blunder">Blunder</span> o <em>Cube: mistake</em>, e i segni delle mosse candidate e delle opzioni nella scheda del cubo.</li>
+  <li>Il conteggio dei minor mistake, mistake e blunder nel Game Review.</li>
+  <li>Il <span class="ui">Tutor</span>. I suoi avvisi usano le stesse soglie. <span class="ui">Tutor warns from</span> sceglie per quali dei tre tipi interviene.</li>
+  <li><a href="04-shark-bite.html">Shark Bite</a>. Le soglie decidono quando una mossa è un mistake o un blunder e quindi quando il tiro successivo viene modificato.</li>
+</ul>
+<p>Le decisioni sul cubo sono valutate con le stesse soglie delle mosse delle pedine.</p>
+
+<h2 id="where">Dove si vedono i segni</h2>
+
+<h3>Nell'elenco delle mosse</h3>
+<p>Il pannello di destra elenca ogni mossa. Un segno rotondo sta a destra di una mossa. Ricevono un segno solo le mosse che richiedono attenzione:</p>
+<ul>
+  <li>Mistake e blunder: <span class="mark mark-minor">?!</span> <span class="mark mark-mistake">?</span> <span class="mark mark-blunder">??</span></li>
+  <li>Great move e brilliant move: <span class="mark mark-great">!</span> <span class="mark mark-brilliant">!!</span></li>
+</ul>
+<p>Le best move e le mosse ordinarie non hanno segno nell'elenco. Così l'elenco resta tranquillo e le mosse importanti risaltano.</p>
+<p>I segni compaiono solo dopo l'analisi del match.</p>
+
+<h3>Nella scheda di analisi</h3>
+<p>Fare clic su una mossa. In alto nella scheda le etichette dicono qualcosa su quella mossa. Se la decisione sul cubo era sbagliata, si vede anche un'etichetta come <span class="tag tag-mistake">Cube: mistake</span>.</p>
+<p>Nell'elenco delle mosse candidate anche ogni riga ha un segno. Mostra come verrebbe valutata quella candidata. La best move ha una stella <span class="mark mark-best">&#9733;</span>. Una great move o una brilliant move mostra il proprio segno accanto alla stella.</p>
+<p>Nella scheda del cubo anche ogni opzione ha un segno.</p>
+
+<h3>Nel Game Review</h3>
+<p>La pagina Overall del <a href="06-game-review.html#overall">Game Review</a> conta i segni di ogni giocatore: minor mistake, mistake, blunder, great move e brilliant move.</p>
+
+<h2 id="luck">Etichette di fortuna</h2>
+<p>Oltre ai segni per il proprio gioco, SHARK segna anche la fortuna. Quando un tiro è stato notevolmente fortunato o sfortunato, in alto nella scheda di analisi compare un'etichetta di fortuna accanto ai dadi. Segue un piccolo numero. Un segno più significa che il tiro ha aiutato il giocatore che ha tirato. Un segno meno significa che il tiro ha danneggiato.</p>
+<table>
+  <tr><th>Etichetta</th><th>Significato</th></tr>
+  <tr><td><span class="tag luck-verylucky">Very lucky</span></td><td>Un tiro che ha aiutato moltissimo.</td></tr>
+  <tr><td><span class="tag luck-lucky">Lucky</span></td><td>Un tiro che ha aiutato.</td></tr>
+  <tr><td><span class="tag luck-unlucky">Unlucky</span></td><td>Un tiro che ha danneggiato.</td></tr>
+  <tr><td><span class="tag luck-veryunlucky">Very unlucky</span></td><td>Un tiro che ha danneggiato moltissimo.</td></tr>
+</table>
+<p>Le etichette di fortuna sono blu e viola. È voluto. I segni per il proprio gioco vanno dal verde al rosso. Così i due tipi non si possono confondere.</p>
+<p>Se il tiro è stato scelto da Shark Bite, la scheda mostra un'etichetta blu scuro <span class="tag tag-sharkbite">Shark Bite</span> e un riquadro con un numero al posto di un'etichetta di fortuna. Vedere <a href="04-shark-bite.html#analysis-card">Shark Bite</a>.</p>
+<p>La maggior parte dei tiri è ordinaria e non ha etichetta di fortuna. Quanto fortunato o sfortunato deve essere un tiro per ricevere un'etichetta si può cambiare in <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>, sotto <span class="ui">LUCK THRESHOLDS</span>.</p>
+<p>La linguetta <span class="ui">Luck</span> del Game Review conta i tiri fortunati e sfortunati di ogni giocatore.</p>
+
+<div class="pager"><a href="06-game-review.html">&larr; 7. Game Review</a><a href="08-pr-and-levels.html">9. PR e livelli di gioco &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

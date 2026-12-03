@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Preguntas frecuentes y Novedades - SHARK Ayuda</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Ayuda</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/14-faq-and-whats-new.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/14-faq-and-whats-new.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/14-faq-and-whats-new.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/14-faq-and-whats-new.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="es" aria-current="true">Español</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/14-faq-and-whats-new.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenido de la ayuda">
+  <h2>SHARK Ayuda</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenido</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primeros pasos</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La pantalla del partido</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jugar con el cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Análisis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marcas de jugada</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR y niveles de juego</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Los bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Archivos</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Atajos de teclado</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glosario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career y Training</a></li>
+    <li><a href="14-faq-and-whats-new.html" class="current"><span class="num">15.</span>Preguntas frecuentes y Novedades</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Preguntas frecuentes y Novedades</h1>
+<p class="lead">Respuestas a preguntas comunes y los cambios de cada versión.</p>
+
+<h2 id="faq">Preguntas frecuentes</h2>
+
+<h3 id="q-roll">¿Por qué no hay un botón Roll o Double?</h3>
+<p>Los botones aparecen solo al comienzo de su turno, y solo cuando puede doblar. Si <span class="ui">Auto Roll</span> está activado, sus dados se tiran por usted y no puede doblar antes de tirar. El cubo también debe estar activado y la partida no debe ser una partida Crawford. Vea <a href="03-playing-the-cube.html#double">Doblar</a>.</p>
+
+<h3 id="q-undo">¿Puedo deshacer una jugada después de confirmarla?</h3>
+<p>No. El botón <span class="btn">Undo</span> solo deshace las fichas que movió y todavía no confirmó. Vea <a href="01-getting-started.html#moving">Primeros pasos</a>.</p>
+
+<h3 id="q-hint">¿Cómo obtengo ayuda con una jugada?</h3>
+<p>Haga clic en <span class="ui">Hint</span> sobre el tablero, o pulse <span class="ui">Ctrl+H</span>. Una ventana muestra las mejores jugadas para su tirada. Vea <a href="01-getting-started.html#hint">La ventana Hint</a>.</p>
+
+<h3 id="q-cube64">¿Por qué el cubo muestra 64?</h3>
+<p>Es solo el aspecto de un cubo sin propietario. El valor de la partida es 1. Después de un doble, el cubo muestra su valor real. Vea <a href="03-playing-the-cube.html#owning">Quién posee el cubo</a>.</p>
+
+<h3 id="q-slow">¿Por qué tarda tanto el análisis?</h3>
+<p>Un nivel de análisis más fuerte es más lento. El nivel estándar, 2-ply, es rápido y ya da un análisis muy fuerte. Vea <a href="05-analysis.html#times">¿Cuánto tarda?</a></p>
+
+<h3 id="q-level">¿Qué nivel de análisis debo usar?</h3>
+<p>Empiece con 2-ply, la opción estándar. Elija un nivel más profundo cuando quiera un análisis más cuidadoso y pueda esperar. Vea <a href="05-analysis.html#levels">Niveles de análisis</a>.</p>
+
+<h3 id="q-great">¿Por qué mi partido antiguo no muestra Great moves ni Brilliant moves?</h3>
+<p>Estas jugadas se cuentan solo en los partidos analizados con esta versión de SHARK. Abra el partido y haga clic otra vez en <span class="btn primary">Analyze</span>. Vea <a href="06-game-review.html#overall">Game Review</a>.</p>
+
+<h3 id="q-limits">Cambié los límites de error. ¿Por qué las marcas se ven mal?</h3>
+<p>SHARK usa los límites cuando analiza un partido. Después de cambiar un límite, analice el partido otra vez. Vea <a href="07-move-marks.html#change-limits">Cambiar los límites</a>.</p>
+
+<h3 id="q-luck">¿La suerte cambia mi PR?</h3>
+<p>No. El PR solo mira sus decisiones. Vea <a href="08-pr-and-levels.html#what-is-pr">Qué es el PR</a>.</p>
+
+<h3 id="q-pr">¿Qué PR es un buen PR?</h3>
+<p>Un PR más bajo es mejor. La tabla de niveles de juego muestra qué significa cada PR. Vea <a href="08-pr-and-levels.html#levels">Niveles de juego</a>.</p>
+
+<h3 id="q-bot">¿Por qué un bot no juega tan bien como indica su Median PR?</h3>
+<p>En un partido a 1 punto, un bot puede no jugar a su nivel de PR. Juegue un partido de al menos 3 puntos. Vea <a href="09-the-bots.html">Los bots</a>.</p>
+
+<h3 id="q-sharkbite">¿Puedo ver qué tiradas dio Shark Bite?</h3>
+<p>Sí, en los partidos que juegue a partir de ahora. Después de analizar el partido, la tarjeta de análisis muestra una etiqueta azul oscuro <span class="tag tag-sharkbite">Shark Bite</span> para esas tiradas. Vea <a href="04-shark-bite.html#analysis-card">Shark Bite</a>.</p>
+
+<h3 id="q-reroll">¿Cuántos re-rolls tengo en el modo Re-roll?</h3>
+<p>Cada jugador tiene 3 re-rolls en cada partida. Una partida nueva empieza otra vez con 3. Después de que tira, haga clic en <span class="btn">Re-roll</span> para descartar los dados y volver a tirar, o en <span class="btn primary">Confirm</span> para jugarlos. Los dados nuevos son definitivos. Vea <a href="04b-re-roll.html">Re-roll</a>.</p>
+
+<h3 id="q-open">¿Qué archivos puedo abrir y guardar?</h3>
+<p>SHARK guarda y abre sus propios partidos <span class="ui">.sgf</span>. También importa y exporta archivos de partido <span class="ui">.mat</span>. Vea <a href="10-files.html">Archivos</a>.</p>
+
+<h3 id="q-where">¿Dónde están mis partidos guardados?</h3>
+<p>Las ventanas Open y Save empiezan en la carpeta Matches. Usted la elige en <span class="ui">Settings</span> &gt; <span class="ui">General</span>. Vea <a href="10-files.html#folder">Archivos</a>.</p>
+
+
+
+<h3 id="q-language">¿Puedo cambiar el idioma?</h3>
+<p>Los textos del propio programa (botones, menús y ajustes) están en inglés. La ayuda se abre en el idioma de su Windows cuando existe una traducción, y en inglés si no. Para cambiar el idioma de la ayuda, use la lista de idiomas que aparece en la parte superior de cada página de ayuda.</p>
+
+<h3 id="q-keys">¿Dónde puedo ver todos los atajos de teclado?</h3>
+<p>En <a href="11-keyboard-shortcuts.html">Atajos de teclado</a>.</p>
+
+<h3 id="q-comma">¿Por qué el programa muestra una coma en los números?</h3>
+<p>El programa escribe los números con el formato del idioma de su Windows. En algunos idiomas el separador decimal es una coma, por ejemplo 0,030 en lugar de 0.030. Esta Ayuda escribe los números con punto.</p>
+
+<h3 id="q-career">¿Están disponibles Career y Training?</h3>
+<p>Todavía no. Vea <a href="13-career-and-training.html">Career y Training</a>.</p>
+
+<h2 id="whats-new">Novedades</h2>
+<p>Esta parte enumerará los cambios de cada versión de SHARK. Esta es la primera versión de la Ayuda. Describe estas partes del programa:</p>
+<ul>
+  <li>Partidos contra la computadora o contra uno de los 16 <a href="09-the-bots.html">bots</a>, con un cubo de doblaje y las <a href="03-playing-the-cube.html">reglas Crawford y Jacoby</a>.</li>
+  <li>Los modos de dados <a href="04-shark-bite.html">Shark Bite</a> y <a href="04b-re-roll.html">Re-roll</a>.</li>
+  <li><a href="05-analysis.html">Análisis</a> con los niveles Instinct, Pulse, Wave, Deep, Fathom y Apex, y el <a href="06-game-review.html">Game Review</a>.</li>
+  <li><a href="07-move-marks.html">Marcas de jugada</a>, incluidas Great move y Brilliant move, y el <a href="08-pr-and-levels.html">PR</a> con sus niveles de juego.</li>
+  <li>Una <a href="01-getting-started.html#hint">ventana Hint</a> compacta.</li>
+  <li>La ventana <a href="10-files.html">Archivos</a> para guardar, abrir y exportar, y una lista de <a href="11-keyboard-shortcuts.html">atajos de teclado</a>.</li>
+  <li>Esta ayuda está disponible en inglés, turco, alemán, francés, español e italiano.</li>
+</ul>
+
+<h3 id="coming-soon">Próximamente</h3>
+<div class="soon">
+  <div class="box-title">Próximamente</div>
+  <ul>
+    <li>Career y Training. Vea <a href="13-career-and-training.html">Career y Training</a>.</li>
+  </ul>
+</div>
+
+<div class="pager"><a href="13-career-and-training.html">&larr; 14. Career y Training</a><a href="index.html">Contenido &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

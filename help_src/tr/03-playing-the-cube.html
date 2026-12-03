@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Küp ile oynamak - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/03-playing-the-cube.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/03-playing-the-cube.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/03-playing-the-cube.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/03-playing-the-cube.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/03-playing-the-cube.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html" class="current"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Küp ile oynamak</h1>
+<p class="lead">Nasıl katlanır, bir katlamaya nasıl cevap verilir ve küple birlikte gelen özel kurallar.</p>
+
+<h2 id="what">Küp ne yapar</h2>
+<p>Katlama küpü, üzerinde bir sayı olan bir bloktur. Sayı, geçerli oyunun değeridir. Bir oyun küp 1 iken başlar.</p>
+<p>Oyunu kazanan oyuncu, küpün gösterdiği kadar puan alır. Mars (gammon) iki kat sayılır. Backgammon üç kat sayılır.</p>
+<table>
+  <tr><th>Oyun nasıl biter</th><th>Kazanılan puan</th></tr>
+  <tr><td>Tek oyun</td><td>1 &times; küp</td></tr>
+  <tr><td>Mars (gammon)</td><td>2 &times; küp</td></tr>
+  <tr><td>Backgammon</td><td>3 &times; küp</td></tr>
+</table>
+<p>Bir oyuncu önde olduğunu düşündüğünde <strong>katlayabilir</strong>. Bu, oyunun değerini ikiye katlar. Diğer oyuncu da <strong>kabul etmeye</strong> ya da <strong>pas geçmeye</strong> karar vermek zorundadır.</p>
+
+<h2 id="double">Katlamak</h2>
+<p>Yalnızca kendi sıranızın başında, zar atmadan önce katlayabilirsiniz.</p>
+<ol>
+  <li>Katlama hakkınız olduğunda tahtada iki buton görünür: sol yarıda <span class="btn">Double</span> ve sağ yarıda <span class="btn primary">Roll</span>.</li>
+  <li>Bir katlama önermek için <span class="ui">Double</span> butonuna tıklayın.</li>
+  <li>Rakibiniz cevap verir. Kabul ederse küp onun tarafına geçer ve yeni değeri gösterir. Sonra siz zar atar ve sıranızı oynarsınız.</li>
+</ol>
+<p>Zarlar sizin için otomatik atılıyorsa o sırada katlayamazsınız. Bu, <span class="ui">Auto Roll</span> açıkken ya da katlamanıza izin verilmediğinde olur.</p>
+
+<h3>Ne zaman katlayabilirsiniz</h3>
+<p>SHARK, <span class="ui">Double</span> butonunu yalnızca katlamaya izin verildiğinde gösterir. Aşağıdakilerin hepsi doğruysa katlayabilirsiniz:</p>
+<ul>
+  <li>Küp bu maç için açıktır.</li>
+  <li>Oyun bir Crawford oyunu değildir.</li>
+  <li>Küp ortadadır veya sahibi sizsiniz.</li>
+  <li>Küp en yüksek değerine ulaşmamıştır.</li>
+  <li>Bir maçta: oyunu geçerli küp değerinde kazanmak maçı zaten kazandırmayacaktır. Kazandıracaksa katlamanın bir şey katacağı yoktur ve SHARK onu önermez.</li>
+</ul>
+
+<h2 id="owning">Küpün sahibi kimdir</h2>
+<p>Bir oyunun başında küp ortadadır. Kimse sahibi değildir ve iki oyuncu da katlayabilir.</p>
+<p>Bir oyuncu bir katlamayı kabul ettikten sonra küpün sahibi o oyuncudur. Yalnızca sahibi yeniden katlayabilir. Sahibinin ikinci katlamasına <strong>redouble</strong> (yeniden katlama) denir.</p>
+<p>Bu yüzden bir katlamayı kabul etmek size değerli bir şey verir. Bahsi bir sonraki yükseltebilecek tek oyuncu sizsiniz.</p>
+<p>Tahtada küp sol kenarda durur. Kimse sahibi değilken ortadadır ve <strong>64</strong> gösterir. Bu yalnızca sahibi olmayan bir küpün görünüşüdür. Değeri 1'dir. Bir katlamadan sonra küp sahibinin tarafına geçer ve gerçek değerini gösterir.</p>
+
+<h2 id="answer">Bilgisayar sizi katladığında</h2>
+<p>Rakip katladığında önerilen küp tahtanın sol yarısında gösterilir. Sağ yarıda iki buton belirir:</p>
+<ul>
+  <li><span class="btn primary">Take</span> katlamayı kabul eder. Oyun yeni değerle sürer. Artık küpün sahibi sizsiniz.</li>
+  <li><span class="btn">Pass</span> oyunu bırakır. Rakibiniz, küpün katlamadan <em>önceki</em> değerindeki oyunun puanlarını kazanır.</li>
+</ul>
+<p>Oyun kaydı eylemleri listeler, örneğin <em>Double to 2</em>, ardından <em>Take</em> veya <em>Pass</em>.</p>
+
+<h2 id="crawford">Crawford oyunu</h2>
+<p>Bu kural yalnızca belirli uzunlukta maçlarda vardır.</p>
+<p>Bir oyuncu maçı kazanmaya bir puan uzaklıkta olduğunda bir sonraki oyun <strong>Crawford oyunudur</strong>. Bu tek oyunda kimse katlayamaz. Crawford oyunundan sonra küp yeniden oyundadır.</p>
+<p>Maç kartındaki <span class="ui">Crawford game</span> etiketi Crawford oyunu sırasında yanar. <span class="ui">Double</span> butonu görünmez.</p>
+
+<h2 id="jacoby">Jacoby kuralı ve beaver</h2>
+<p>Bu iki kural yalnızca <span class="ui">Unlimited</span> oyunlarda önemlidir. Sınırsız bir oyunda maç uzunluğu yoktur. Puan için her seferinde bir oyun oynarsınız.</p>
+<ul>
+  <li><strong>Jacoby.</strong> Bu kural açıkken mars ve backgammon yalnızca küp çevrildikten sonra sayılır. Kimse katlamadıysa mars tek oyun sayılır. Kuralı Play ekranındaki <span class="ui">Jacoby</span> seçeneğiyle açar veya kapatırsınız. Seçenek yalnızca maç uzunluğu <span class="ui">Unlimited</span> olduğunda görünür.</li>
+  <li><strong>Beaver.</strong> Beaver, bir katlamayı kabul edip hemen yeniden katlamanız ve küpü elinizde tutmanız demektir. Rakibiniz bu durumda yeni katlamayı kabul etmek ya da pas geçmek zorundadır. Kurallarda beaver'a izin verildiğinde <span class="ui">Take</span> ve <span class="ui">Pass</span> butonlarının yanında bir <span class="ui">Beaver</span> butonu görünebilir. Yalnızca sınırsız oyunlarda gösterilir.</li>
+</ul>
+
+<h2 id="turn-off">Küpsüz oynamak</h2>
+<p>Play ekranındaki <span class="ui">Cube</span> seçeneğini kapatın. O zaman küp ve <span class="ui">Double</span> butonu olmaz. Oyunlar 1 puan, mars için 2 puan ve backgammon için 3 puan değerindedir.</p>
+
+<h2 id="review">Analizde küp kararları</h2>
+<p>SHARK küp kararlarınızı da analiz eder. Bunlar, pul hamleleriyle aynı işaretleri alır. Bkz. <a href="05-analysis.html">Analiz</a> ve <a href="07-move-marks.html">Hamle işaretleri</a>.</p>
+<p>Bir katlama için analiz kartında iki seçenek vardır:</p>
+<ul>
+  <li><span class="ui">Double</span> (küpün sahibi varsa <span class="ui">Redouble</span>)</li>
+  <li><span class="ui">No double</span></li>
+</ul>
+<p>Seçtiğiniz seçeneğin arka planı mavidir. Her seçeneğin altında onu açıklayan küçük bir not vardır, örneğin <em>proper cube action, the opponent takes</em>. Bir kabul etme ya da pas geçme kararı için iki seçenek <span class="ui">Take</span> ve <span class="ui">Pass</span> olur.</p>
+
+<div class="pager"><a href="02-match-screen.html">&larr; 2. Maç ekranı</a><a href="04-shark-bite.html">4. Shark Bite &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

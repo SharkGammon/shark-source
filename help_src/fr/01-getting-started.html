@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Premiers pas - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/01-getting-started.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/01-getting-started.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/01-getting-started.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/01-getting-started.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/01-getting-started.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html" class="current"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Premiers pas</h1>
+<p class="lead">Jouez votre premier match, apprenez à déplacer les pions et faites connaissance avec le videau.</p>
+
+<h2 id="start-screen">L'écran d'accueil</h2>
+<p>Quand SHARK s'ouvre, vous voyez l'écran d'accueil. Il a quatre grands boutons&nbsp;:</p>
+<table>
+  <tr><th>Bouton</th><th>Ce qu'il fait</th></tr>
+  <tr><td><span class="ui">Play</span></td><td>Démarre un nouveau match contre l'ordinateur ou contre un bot.</td></tr>
+  <tr><td><span class="ui">Analyze</span></td><td>Ouvre un match enregistré et vous le montre coup par coup. Voir <a href="05-analysis.html">Analyse</a>.</td></tr>
+  <tr><td><span class="ui">Career</span></td><td>Bientôt disponible. Voir <a href="13-career-and-training.html">Career et Training</a>.</td></tr>
+  <tr><td><span class="ui">Training</span></td><td>Bientôt disponible. Voir <a href="13-career-and-training.html">Career et Training</a>.</td></tr>
+</table>
+<p>Sous les grands boutons, il y en a trois petits&nbsp;: <span class="ui">Settings</span>, <span class="ui">Help</span> et <span class="ui">About</span>. Le bouton <span class="ui">Quit</span> dans le coin en bas à droite ferme le programme.</p>
+
+<h2 id="first-match">Votre premier match</h2>
+<p>Cliquez sur <span class="ui">Play</span>. L'écran Play s'ouvre. Il a trois cartes en haut et une rangée d'options en dessous.</p>
+
+<h3>Étape 1&nbsp;: choisissez votre adversaire</h3>
+<p>Vous avez trois choix.</p>
+<ul>
+  <li><strong>vs Computer.</strong> Choisissez la profondeur de réflexion de l'ordinateur&nbsp;: <span class="ui">0-ply</span>, <span class="ui">1-ply</span>, <span class="ui">2-ply</span>, <span class="ui">3-ply</span> ou <span class="ui">4-ply</span>. Plus de plies signifie un adversaire plus fort et plus lent. <span class="ui">2-ply</span> est sélectionné quand vous démarrez pour la première fois.</li>
+  <li><strong>vs Bots.</strong> Jouez contre l'un des 16 bots. Chaque bot a son propre style. Voir <a href="#choose-bot">Choisir un bot</a> plus bas.</li>
+  <li><strong>Custom.</strong> Choisissez vous-même chaque camp. Chaque camp peut être un humain, un ordinateur ou un bot. Cela permet de faire jouer deux humains l'un contre l'autre, ou de regarder jouer deux ordinateurs.</li>
+</ul>
+<div class="tip">
+  <div class="box-title">Qu'est-ce qu'un ply&nbsp;?</div>
+  <p>Un ply est un tour d'un seul joueur. Un ordinateur qui regarde 2 plies à l'avance réfléchit à son propre coup et à votre réponse. Un ordinateur qui regarde 4 plies à l'avance réfléchit deux coups plus loin.</p>
+</div>
+
+<h3>Étape 2&nbsp;: réglez les options</h3>
+<p>Les options sont dans une rangée sous les cartes.</p>
+<table>
+  <tr><th>Option</th><th>Ce qu'elle fait</th></tr>
+  <tr><td><span class="ui">Match length</span></td><td>Le nombre de points dont un joueur a besoin pour gagner le match. Vous pouvez choisir 1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 23 ou 25 points, ou <span class="ui">Unlimited</span>. La valeur par défaut est 7.</td></tr>
+  <tr><td><span class="ui">Dice</span></td><td><span class="ui">Normal</span>, <span class="ui">Shark Bite</span> ou <span class="ui">Re-roll</span>. Les dés Normal sont aléatoires. Shark Bite et Re-roll ont chacun leur propre page&nbsp;: <a href="04-shark-bite.html">Shark Bite</a> et <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="ui">Cube</span></td><td>Active ou désactive le videau. Il est activé par défaut. Voir <a href="03-playing-the-cube.html">Jouer avec le videau</a>.</td></tr>
+  <tr><td><span class="ui">Analyze after match</span></td><td>Quand cette option est activée, SHARK analyse le match pour vous dès qu'il se termine. Quand elle est désactivée, rien n'est analysé automatiquement. Vous pouvez toujours analyser le match plus tard.</td></tr>
+  <tr><td><span class="ui">Jacoby</span></td><td>Affichée seulement quand la longueur du match est <span class="ui">Unlimited</span>. C'est une règle pour les parties illimitées. Voir <a href="03-playing-the-cube.html#jacoby">Jouer avec le videau</a>.</td></tr>
+</table>
+<p>SHARK se souvient de vos choix pour la prochaine fois.</p>
+
+<h3>Étape 3&nbsp;: démarrez</h3>
+<p>Cliquez sur <span class="btn primary">Start match</span>. L'écran de match s'ouvre. Il est décrit dans <a href="02-match-screen.html">L'écran de match</a>.</p>
+
+<h2 id="choose-bot">Choisir un bot</h2>
+<p>Cliquez sur <span class="ui">Choose a bot</span> sur l'écran Play. La liste des 16 bots s'ouvre.</p>
+<p>La liste est classée par force. Le bot le plus fort est en haut. Le bot le plus faible est en bas. Les 16 bots sont décrits dans <a href="09-the-bots.html">Les bots</a>.</p>
+<p>Chaque ligne montre le numéro du bot, son image et son nom, une courte description de son style, et son <strong>Median PR</strong>. Le PR est un nombre qui mesure la qualité de jeu d'un joueur. Un PR plus bas signifie un meilleur jeu. Voir <a href="08-pr-and-levels.html">PR et niveaux de jeu</a>.</p>
+<p>Cliquez sur une ligne pour sélectionner un bot. Cliquez ensuite sur <span class="btn primary">Play against selected bot</span>. Une ligne au bas de l'écran vous rappelle la longueur du match, le videau et les dés. Vous les changez sur l'écran Play.</p>
+<p>Utilisez le bouton <span class="ui">Back</span> en haut à gauche pour revenir à l'écran Play.</p>
+<div class="note">
+  <div class="box-title">Longueur du match et PR d'un bot</div>
+  <p>Dans un match de 1 point, un bot peut ne pas jouer à son niveau de PR. Pour voir un bot jouer à son niveau de PR, jouez un match d'au moins 3 points. Voir <a href="08-pr-and-levels.html#bots">PR et les bots</a>.</p>
+</div>
+
+<h2 id="moving">Déplacer vos pions</h2>
+<h3>Lancer les dés</h3>
+<p>Dans la plupart des tours, les dés sont lancés pour vous. Au début d'un tour où vous avez le droit de doubler, le plateau affiche à la place deux boutons&nbsp;:</p>
+<ul>
+  <li><span class="btn primary">Roll</span> sur la moitié droite du plateau.</li>
+  <li><span class="btn">Double</span> sur la moitié gauche du plateau.</li>
+</ul>
+<p>Cliquez sur <span class="ui">Roll</span> pour lancer les dés. Voir <a href="03-playing-the-cube.html">Jouer avec le videau</a> pour l'autre bouton.</p>
+<p>Si vous voulez que les dés soient lancés pour vous à chaque fois, activez <span class="ui">Auto Roll</span> dans le menu de gauche. Vous ne pouvez alors pas doubler avant de lancer.</p>
+
+<h3>Jouer un coup</h3>
+<p>Chaque dé que vous avez lancé vous permet de déplacer un pion de ce nombre de points. Si vous faites un doublet, vous jouez chaque dé deux fois.</p>
+<ul>
+  <li><strong>Cliquez sur un pion.</strong> Un clic gauche déplace le pion du nombre du dé de gauche. Un clic droit le déplace du nombre du dé de droite.</li>
+  <li><strong>Faites glisser un pion.</strong> Faites-le glisser jusqu'au point où vous le voulez et relâchez.</li>
+</ul>
+<p>Un dé devient pâle quand vous l'avez utilisé.</p>
+
+<h3>Terminer votre coup</h3>
+<p>Quand vous avez utilisé tous vos dés, cliquez sur les dés pour confirmer votre coup. L'ordinateur joue ensuite.</p>
+<p>Si vous ne voulez pas cliquer sur les dés, activez <span class="ui">Auto confirm</span> dans le menu de gauche. SHARK joue alors votre coup dès qu'il est complet.</p>
+
+<h3>Reprendre un coup</h3>
+<p>Après avoir déplacé un pion, un bouton <span class="btn">Undo</span> apparaît sur la moitié gauche du plateau. Il reprend votre coup avant que vous ne le confirmiez.</p>
+<p>Par défaut, <span class="ui">Undo</span> reprend tous les pions que vous avez déplacés pendant ce tour. Vous pouvez le changer pour un pion à la fois dans <span class="ui">Settings</span> &gt; <span class="ui">Game</span> &gt; <span class="ui">Undo takes back</span>.</p>
+
+<h3>Autres boutons au-dessus du plateau</h3>
+<table>
+  <tr><th>Bouton</th><th>Ce qu'il fait</th></tr>
+  <tr><td><span class="ui">Hint</span></td><td>Ouvre une fenêtre avec les meilleurs coups pour votre jet, le meilleur en premier. Voir <a href="#hint">La fenêtre Hint</a> plus bas.</td></tr>
+  <tr><td><span class="ui">Resign</span></td><td>Abandonne la partie. Un petit menu s'ouvre avec deux choix. Le premier choix est <span class="ui">Resign game</span>, <span class="ui">Resign gammon</span> ou <span class="ui">Resign backgammon</span>, suivi du nombre de points que vous cédez. SHARK choisit celui qui correspond à votre position. Le second choix est <span class="ui">Resign match</span>, qui abandonne tout le match. L'abandon compte tout de suite. L'adversaire n'a pas besoin de donner son accord.</td></tr>
+</table>
+
+<p>Il n'y a pas de bouton Save au-dessus du plateau. Pour enregistrer un match, appuyez sur <span class="ui">Ctrl+S</span>. Voir <a href="10-files.html#save">Fichiers</a>.</p>
+
+<h3 id="hint">La fenêtre Hint</h3>
+<p>Cliquez sur <span class="ui">Hint</span> quand c'est votre tour et que vous avez lancé les dés. Une petite fenêtre s'ouvre avec un tableau des meilleurs coups pour votre jet, le meilleur en premier.</p>
+<table>
+  <tr><th>Colonne</th><th>Ce qu'elle montre</th></tr>
+  <tr><td><span class="ui">#</span></td><td>Le rang du coup. 1 est le meilleur coup.</td></tr>
+  <tr><td><span class="ui">Move</span></td><td>Le coup lui-même.</td></tr>
+  <tr><td><span class="ui">Equity</span></td><td>La note de SHARK pour la position après ce coup. Un nombre plus élevé est meilleur pour vous.</td></tr>
+  <tr><td><span class="ui">Diff.</span></td><td>De combien ce coup est moins bon que le meilleur coup. Le meilleur coup n'a pas de nombre ici.</td></tr>
+  <tr><td><span class="ui">Win</span>, <span class="ui">Gammon</span>, <span class="ui">Backgammon</span></td><td>Vos chances après ce coup, en pourcentage.</td></tr>
+</table>
+<ul>
+  <li>La fenêtre montre les 3 meilleurs coups. Cliquez sur <span class="ui">Show more</span> pour voir les 10 meilleurs. Cliquez sur <span class="ui">Show fewer</span> pour revenir en arrière.</li>
+  <li>Cliquez sur une ligne pour voir le coup sous forme de flèches sur le plateau.</li>
+  <li>Avec une ligne sélectionnée, cliquez sur <span class="ui">Play this move</span> pour jouer ce coup.</li>
+  <li>Cliquez sur <span class="ui">Close</span> quand vous avez terminé.</li>
+</ul>
+<p>Le Hint utilise un niveau d'analyse. Voir <a href="05-analysis.html#hint-tutor">Hint et Tutor</a>.</p>
+
+<h2 id="cube">Le videau</h2>
+<p>Le videau est le bloc avec un nombre dessus. Il augmente la mise d'une partie. Vous pouvez proposer un double avant de lancer les dés. L'autre joueur décide alors de prendre ou de refuser.</p>
+<p>Les règles complètes sont dans <a href="03-playing-the-cube.html">Jouer avec le videau</a>. Vous pouvez aussi jouer un match entier sans videau. Désactivez-le avec l'option <span class="ui">Cube</span> sur l'écran Play.</p>
+
+<h2 id="leaving">Quitter un match</h2>
+<p>Cliquez sur <span class="ui">Home</span> dans le menu de gauche pour revenir à l'écran d'accueil. Si un match est encore en cours, SHARK demande <em>Leave this match?</em> Vous pouvez choisir <span class="ui">Cancel</span>, <span class="ui">Leave</span> ou <span class="ui">Save and leave</span>.</p>
+<p>Quand un match se termine, l'écran change pour que vous puissiez revoir le match. Voir <a href="05-analysis.html">Analyse</a> et <a href="06-game-review.html">Game Review</a>.</p>
+
+<div class="pager"><a href="index.html">&larr; Sommaire</a><a href="02-match-screen.html">2. L'écran de match &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

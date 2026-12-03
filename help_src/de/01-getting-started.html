@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Erste Schritte - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/01-getting-started.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/01-getting-started.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/01-getting-started.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/01-getting-started.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/01-getting-started.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html" class="current"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Erste Schritte</h1>
+<p class="lead">Spielen Sie Ihr erstes Match, lernen Sie, wie Sie die Steine ziehen, und lernen Sie den Doppelwürfel kennen.</p>
+
+<h2 id="start-screen">Der Startbildschirm</h2>
+<p>Wenn SHARK startet, sehen Sie den Startbildschirm. Er hat vier große Schaltflächen:</p>
+<table>
+  <tr><th>Schaltfläche</th><th>Was sie tut</th></tr>
+  <tr><td><span class="ui">Play</span></td><td>Startet ein neues Match gegen den Computer oder gegen einen Bot.</td></tr>
+  <tr><td><span class="ui">Analyze</span></td><td>Öffnet ein gespeichertes Match, damit Sie es Zug für Zug ansehen können. Siehe <a href="05-analysis.html">Analyse</a>.</td></tr>
+  <tr><td><span class="ui">Career</span></td><td>Kommt bald. Siehe <a href="13-career-and-training.html">Career und Training</a>.</td></tr>
+  <tr><td><span class="ui">Training</span></td><td>Kommt bald. Siehe <a href="13-career-and-training.html">Career und Training</a>.</td></tr>
+</table>
+<p>Unter den großen Schaltflächen sind drei kleine: <span class="ui">Settings</span>, <span class="ui">Help</span> und <span class="ui">About</span>. Die Schaltfläche <span class="ui">Quit</span> in der unteren rechten Ecke schließt das Programm.</p>
+
+<h2 id="first-match">Ihr erstes Match</h2>
+<p>Klicken Sie auf <span class="ui">Play</span>. Der Play-Bildschirm öffnet sich. Oben hat er drei Karten und darunter eine Reihe von Optionen.</p>
+
+<h3>Schritt 1: Wählen Sie Ihren Gegner</h3>
+<p>Sie haben drei Möglichkeiten.</p>
+<ul>
+  <li><strong>vs Computer.</strong> Wählen Sie, wie tief der Computer denkt: <span class="ui">0-ply</span>, <span class="ui">1-ply</span>, <span class="ui">2-ply</span>, <span class="ui">3-ply</span> oder <span class="ui">4-ply</span>. Mehr Ply bedeutet einen stärkeren und langsameren Gegner. Beim ersten Start ist <span class="ui">2-ply</span> ausgewählt.</li>
+  <li><strong>vs Bots.</strong> Spielen Sie gegen einen von 16 Bots. Jeder Bot hat seinen eigenen Spielstil. Siehe <a href="#choose-bot">Einen Bot wählen</a> weiter unten.</li>
+  <li><strong>Custom.</strong> Wählen Sie jede Seite selbst. Jede Seite kann ein Mensch, ein Computer oder ein Bot sein. So können zwei Menschen gegeneinander spielen, oder Sie sehen zwei Computern beim Spielen zu.</li>
+</ul>
+<div class="tip">
+  <div class="box-title">Was ist ein Ply?</div>
+  <p>Ein Ply ist ein Zug eines Spielers. Ein Computer, der 2 Ply vorausschaut, denkt über seinen eigenen Zug und Ihre Antwort nach. Ein Computer, der 4 Ply vorausschaut, denkt zwei Züge weiter.</p>
+</div>
+
+<h3>Schritt 2: Stellen Sie die Optionen ein</h3>
+<p>Die Optionen stehen in einer Reihe unter den Karten.</p>
+<table>
+  <tr><th>Option</th><th>Was sie tut</th></tr>
+  <tr><td><span class="ui">Match length</span></td><td>Wie viele Punkte ein Spieler braucht, um das Match zu gewinnen. Sie können 1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 23 oder 25 Punkte wählen, oder <span class="ui">Unlimited</span>. Der Standard ist 7.</td></tr>
+  <tr><td><span class="ui">Dice</span></td><td><span class="ui">Normal</span>, <span class="ui">Shark Bite</span> oder <span class="ui">Re-roll</span>. Normale Würfel sind zufällig. Shark Bite und Re-roll haben jeweils eine eigene Seite: <a href="04-shark-bite.html">Shark Bite</a> und <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="ui">Cube</span></td><td>Schaltet den Doppelwürfel ein oder aus. Standardmäßig ist er eingeschaltet. Siehe <a href="03-playing-the-cube.html">Mit dem Doppelwürfel spielen</a>.</td></tr>
+  <tr><td><span class="ui">Analyze after match</span></td><td>Wenn diese Option eingeschaltet ist, analysiert SHARK das Match für Sie, sobald es zu Ende ist. Wenn sie ausgeschaltet ist, wird nichts automatisch analysiert. Sie können das Match immer auch später analysieren.</td></tr>
+  <tr><td><span class="ui">Jacoby</span></td><td>Wird nur angezeigt, wenn die Matchlänge <span class="ui">Unlimited</span> ist. Es ist eine Regel für Spiele ohne Limit. Siehe <a href="03-playing-the-cube.html#jacoby">Mit dem Doppelwürfel spielen</a>.</td></tr>
+</table>
+<p>SHARK merkt sich Ihre Auswahl für das nächste Mal.</p>
+
+<h3>Schritt 3: Starten</h3>
+<p>Klicken Sie auf <span class="btn primary">Start match</span>. Der Match-Bildschirm öffnet sich. Er wird in <a href="02-match-screen.html">Der Match-Bildschirm</a> beschrieben.</p>
+
+<h2 id="choose-bot">Einen Bot wählen</h2>
+<p>Klicken Sie auf dem Play-Bildschirm auf <span class="ui">Choose a bot</span>. Eine Liste aller 16 Bots öffnet sich.</p>
+<p>Die Liste ist nach Stärke sortiert. Der stärkste Bot steht oben. Der schwächste Bot steht unten. Alle 16 Bots sind auf <a href="09-the-bots.html">Die Bots</a> beschrieben.</p>
+<p>Jede Zeile zeigt die Nummer, das Bild und den Namen des Bots, eine kurze Beschreibung seines Spielstils und seinen <strong>Median PR</strong>. PR ist eine Zahl, die misst, wie gut ein Spieler spielt. Ein niedrigerer PR bedeutet stärkeres Spiel. Siehe <a href="08-pr-and-levels.html">PR und Spielstufen</a>.</p>
+<p>Klicken Sie auf eine Zeile, um einen Bot auszuwählen. Klicken Sie dann auf <span class="btn primary">Play against selected bot</span>. Eine Zeile am unteren Bildschirmrand erinnert Sie an die Matchlänge, den Doppelwürfel und die Würfel. Diese ändern Sie auf dem Play-Bildschirm.</p>
+<p>Mit der Schaltfläche <span class="ui">Back</span> oben links kehren Sie zum Play-Bildschirm zurück.</p>
+<div class="note">
+  <div class="box-title">Matchlänge und der PR eines Bots</div>
+  <p>In einem Match über 1 Punkt spielt ein Bot möglicherweise nicht auf seinem PR-Niveau. Wenn Sie einen Bot auf seinem PR-Niveau spielen sehen möchten, spielen Sie ein Match über mindestens 3 Punkte. Siehe <a href="08-pr-and-levels.html#bots">PR und die Bots</a>.</p>
+</div>
+
+<h2 id="moving">Ihre Steine ziehen</h2>
+<h3>Würfeln</h3>
+<p>In den meisten Zügen werden die Würfel für Sie geworfen. Zu Beginn eines Zuges, in dem Sie verdoppeln dürfen, zeigt das Brett stattdessen zwei Schaltflächen:</p>
+<ul>
+  <li><span class="btn primary">Roll</span> auf der rechten Brettseite.</li>
+  <li><span class="btn">Double</span> auf der linken Brettseite.</li>
+</ul>
+<p>Klicken Sie auf <span class="ui">Roll</span>, um zu würfeln. Zur anderen Schaltfläche siehe <a href="03-playing-the-cube.html">Mit dem Doppelwürfel spielen</a>.</p>
+<p>Wenn Sie jedes Mal automatisch würfeln lassen möchten, schalten Sie <span class="ui">Auto Roll</span> im linken Menü ein. Dann können Sie vor dem Würfeln nicht verdoppeln.</p>
+
+<h3>Einen Zug machen</h3>
+<p>Mit jedem Würfel, den Sie geworfen haben, ziehen Sie einen Stein um so viele Punkte. Wenn Sie einen Pasch werfen, spielen Sie jeden Würfel zweimal.</p>
+<ul>
+  <li><strong>Auf einen Stein klicken.</strong> Ein Linksklick zieht den Stein um den Wert des linken Würfels. Ein Rechtsklick zieht ihn um den Wert des rechten Würfels.</li>
+  <li><strong>Einen Stein ziehen.</strong> Ziehen Sie ihn auf den Punkt, auf dem er stehen soll, und lassen Sie los.</li>
+</ul>
+<p>Ein Würfel wird blass, wenn Sie ihn benutzt haben.</p>
+
+<h3>Ihren Zug beenden</h3>
+<p>Wenn Sie alle Ihre Würfel benutzt haben, klicken Sie auf die Würfel, um Ihren Zug zu bestätigen. Dann spielt der Computer.</p>
+<p>Wenn Sie nicht auf die Würfel klicken möchten, schalten Sie <span class="ui">Auto confirm</span> im linken Menü ein. Dann spielt SHARK Ihren Zug, sobald er vollständig ist.</p>
+
+<h3>Einen Zug zurücknehmen</h3>
+<p>Nachdem Sie einen Stein gezogen haben, erscheint auf der linken Brettseite eine Schaltfläche <span class="btn">Undo</span>. Sie nimmt Ihren Zug zurück, bevor Sie ihn bestätigen.</p>
+<p>Standardmäßig nimmt <span class="ui">Undo</span> alle Steine zurück, die Sie in diesem Zug gezogen haben. Sie können das unter <span class="ui">Settings</span> &gt; <span class="ui">Game</span> &gt; <span class="ui">Undo takes back</span> auf einen Stein nach dem anderen umstellen.</p>
+
+<h3>Weitere Schaltflächen über dem Brett</h3>
+<table>
+  <tr><th>Schaltfläche</th><th>Was sie tut</th></tr>
+  <tr><td><span class="ui">Hint</span></td><td>Öffnet ein Fenster mit den besten Zügen für Ihren Wurf, der beste zuerst. Siehe <a href="#hint">Das Hint-Fenster</a> weiter unten.</td></tr>
+  <tr><td><span class="ui">Resign</span></td><td>Gibt das Spiel auf. Ein kleines Menü mit zwei Möglichkeiten öffnet sich. Die erste Möglichkeit ist <span class="ui">Resign game</span>, <span class="ui">Resign gammon</span> oder <span class="ui">Resign backgammon</span>, gefolgt von der Zahl der Punkte, die Sie abgeben. SHARK wählt die, die zu Ihrer Stellung passt. Die zweite Möglichkeit ist <span class="ui">Resign match</span>, womit Sie das ganze Match aufgeben. Die Aufgabe zählt sofort. Der Gegner muss nicht zustimmen.</td></tr>
+</table>
+
+<p>Über dem Brett gibt es keine Schaltfläche Save. Um ein Match zu speichern, drücken Sie <span class="ui">Ctrl+S</span>. Siehe <a href="10-files.html#save">Dateien</a>.</p>
+
+<h3 id="hint">Das Hint-Fenster</h3>
+<p>Klicken Sie auf <span class="ui">Hint</span>, wenn Sie am Zug sind und gewürfelt haben. Ein kleines Fenster öffnet sich mit einer Tabelle der besten Züge für Ihren Wurf, der beste zuerst.</p>
+<table>
+  <tr><th>Spalte</th><th>Was sie zeigt</th></tr>
+  <tr><td><span class="ui">#</span></td><td>Der Rang des Zuges. 1 ist der beste Zug.</td></tr>
+  <tr><td><span class="ui">Move</span></td><td>Der Zug selbst.</td></tr>
+  <tr><td><span class="ui">Equity</span></td><td>SHARKs Bewertung der Stellung nach diesem Zug. Eine höhere Zahl ist besser für Sie.</td></tr>
+  <tr><td><span class="ui">Diff.</span></td><td>Wie viel schlechter dieser Zug ist als der beste Zug. Beim besten Zug steht hier keine Zahl.</td></tr>
+  <tr><td><span class="ui">Win</span>, <span class="ui">Gammon</span>, <span class="ui">Backgammon</span></td><td>Ihre Chancen nach diesem Zug, in Prozent.</td></tr>
+</table>
+<ul>
+  <li>Das Fenster zeigt die 3 besten Züge. Klicken Sie auf <span class="ui">Show more</span>, um die besten 10 zu sehen. Klicken Sie auf <span class="ui">Show fewer</span>, um zurückzugehen.</li>
+  <li>Klicken Sie auf eine Zeile, um den Zug als Pfeile auf dem Brett zu sehen.</li>
+  <li>Klicken Sie bei ausgewählter Zeile auf <span class="ui">Play this move</span>, um den Zug zu spielen.</li>
+  <li>Klicken Sie auf <span class="ui">Close</span>, wenn Sie fertig sind.</li>
+</ul>
+<p>Der Hint benutzt eine Analysestufe. Siehe <a href="05-analysis.html#hint-tutor">Hint und Tutor</a>.</p>
+
+<h2 id="cube">Der Doppelwürfel</h2>
+<p>Der Doppelwürfel ist der Block mit einer Zahl darauf. Er erhöht den Einsatz eines Spiels. Sie können vor dem Würfeln eine Verdopplung anbieten. Der andere Spieler entscheidet dann, ob er annimmt oder passt.</p>
+<p>Die vollständigen Regeln stehen unter <a href="03-playing-the-cube.html">Mit dem Doppelwürfel spielen</a>. Sie können auch ein ganzes Match ohne Doppelwürfel spielen. Schalten Sie ihn mit der Option <span class="ui">Cube</span> auf dem Play-Bildschirm aus.</p>
+
+<h2 id="leaving">Ein Match verlassen</h2>
+<p>Klicken Sie im linken Menü auf <span class="ui">Home</span>, um zum Startbildschirm zurückzukehren. Wenn noch ein Match läuft, fragt SHARK <em>Leave this match?</em> Sie können <span class="ui">Cancel</span>, <span class="ui">Leave</span> oder <span class="ui">Save and leave</span> wählen.</p>
+<p>Wenn ein Match zu Ende ist, ändert sich der Bildschirm, damit Sie auf das Match zurückblicken können. Siehe <a href="05-analysis.html">Analyse</a> und <a href="06-game-review.html">Game Review</a>.</p>
+
+<div class="pager"><a href="index.html">&larr; Inhalt</a><a href="02-match-screen.html">2. Der Match-Bildschirm &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

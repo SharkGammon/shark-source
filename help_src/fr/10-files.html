@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Fichiers - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/10-files.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/10-files.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/10-files.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/10-files.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/10-files.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html" class="current"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Fichiers</h1>
+<p class="lead">Comment enregistrer un match, le rouvrir et en envoyer un à l'extérieur.</p>
+
+<h2 id="kinds">Ce que contient un fichier</h2>
+<p>SHARK enregistre un match dans son propre type de fichier. Le nom du fichier se termine par <span class="ui">.sgf</span>. Dans le programme, ce type s'appelle <strong>SHARK File</strong>. Le fichier contient tout le match&nbsp;: les joueurs, le score, chaque jet et chaque coup. Si vous avez analysé le match avant de l'enregistrer, le fichier contient aussi l'analyse.</p>
+<p>SHARK peut aussi importer et exporter des fichiers de match <span class="ui">.mat</span>.</p>
+<p>Le programme connaît aussi d'autres types de fichiers. Cette aide ne les couvre pas encore.</p>
+
+<h2 id="folder">Le dossier Matches</h2>
+<p>Les fenêtres Open et Save démarrent dans le <strong>dossier Matches</strong>. Vous choisissez ce dossier dans <span class="ui">Settings</span> &gt; <span class="ui">General</span>, dans la section <span class="ui">FILES</span>. Le texte qui s'y trouve dit&nbsp;: <em>The folder where the Open and Save windows start.</em></p>
+
+<h2 id="save">Enregistrer un match</h2>
+<p>Vous avez ces façons d'enregistrer&nbsp;:</p>
+<ul>
+  <li>Pendant un match, appuyez sur <span class="ui">Ctrl+S</span>. La fenêtre s'appelle <span class="ui">Save or export to file</span>. C'est la même fenêtre que dans <a href="#export">Exporter</a>.</li>
+  <li>Dans l'affichage de revue, ouvrez le menu <span class="ui">Files</span> et choisissez <span class="ui">Save...</span>. La fenêtre s'appelle <span class="ui">Save to file</span>.</li>
+</ul>
+<p>La fenêtre <span class="ui">Save to file</span> a ces parties&nbsp;:</p>
+<table>
+  <tr><th>Partie</th><th>Ce qu'elle fait</th></tr>
+  <tr><td><span class="ui">Name</span></td><td>Le nom du fichier. SHARK vous suggère un nom. Il se termine par <span class="ui">.sgf</span>.</td></tr>
+  <tr><td>La liste des dossiers</td><td>Choisissez le dossier où va le fichier.</td></tr>
+  <tr><td><span class="ui">match</span></td><td>Une liste avec <span class="ui">match</span>, <span class="ui">game</span> et <span class="ui">position</span>. Choisissez ce que vous voulez enregistrer&nbsp;: le match entier, seulement la partie que vous regardez, ou seulement la position sur le plateau.</td></tr>
+  <tr><td><span class="ui">SHARK File</span></td><td>Le type de fichier.</td></tr>
+  <tr><td><span class="ui">Update extension</span></td><td>Quand cette option est activée, la fin du nom change toute seule pour correspondre au type de fichier.</td></tr>
+</table>
+<p>Cliquez sur <span class="ui">Save</span> pour enregistrer le fichier, ou sur <span class="ui">Cancel</span> pour fermer la fenêtre.</p>
+
+<h2 id="open">Ouvrir un fichier</h2>
+<p>Vous avez ces façons d'ouvrir la fenêtre Open&nbsp;:</p>
+<ul>
+  <li>Sur l'écran d'accueil, cliquez sur <span class="ui">Analyze</span>.</li>
+  <li>Dans l'affichage de revue, ouvrez le menu <span class="ui">Files</span> et choisissez <span class="ui">Open...</span>.</li>
+  <li>Appuyez sur <span class="ui">Ctrl+O</span>.</li>
+</ul>
+<p>La fenêtre s'appelle <span class="ui">Open backgammon file</span>. Choisissez un fichier et cliquez sur <span class="ui">Open</span>. Le match s'ouvre dans l'<a href="02-match-screen.html#after">affichage de revue</a>. De là, vous pouvez cliquer sur <span class="btn primary">Analyze</span> ou <span class="btn">Game Review</span>. Voir <a href="05-analysis.html">Analyse</a>.</p>
+<p>Au bas de la fenêtre&nbsp;:</p>
+<ul>
+  <li><span class="ui">Open as</span> est réglé sur <span class="ui">Automatic</span>. SHARK examine le fichier et trouve le type tout seul. Laissez-le sur <span class="ui">Automatic</span>.</li>
+  <li><span class="ui">Selected file type</span> montre le type que SHARK a trouvé pour le fichier sur lequel vous avez cliqué. Pour un fichier SHARK, il indique <span class="ui">SHARK File</span>.</li>
+  <li>La liste à droite contient <span class="ui">Supported files</span> et <span class="ui">All Files</span>, et d'autres. Choisissez-en un pour ne montrer que ces fichiers.</li>
+</ul>
+<p>Quand <span class="ui">Open as</span> est sur <span class="ui">Automatic</span> et que SHARK ne reconnaît pas le fichier, le bouton <span class="ui">Open</span> reste grisé.</p>
+
+<h2 id="export">Exporter</h2>
+<p>Pour envoyer à l'extérieur un match, une partie ou une position, ouvrez le menu <span class="ui">Files</span> dans l'affichage de revue et choisissez <span class="ui">Export...</span>. Vous pouvez aussi appuyer sur <span class="ui">Ctrl+S</span>. La fenêtre s'appelle <span class="ui">Save or export to file</span>. Elle ressemble à la fenêtre Save. Choisissez le nom du fichier, le dossier, ce qu'il faut exporter (<span class="ui">match</span>, <span class="ui">game</span> ou <span class="ui">position</span>) et le type de fichier.</p>
+<p>Le bouton <span class="ui">Save</span> est grisé quand le type de fichier que vous avez choisi ne peut pas contenir ce que vous avez choisi.</p>
+<p>Cette aide couvre deux types de fichiers&nbsp;: <span class="ui">SHARK File</span> (<span class="ui">.sgf</span>) et les fichiers de match avec <span class="ui">.mat</span>. La fenêtre propose aussi d'autres types. Ils ne sont pas encore couverts ici.</p>
+
+<h2 id="ids">Copier une position</h2>
+<p>Un <strong>Position ID</strong> est un code court pour les pions sur le plateau. Un <strong>Match ID</strong> est un code court pour l'état du match, comme le score et le videau. Vous pouvez les copier dans le presse-papiers et les coller ailleurs.</p>
+<ul>
+  <li>Dans l'affichage de revue, le menu <span class="ui">More</span> contient <span class="ui">Copy position</span>. Voir <a href="05-analysis.html#more">Le menu More</a>.</li>
+  <li>Pendant qu'une partie est en cours, les touches <span class="ui">Ctrl+P</span>, <span class="ui">Ctrl+M</span> et <span class="ui">Ctrl+C</span> copient le Position ID, le Match ID, et les deux ensemble. <span class="ui">Ctrl+V</span> colle un ID. Voir <a href="11-keyboard-shortcuts.html">Raccourcis clavier</a>.</li>
+</ul>
+
+<h2 id="more-settings">Enregistrement automatique</h2>
+<p>SHARK peut enregistrer pour vous de temps en temps. Les réglages se trouvent dans <span class="ui">Settings</span> &gt; <span class="ui">Advanced</span> &gt; <span class="ui">Files and saving</span>. Vous pouvez aussi y choisir si SHARK demande avant d'écraser un fichier.</p>
+
+<div class="pager"><a href="09-the-bots.html">&larr; 10. Les bots</a><a href="11-keyboard-shortcuts.html">12. Raccourcis clavier &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. La schermata del match - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/02-match-screen.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/02-match-screen.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/02-match-screen.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/02-match-screen.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/02-match-screen.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="it" aria-current="true">Italiano</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenuti dell'Help">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenuti</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primi passi</a></li>
+    <li><a href="02-match-screen.html" class="current"><span class="num">2.</span>La schermata del match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Giocare con il cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analisi</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Segni sulle mosse</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR e livelli di gioco</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>I bot</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>File</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Scorciatoie da tastiera</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career e Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ e Novità</a></li>
+  </ol>
+</nav>
+<main>
+<h1>La schermata del match</h1>
+<p class="lead">Un giro di tutto ciò che si vede mentre si gioca: la tavola, il menu a sinistra, le schede dei giocatori, i pulsanti e il pannello di destra.</p>
+
+<h2 id="overview">Il quadro generale</h2>
+<p>La schermata del match ha cinque aree principali, da sinistra a destra:</p>
+<ol>
+  <li>Il <a href="#left-menu">menu a sinistra</a>, con le impostazioni rapide.</li>
+  <li>Le <a href="#cards">schede dei giocatori</a>: l'avversario in alto, il match al centro, chi gioca in basso.</li>
+  <li>La <a href="#board">tavola</a>, con i pulsanti <a href="#toolbar">sopra di essa</a>.</li>
+  <li>Il <a href="#panel">pannello di destra</a>, con l'elenco delle mosse e la scheda di analisi.</li>
+  <li>La riga di stato in fondo. Dice che cosa è appena successo, per esempio <em>Betty moves 24/18(2) 13/7(2).</em></li>
+</ol>
+
+<h2 id="left-menu">Il menu a sinistra</h2>
+<p>Il menu blu scuro a sinistra ha tre parti.</p>
+<ul>
+  <li><span class="ui">Home</span> in alto. Riporta alla schermata iniziale. Se il match è ancora in corso, SHARK chiede conferma prima di uscire.</li>
+  <li><span class="ui">QUICK SETTINGS</span> al centro. Ognuna è un interruttore che si può cambiare in qualsiasi momento, anche a metà partita.</li>
+  <li><span class="ui">Settings</span> in basso. Apre la finestra completa delle impostazioni.</li>
+</ul>
+<p>Una piccola linguetta sul bordo destro del menu lo nasconde. Fare di nuovo clic sulla linguetta per mostrare il menu. Nascondere il menu per avere più spazio per la tavola.</p>
+
+<h3>Impostazioni rapide</h3>
+<table>
+  <tr><th>Interruttore</th><th>Che cosa fa</th></tr>
+  <tr><td><span class="ui">Sound</span></td><td>Attiva o disattiva tutti i suoni.</td></tr>
+  <tr><td><span class="ui">Auto Roll</span></td><td>Attivo: i dadi vengono sempre tirati automaticamente, quindi non si può raddoppiare prima del tiro. Disattivo: si fa clic su <span class="ui">Roll</span> quando si può raddoppiare. Quando non si può raddoppiare, i dadi vengono comunque tirati automaticamente.</td></tr>
+  <tr><td><span class="ui">Auto confirm</span></td><td>Attivo: SHARK gioca la mossa non appena è completa. Non serve fare clic sui dadi. Disattivo: si fa clic sui dadi da soli.</td></tr>
+  <tr><td><span class="ui">Pip counts</span></td><td>Mostra o nasconde i pip count sulla barra della tavola. Vedere <a href="#pips">Pip count</a> più sotto.</td></tr>
+  <tr><td><span class="ui">Rotate board</span></td><td>Specchia la tavola, così le pedine percorrono il giro nel senso opposto.</td></tr>
+  <tr><td><span class="ui">Animation</span></td><td>Come si muovono le pedine sulla tavola: <span class="ui">Off</span>, <span class="ui">Normal</span>, <span class="ui">Fast</span> o <span class="ui">Very fast</span>.</td></tr>
+</table>
+
+<h2 id="cards">Le schede dei giocatori</h2>
+<p>La colonna a sinistra della tavola ha tre schede.</p>
+<ul>
+  <li><strong>La scheda in alto</strong> mostra l'avversario: un'immagine, il nome e il punteggio.</li>
+  <li><strong>La scheda al centro</strong> mostra il match. Ha la lunghezza del match in grandi numeri. Sotto c'è un'etichetta, <span class="ui">Crawford game</span>. Per la maggior parte del tempo l'etichetta è sbiadita. Si illumina quando la partita in corso è la partita Crawford. Vedere <a href="03-playing-the-cube.html#crawford">Giocare con il cubo</a>. In una partita senza limite l'etichetta è invece <span class="ui">Jacoby</span>.</li>
+  <li><strong>La scheda in basso</strong> mostra chi gioca.</li>
+</ul>
+<p>Le immagini funzionano così:</p>
+<ul>
+  <li>Un bot mostra il proprio ritratto.</li>
+  <li>L'avversario computer semplice mostra la pinna di SHARK.</li>
+  <li>Un giocatore umano mostra la prima lettera del nome in un quadrato blu. Al suo posto si può usare una propria foto. Fare clic sulla propria immagine e scegliere una foto.</li>
+</ul>
+<p>Un piccolo cerchio accanto a ogni nome mostra il colore delle pedine di quel giocatore.</p>
+
+<h2 id="board">La tavola</h2>
+<p>La tavola è la parte principale della schermata.</p>
+<ul>
+  <li>Le 24 punte sono numerate lungo i bordi. I numeri da 1 a 6 sono la propria home board quando la tavola non è ruotata. Sono in basso a destra.</li>
+  <li>La barra è la striscia verticale al centro. Le pedine colpite aspettano lì.</li>
+  <li>Le zone per le pedine portate fuori (bear off) sono sul lato destro della tavola.</li>
+  <li>I due dadi compaiono nella metà destra della tavola. Un dado si attenua dopo che è stato usato.</li>
+</ul>
+
+<h3 id="cube-on-board">Il cubo</h3>
+<p>Il cubo del raddoppio sta sul bordo sinistro della tavola.</p>
+<ul>
+  <li>Quando nessuno possiede il cubo, è al centro. Mostra <strong>64</strong>. Così appare un cubo senza proprietario. Il valore della partita è ancora 1.</li>
+  <li>Dopo un raddoppio, il cubo si sposta dal lato del giocatore che lo possiede. Ora mostra il suo valore reale, per esempio 2.</li>
+</ul>
+<p>Si trova di più in <a href="03-playing-the-cube.html">Giocare con il cubo</a>.</p>
+
+<h3 id="reroll-dots">Re-roll dots</h3>
+<p>Nella modalità dei dadi <span class="ui">Re-roll</span>, tre piccoli punti stanno sulla barra accanto al pip count di ogni giocatore. Mostrano i re-roll che quel giocatore ha ancora in questa partita. Un punto pieno è un re-roll ancora disponibile. Un anello è un re-roll già usato. Vedere <a href="04b-re-roll.html">Re-roll</a>.</p>
+
+<h3 id="pips">Pip count</h3>
+<p>Il pip count è il numero di pip che un giocatore deve ancora muovere per portare tutte le pedine a casa e fuori dalla tavola. Un numero più basso significa che il giocatore è in vantaggio nella corsa.</p>
+<p>Quando <span class="ui">Pip counts</span> è attivo, il conteggio di ogni giocatore è disegnato sulla barra. Il numero in alto appartiene al giocatore in alto sulla tavola. Il numero in basso appartiene al giocatore in basso.</p>
+<p>In <span class="ui">Settings</span> &gt; <span class="ui">Appearance</span> si può scegliere che cosa mostrano i numeri: <span class="ui">Off</span>, <span class="ui">Pips</span> o <span class="ui">EPC</span>.</p>
+
+<h3>Pulsanti sulla tavola</h3>
+<p>Alcuni pulsanti compaiono sulla tavola solo quando si possono usare.</p>
+<table>
+  <tr><th>Pulsante</th><th>Dove</th><th>Quando compare</th></tr>
+  <tr><td><span class="btn primary">Roll</span></td><td>Metà destra</td><td>All'inizio del proprio turno, quando si può raddoppiare e Auto Roll è disattivo.</td></tr>
+  <tr><td><span class="btn">Double</span></td><td>Metà sinistra</td><td>All'inizio del proprio turno, insieme a <span class="ui">Roll</span>.</td></tr>
+  <tr><td><span class="btn">Undo</span></td><td>Metà sinistra</td><td>Dopo aver mosso una pedina e prima di confermare la mossa.</td></tr>
+  <tr><td><span class="btn">Re-roll</span> e <span class="btn primary">Confirm</span></td><td>Metà sinistra e metà destra</td><td>Solo nella modalità dei dadi <span class="ui">Re-roll</span>: dopo aver tirato, quando si ha ancora un re-roll. Vedere <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="btn primary">Take</span> e <span class="btn">Pass</span></td><td>Metà destra</td><td>Quando l'avversario raddoppia. Il cubo offerto è mostrato nella metà sinistra.</td></tr>
+</table>
+<p>I pulsanti cambiano colore quando il puntatore è sopra di essi.</p>
+
+<h2 id="toolbar">I pulsanti sopra la tavola</h2>
+<p>Due pulsanti stanno sopra il centro della tavola: <span class="ui">Hint</span> e <span class="ui">Resign</span>. Sono spiegati in <a href="01-getting-started.html#moving">Primi passi</a>.</p>
+<p>Altri due pulsanti sono in alto a destra:</p>
+<ul>
+  <li><span class="ui">Panel</span> nasconde o mostra il pannello di destra. Nasconderlo per dare più spazio alla tavola.</li>
+  <li><span class="ui">Stop</span> interrompe il processo in esecuzione in quel momento. È grigio quando non c'è nulla in esecuzione. Diventa rosso mentre SHARK è occupato, per esempio durante un match tra due computer.</li>
+</ul>
+
+<h2 id="panel">Il pannello di destra</h2>
+<p>Il pannello di destra ha due schede.</p>
+
+<h3>Il registro della partita</h3>
+<p>La scheda in alto elenca ogni mossa del match.</p>
+<ul>
+  <li>Il menu in alto seleziona la partita. Per esempio, <span class="ui">Game 1: 0 - 0</span>.</li>
+  <li>Le colonne mostrano il numero della mossa e poi una colonna per ogni giocatore. Ogni cella contiene una mossa come <em>13/7 8/7</em> oppure un'azione sul cubo come <em>Double to 2</em> o <em>Take</em>.</li>
+  <li>Fare clic su una mossa per vedere la tavola com'era in quel momento. I tasti freccia sinistra e destra scorrono le mosse.</li>
+</ul>
+<p>Dopo l'analisi di un match, accanto alle mosse compaiono piccoli segni. Vedere <a href="07-move-marks.html">Segni sulle mosse</a>.</p>
+
+<h3>La scheda di analisi</h3>
+<p>La scheda in basso mostra l'analisi della mossa selezionata. Finché il match non viene analizzato, dice <em>No analysis available</em>. Vedere <a href="05-analysis.html">Analisi</a>.</p>
+
+<h2 id="after">Dopo il match</h2>
+<p>Quando un match finisce, o quando si apre un match salvato, la schermata diventa la <strong>schermata di revisione</strong>:</p>
+<ul>
+  <li>Il menu a sinistra scompare. La tavola ha più spazio.</li>
+  <li>Una barra in alto a sinistra ha <span class="ui">Home</span>, <span class="ui">Settings</span> e <span class="ui">Files</span>.</li>
+  <li>Due pulsanti sopra la tavola: <span class="ui">Analyze</span> e <span class="ui">Game Review</span>.</li>
+  <li>I pulsanti <span class="ui">More</span>, <span class="ui">Panel</span> e <span class="ui">Stop</span> sono in alto a destra.</li>
+  <li>Il pannello di destra si apre da solo.</li>
+</ul>
+<p>Dopo un match iniziato da sé, in fondo alla scheda del match compare un pulsante <span class="btn primary">Rematch</span>. Avvia un nuovo match con gli stessi giocatori, la stessa lunghezza, lo stesso cubo e gli stessi dadi.</p>
+<p>La schermata di revisione è descritta in <a href="05-analysis.html">Analisi</a> e <a href="06-game-review.html">Game Review</a>.</p>
+
+<div class="pager"><a href="01-getting-started.html">&larr; 1. Primi passi</a><a href="03-playing-the-cube.html">3. Giocare con il cubo &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

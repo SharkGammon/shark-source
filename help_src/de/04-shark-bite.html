@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Shark Bite - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/04-shark-bite.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/04-shark-bite.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/04-shark-bite.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/04-shark-bite.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/04-shark-bite.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html" class="current"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Shark Bite</h1>
+<p class="lead">Ein besonderer Würfelmodus, in dem ein Fehler mit einem besseren Wurf für Ihren Gegner bestraft werden kann.</p>
+
+<h2 id="what">Was Shark Bite ist</h2>
+<p>Beim Würfelmodus <strong>Normal</strong> ist jeder Wurf zufällig, wie bei echten Würfeln. Das Glück fragt nicht danach, wie gut Sie spielen.</p>
+<p>Bei <strong>Shark Bite</strong> reagieren die Würfel auf Ihr Spiel. Wenn Sie einen Fehler oder einen groben Fehler machen, ist der nächste Wurf Ihres Gegners nicht völlig zufällig. Er wird unter den besten Würfen ausgewählt, die Ihr Gegner in dieser Stellung bekommen könnte.</p>
+<p>Gute Züge werden nicht belohnt, und bei kleinen Fehlern ändert sich nichts. Nur größere Fehler werden bestraft.</p>
+<p>Shark Bite ist optional. Es ist für Spieler gedacht, die ein schärferes Spiel möchten. Wenn Sie gewöhnliches Backgammon möchten, benutzen Sie <span class="ui">Normal</span>.</p>
+
+<h2 id="turn-on">So schalten Sie es ein</h2>
+<p>Sie haben zwei Möglichkeiten:</p>
+<ul>
+  <li>Öffnen Sie auf dem Play-Bildschirm das Menü <span class="ui">Dice</span> und wählen Sie <span class="ui">Shark Bite</span>.</li>
+  <li>Stellen Sie unter <span class="ui">Settings</span> &gt; <span class="ui">Game</span>, im Abschnitt <span class="ui">DICE</span>, <span class="ui">Dice type</span> auf <span class="ui">Shark Bite</span>. Der Text unter der Auswahl lautet <em>Punishes mistakes and blunders.</em></li>
+</ul>
+<p>Es kann immer nur ein Würfelmodus aktiv sein. Wenn Sie auf derselben Einstellungsseite <span class="ui">Manual dice</span> oder <span class="ui">Dice manipulation</span> einschalten, schaltet sich Shark Bite aus. Umgekehrt gilt dasselbe. Shark Bite und <a href="04b-re-roll.html">Re-roll</a> können auch nicht zusammen eingeschaltet sein.</p>
+
+<h2 id="rules">Die Regeln</h2>
+<p>Nach jedem Spielzug führt SHARK im Hintergrund unauffällig eine <strong>2-ply</strong>-Analyse durch, um die Größe des Fehlers zu messen. Das geschieht unabhängig davon, welche Analysestufe Sie gewählt haben. Den Fehler ordnet SHARK mit denselben drei Grenzwerten ein wie die Analyse: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> und <span class="ui">Blunder</span>. Sie können die Grenzwerte unter <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> sehen und ändern. Wenn Sie sie ändern, ändert sich Shark Bite mit. Siehe <a href="07-move-marks.html#limits">Zugmarkierungen</a>.</p>
+<p>Dann sieht SHARK sich die 21 verschiedenen Würfe an, die Ihr Gegner als Nächstes bekommen könnte. Zum Beispiel zählen 6-1 und 1-6 als ein Wurf. SHARK ordnet die 21 Würfe vom besten Wurf für Ihren Gegner bis zum schlechtesten.</p>
+<table>
+  <tr><th>Ihr Spielzug war</th><th>Der nächste Wurf Ihres Gegners</th></tr>
+  <tr><td>Gut, oder ein sehr kleiner Fehler</td><td>Gewöhnlicher Zufallswurf</td></tr>
+  <tr><td>Ein <span class="tag tag-minor">Minor mistake</span></td><td>Gewöhnlicher Zufallswurf</td></tr>
+  <tr><td>Ein <span class="tag tag-mistake">Mistake</span></td><td>Zufällig ausgewählt unter den <strong>6 besten</strong> Würfen der 21</td></tr>
+  <tr><td>Ein <span class="tag tag-blunder">Blunder</span></td><td>Zufällig ausgewählt unter den <strong>3 besten</strong> Würfen der 21</td></tr>
+</table>
+<p>Jeder Wurf in der Gruppe hat dieselbe Chance, ausgewählt zu werden. Ein grober Fehler gibt Ihrem Gegner also nicht immer den besten Wurf. Er gibt ihm einen der drei besten.</p>
+
+<h3>Weitere Einzelheiten</h3>
+<ul>
+  <li><strong>Es gilt für beide Seiten.</strong> Es gilt für Sie und für den Computer oder Bot auf dieselbe Weise.</li>
+  <li><strong>Nur Spielzüge zählen.</strong> Entscheidungen mit dem Doppelwürfel ändern die Würfel nie.</li>
+  <li><strong>Der erste Wurf eines Spiels</strong> ist ein gewöhnlicher Wurf, weil es keinen früheren Spielzug gibt.</li>
+  <li><strong>Erzwungene Züge</strong> sind nie Fehler. Sie ergeben einen gewöhnlichen Wurf.</li>
+  <li><strong>Sie sehen während des Spiels keine Anzeichen davon.</strong> Es gibt keine Markierungen und keine Meldungen. Die Würfel fallen einfach. Welche Würfe Shark Bite ausgewählt hat, sehen Sie <a href="#analysis-card">nachdem das Match analysiert wurde</a>.</li>
+  <li><strong>Undo ändert die Würfel nicht.</strong> Die Schaltfläche <span class="btn">Undo</span> nimmt nur Steine zurück, die Sie gezogen und noch nicht bestätigt haben. Sie würfelt nie neu. Sie können mit Undo also keinen anderen Wurf bekommen.</li>
+  <li><strong>Gespeicherte Matches</strong> behalten die geworfenen Würfel. Wenn Sie das Match später öffnen, sind dieselben Würfel da. Ein Match, das Sie ab jetzt spielen, merkt sich auch, welche Würfe Shark Bite ausgewählt hat. Früher gespeicherte Matches haben diese Information nicht.</li>
+</ul>
+
+<div class="note">
+  <div class="box-title">Merken Sie sich</div>
+  <p>Wenn Shark Bite eingeschaltet ist, kann ein schlechter Spielzug Ihrem Gegner einen sehr guten Wurf geben. Ihr Gegner kann auf dieselbe Weise bestraft werden. Das Glück ist nicht mehr rein zufällig. Shark Bite begünstigt Spieler, die gut spielen. Sorgfältiges Spiel wird belohnt, denn wer wenige Fehler macht, gibt seinem Gegner selten einen hilfreichen Wurf. Wer schlecht spielt, wird dagegen häufiger bestraft.</p>
+</div>
+
+<h2 id="analysis-card">Shark Bite in der Analysekarte</h2>
+<p>Nachdem Sie ein Match analysiert haben, klicken Sie auf einen Zug. Wenn der Wurf für diesen Zug von Shark Bite ausgewählt wurde, zeigt der obere Rand der <a href="05-analysis.html#card">Analysekarte</a> ein dunkelblaues <span class="tag tag-sharkbite">Shark Bite</span>-Label. Daneben steht ein kleiner dunkelblauer Kasten mit einer Zahl, zum Beispiel <span class="die rank">4</span>. Danach kommt die kleine graue Glückszahl, wie bei jedem anderen Wurf. Das Label und der Kasten ersetzen für diesen Wurf das übliche Glücks-Label.</p>
+<ul>
+  <li>Das Label erscheint beim Zug des Spielers, <strong>der den Wurf bekommen hat</strong>. Das ist der Spieler, dem geholfen wurde.</li>
+  <li>Die Zahl sagt, wie gut der Wurf unter den 21 Würfen war. <span class="die rank">1</span> ist der beste Wurf für diesen Spieler. Ein Mistake ergibt eine Zahl von 1 bis 6. Ein Blunder ergibt eine Zahl von 1 bis 3.</li>
+  <li>Nur Würfe, die aus einer Gruppe ausgewählt wurden, haben das Label. Ein gewöhnlicher Wurf hat kein Label.</li>
+  <li>Nur Matches, die Sie ab jetzt spielen, haben das Label. Ältere Matches zeigen die üblichen Glücks-Labels.</li>
+</ul>
+
+<div class="pager"><a href="03-playing-the-cube.html">&larr; 3. Mit dem Doppelwürfel spielen</a><a href="04b-re-roll.html">5. Re-roll &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

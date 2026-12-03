@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Analyse - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/05-analysis.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/05-analysis.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/05-analysis.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/05-analysis.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/05-analysis.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html" class="current"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Analyse</h1>
+<p class="lead">Lassen Sie SHARK jeden Zug eines Matches prüfen, und lernen Sie, das Ergebnis zu lesen.</p>
+
+<h2 id="what">Was die Analyse tut</h2>
+<p>Die Analyse betrachtet jede Entscheidung in einem Match: jeden Spielzug und jede Aktion mit dem Doppelwürfel. Für jede Entscheidung berechnet SHARK, welche Wahl die beste war. Dann vergleicht es die Wahl, die getroffen wurde.</p>
+<p>Das Ergebnis wird als <a href="07-move-marks.html">Markierungen</a> neben den Zügen gezeigt, als <a href="#card">Karte</a> für jeden Zug und als <a href="06-game-review.html">Game Review</a> für das ganze Match.</p>
+<p>Im Zentrum der Analyse steht eine Zahl: die <strong>Equity</strong>. Die Equity ist SHARKs Bewertung einer Stellung oder eines Zuges. Eine höhere Zahl ist besser für Sie. Die <em>Differenz</em> zwischen dem besten Zug und dem Zug, den Sie gespielt haben, ist die Equity, die Sie verloren haben. Ein kleiner Verlust ist ein kleiner Fehler. Ein großer Verlust ist ein grober Fehler.</p>
+
+<h2 id="start">Wie man ein Match analysiert</h2>
+<h3>Automatisch nach einem Match</h3>
+<p>Schalten Sie auf dem Play-Bildschirm <span class="ui">Analyze after match</span> ein. Wenn ein Match zu Ende ist, analysiert SHARK es und öffnet das Game Review. Dabei wird die Stufe benutzt, die Sie unter <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> gewählt haben.</p>
+
+<h3>Ein gespeichertes Match</h3>
+<ol>
+  <li>Klicken Sie auf dem Startbildschirm auf <span class="ui">Analyze</span>. Wählen Sie eine Match-Datei.</li>
+  <li>Das Match öffnet sich in der <a href="02-match-screen.html#after">Review-Ansicht</a>.</li>
+  <li>Klicken Sie auf die Schaltfläche <span class="btn primary">Analyze</span> über dem Brett.</li>
+  <li>SHARK analysiert das ganze Match. Dann öffnet sich das Game Review von selbst.</li>
+</ol>
+<p>Die Schaltfläche <span class="ui">Analyze</span> benutzt die Stufe, die unter <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> eingestellt ist. Ein langes Match auf einer tiefen Stufe kann eine Weile dauern. Mit der <a href="#stop">Schaltfläche Stop</a> können Sie es unterbrechen.</p>
+<p>Markierungen erscheinen in der Zugliste erst, nachdem das Match analysiert wurde.</p>
+
+<h2 id="layout">Die Review-Ansicht</h2>
+<p>Wenn Sie ein Match öffnen oder ein Match zu Ende geht, sieht der Bildschirm so aus:</p>
+<ul>
+  <li>Die Leiste oben links hat <span class="ui">Home</span>, <span class="ui">Settings</span> und <span class="ui">Files</span>. Das Menü <span class="ui">Files</span> hat <span class="ui">Open...</span>, <span class="ui">Save...</span> und <span class="ui">Export...</span>.</li>
+  <li>Über dem Brett stehen zwei Schaltflächen: <span class="btn primary">Analyze</span> und <span class="btn">Game Review</span>. <span class="ui">Game Review</span> öffnet das <a href="06-game-review.html">Review-Fenster</a>.</li>
+  <li>Das rechte Panel zeigt die Zugliste und die Analysekarte.</li>
+  <li>Die Schaltflächen oben rechts sind <span class="ui">More</span>, <span class="ui">Panel</span> und <span class="ui">Stop</span>.</li>
+</ul>
+
+<h3 id="more">Das Menü More</h3>
+<table>
+  <tr><th>Eintrag</th><th>Was er tut</th></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Lässt Sie die Stellung auf dem Brett von Hand ändern.</td></tr>
+  <tr><td><span class="ui">Direction: play clockwise</span></td><td>Zeigt das Brett andersherum, sodass die Steine in die andere Richtung laufen.</td></tr>
+  <tr><td><span class="ui">End game</span></td><td>Lässt den Computer beide Seiten spielen, bis das Spiel zu Ende ist. Es ist keine Aufgabe.</td></tr>
+  <tr><td><span class="ui">Copy position</span></td><td>Eine Liste: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> und <span class="ui">Position as text</span>. Jeder Eintrag kopiert die Stellung in die Zwischenablage, damit Sie sie woanders einfügen können. Sie brauchen dafür eine Stellung aus einem Spiel: Klicken Sie zuerst auf einen Zug.</td></tr>
+  <tr><td><span class="ui">Paste position</span></td><td>Fügt eine Stellung ein, die Sie vorher kopiert haben.</td></tr>
+</table>
+
+<h3 id="panel">Die Schaltfläche Panel</h3>
+<p><span class="ui">Panel</span> blendet das rechte Panel aus oder ein. Wenn das Panel ausgeblendet ist, hat das Brett mehr Platz.</p>
+
+<h3 id="stop">Die Schaltfläche Stop</h3>
+<p><span class="ui">Stop</span> ist oben rechts, neben <span class="ui">Panel</span>. Sie unterbricht den Vorgang, der gerade läuft. Sie ist rot, solange SHARK arbeitet, und grau, wenn nichts läuft.</p>
+
+<h2 id="card">Die Analysekarte</h2>
+<p>Klicken Sie in der Liste auf einen Zug. Die Karte unten im rechten Panel zeigt, was SHARK darüber denkt.</p>
+
+<h3>Der obere Teil der Karte</h3>
+<ul>
+  <li>Die beiden Würfel des Wurfs, der höhere Würfel zuerst, zum Beispiel <span class="die">6</span> <span class="die">5</span>.</li>
+  <li>Wenn der Wurf auffallend glücklich oder unglücklich war, ein <a href="07-move-marks.html#luck">Glücks-Label</a> und eine kleine Zahl.</li>
+  <li>Wenn der Wurf von <a href="04-shark-bite.html#analysis-card">Shark Bite</a> ausgewählt wurde, statt des Glücks-Labels ein dunkelblaues <span class="tag tag-sharkbite">Shark Bite</span>-Label und ein kleiner Kasten mit einer Zahl, zum Beispiel <span class="die rank">2</span>.</li>
+  <li><em>Moved</em> und der gespielte Zug, rechts.</li>
+  <li>Darunter die <a href="07-move-marks.html">Labels</a> für den Zug: zum Beispiel <span class="tag tag-best">Best move</span> oder <span class="tag tag-blunder">Blunder</span>. Wenn die Entscheidung mit dem Doppelwürfel falsch war, gibt es außerdem ein Label wie <em>Cube: mistake</em>.</li>
+</ul>
+
+<h3>Die Liste der Kandidatenzüge</h3>
+<p>Unter der Kopfzeile steht eine Liste der Züge, die SHARK am besten findet. Jede Zeile hat:</p>
+<ul>
+  <li>Eine Rangnummer: 1 ist der beste Zug.</li>
+  <li>Den Zug, in Fettschrift.</li>
+  <li>Rechts eine Zahl. Beim besten Zug ist das seine Equity. Bei jedem anderen Zug ist es der Verlust im Vergleich zum besten Zug, in Klammern, zum Beispiel (-0.075).</li>
+  <li>Eine <a href="07-move-marks.html">Markierung</a>, die zeigt, wie dieser Zug bewertet würde.</li>
+  <li>Ihre Chancen: die Gewinnchance und in Klammern die Chance, einen Gammon (<strong>G</strong>) und einen Backgammon (<strong>B</strong>) zu gewinnen.</li>
+</ul>
+<p>Der Zug, den Sie gespielt haben, hat einen Ring um seine Rangnummer und einen hellblauen Hintergrund. Die Zeile, auf die Sie geklickt haben, ist dunkelblau.</p>
+<p>Standardmäßig zeigt die Karte die besten 3 Züge. Der Zug, den Sie gespielt haben, wird immer zusätzlich gezeigt. Um mehr Züge zu zeigen, ändern Sie <span class="ui">Moves shown in the analysis card</span> unter <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. Sie können 3, 5, 10 oder All wählen.</p>
+
+<h3>Die Reiter und die Stufen-Schaltfläche</h3>
+<p>Unten auf der Karte:</p>
+<ul>
+  <li>Der Reiter <span class="ui">Checker</span> zeigt die Analyse des Spielzugs.</li>
+  <li>Der Reiter <span class="ui">Cube</span> zeigt die Analyse der Entscheidung mit dem Doppelwürfel. Er erscheint, wenn es eine solche Entscheidung zu zeigen gibt. Siehe <a href="03-playing-the-cube.html#review">Mit dem Doppelwürfel spielen</a>.</li>
+  <li>Die Schaltfläche am rechten Ende der Reiterleiste, zum Beispiel <span class="ui">2-ply</span>, sagt Ihnen, welche Stufe diesen Zug analysiert hat. Klicken Sie darauf, um ein Menü zu öffnen. Wählen Sie eine Stufe, und SHARK analysiert diesen einen Zug auf dieser Stufe noch einmal. Das Menü enthält auch <span class="ui">Rollout</span>. Ein Rollout spielt die Stellung viele Male mit zufälligen Würfeln durch. Es dauert viel länger, und es ist die sorgfältigste Prüfung, die Sie verlangen können.</li>
+</ul>
+
+<h2 id="levels">Analysestufen</h2>
+<p>Die Analysestufe bestimmt, wie tief SHARK über jeden Zug nachdenkt. Eine stärkere Stufe ist langsamer. Aber auch die schnellen Stufen, von 2-ply aufwärts, liefern eine sehr starke Analyse. Sie brauchen nicht die langsamste Stufe, um ein verlässliches Ergebnis zu bekommen.</p>
+<p>Sie wählen die Stufe unter <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> &gt; <span class="ui">Analysis level</span>. Die Stufen in der Liste sind, von der schnellsten bis zur tiefsten:</p>
+<p><strong>0-ply, 1-ply, 2-ply, Instinct, Pulse, Wave, 3-ply, Deep, Fathom, Apex, 4-ply</strong></p>
+<p>Die Standardwahl ist 2-ply. Mit der Schaltfläche <span class="ui">Advanced...</span> neben der Stufe können Sie Spielzüge und Entscheidungen mit dem Doppelwürfel getrennt einstellen.</p>
+
+<h3>Die sechs SHARK-Stufen</h3>
+<p>Instinct, Pulse, Wave, Deep, Fathom und Apex sind SHARKs eigene Stufen. Sie schauen nicht bei jedem Zug tief. Sie werfen auf jeden Zug einen schnellen ersten Blick. Sie schauen nur dort tiefer, wo es darauf ankommt. So erreichen sie Ergebnisse, die einer tiefen Analyse nahekommen, in viel kürzerer Zeit.</p>
+<table>
+  <tr><th>Stufe</th><th>Wie sie arbeitet</th></tr>
+  <tr><td><span class="ui">Instinct</span></td><td>Ein schneller Blick auf jeden Zug. Ein zweiter, tieferer Blick nur, wenn der erste Blick einen größeren Fehler findet.</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td>Ein zweiter Blick, sobald der erste Blick irgendeinen Fehler findet.</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td>Wie Pulse. Sie wirft außerdem einen zweiten Blick darauf, wenn ein anderer Zug nah am besten liegt. Ihre Ergebnisse liegen sehr nah an 3-ply.</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td>Schaut in Schritten tiefer. Sie geht nur dann auf eine tiefere Stufe, wenn der flachere Blick nicht sicher ist. Ihre Ergebnisse liegen näher an 4-ply als bei 3-ply.</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td>Wie Deep, geht aber öfter bis zum tiefsten Blick.</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td>Die sorgfältigste SHARK-Stufe. Sie geht immer dann bis zum tiefsten Blick, wenn die beiden besten Züge nah beieinander liegen.</td></tr>
+</table>
+<p>Entscheidungen mit dem Doppelwürfel: Instinct, Pulse und Wave prüfen sie mit einem 2-ply-Blick. Deep, Fathom und Apex schauen genauer auf Entscheidungen mit dem Doppelwürfel.</p>
+
+<h3 id="times">Wie lange dauert es?</h3>
+<p>Hier ist ein Beispiel. Wir haben ein Match über 7 Punkte mit 5 Spielen und 205 Zügen analysiert, eine Stufe nach der anderen. Es wurden sowohl Spielzüge als auch Entscheidungen mit dem Doppelwürfel analysiert.</p>
+<table>
+  <tr><th>Stufe</th><th class="num">Zeit in Sekunden</th></tr>
+  <tr><td><span class="ui">2-ply</span></td><td class="num">1.2</td></tr>
+  <tr><td><span class="ui">Instinct</span></td><td class="num">2.9</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td class="num">4.2</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td class="num">5.3</td></tr>
+  <tr><td><span class="ui">3-ply</span></td><td class="num">8.5</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td class="num">17.5</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td class="num">38.2</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td class="num">84.7</td></tr>
+  <tr><td><span class="ui">4-ply</span></td><td class="num">155.2</td></tr>
+</table>
+<p>Die Zeiten hängen von Ihrem Computer ab und davon, wie das Match gespielt wurde. Die SHARK-Stufen werfen auf Züge, die wie Fehler aussehen, einen zweiten Blick. Ein Match mit mehr Fehlern braucht also mehr zweite Blicke und dauert länger. Ihre Zeiten werden anders sein.</p>
+<p class="small">Der Test verwendete einen Computer mit einem AMD-Ryzen-5-5600-Prozessor (6 Kerne, 12 Threads), alle 12 Threads, und ausgeschaltete Glücksanalyse. Die Zeiten enthalten etwa eine halbe Sekunde zum Starten des Programms und zum Laden des Matches.</p>
+
+<h3>Welche Stufe sollte ich benutzen?</h3>
+<ul>
+  <li><strong>0-ply und 1-ply:</strong> die schnellsten, aber grob. Benutzen Sie sie nur für einen ganz schnellen Blick.</li>
+  <li><strong>2-ply:</strong> die Standardwahl. Schnell, und schon eine sehr starke Analyse.</li>
+  <li><strong>Instinct, Pulse oder Wave:</strong> etwas langsamer als 2-ply und sorgfältiger. Wave kommt 3-ply sehr nah.</li>
+  <li><strong>3-ply:</strong> wenn Sie einen tieferen Blick auf jeden Zug möchten.</li>
+  <li><strong>Deep, Fathom, Apex oder 4-ply:</strong> die sorgfältigste Analyse. Benutzen Sie sie, wenn Sie warten können.</li>
+</ul>
+<p>SHARK-Stufen sind für die Analyse. Wenn Sie gegen den Computer spielen, wählen Sie 0-ply bis 4-ply.</p>
+
+<h2 id="settings">Weitere Analyse-Einstellungen</h2>
+<p>Diese stehen auf derselben Seite, <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>:</p>
+<ul>
+  <li><span class="ui">Rollout</span>: wie viele Durchgänge ein Rollout benutzt. Die Schaltfläche <span class="ui">Advanced...</span> öffnet weitere Rollout-Einstellungen.</li>
+  <li><span class="ui">Moves shown in the analysis card</span>: 3, 5, 10 oder All.</li>
+  <li><span class="ui">Mistake thresholds (equity loss)</span>: wie groß ein Verlust sein muss, um als <em>Minor mistake</em>, als <em>Mistake</em> oder als <em>Blunder</em> zu zählen. Siehe <a href="07-move-marks.html#limits">Zugmarkierungen</a>.</li>
+  <li><span class="ui">Luck thresholds</span>: wie glücklich oder unglücklich ein Wurf sein muss, um ein Glücks-Label zu bekommen.</li>
+</ul>
+
+<h2 id="hint-tutor">Hint und Tutor</h2>
+<p>Die Schaltfläche <span class="ui">Hint</span> und der Tutor benutzen ebenfalls eine Analysestufe. Das Hint-Fenster selbst ist unter <a href="01-getting-started.html#hint">Erste Schritte</a> beschrieben.</p>
+<ul>
+  <li>Unter <span class="ui">Settings</span> &gt; <span class="ui">Game</span>, im Abschnitt <span class="ui">HINT AND TUTOR</span>, entscheidet der Schalter <span class="ui">Hint and tutor use the analysis level</span>, welche Stufe sie benutzen. Eingeschaltet bedeutet dieselbe Stufe wie die Analyse. Ausgeschaltet bedeutet ihre eigene Stufe, die Sie unter <span class="ui">Advanced...</span> einstellen.</li>
+  <li>Der Schalter <span class="ui">Tutor</span> schaltet Warnungen <em>vor</em> einem schlechten Zug ein. <span class="ui">Tutor warns from</span> legt die kleinste Art von Fehler fest, zu der er sich meldet: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> oder <span class="ui">Blunder</span>.</li>
+</ul>
+
+<div class="pager"><a href="04b-re-roll.html">&larr; 5. Re-roll</a><a href="06-game-review.html">7. Game Review &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

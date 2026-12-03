@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. PR et niveaux de jeu - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/08-pr-and-levels.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/08-pr-and-levels.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/08-pr-and-levels.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/08-pr-and-levels.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/08-pr-and-levels.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html" class="current"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>PR et niveaux de jeu</h1>
+<p class="lead">Un nombre qui vous dit à quel point vous avez bien joué, et le niveau qui lui correspond.</p>
+
+<h2 id="what-is-pr">Ce qu'est le PR</h2>
+<p><strong>PR</strong> signifie Performance Rating. C'est un nombre qui mesure la qualité du jeu d'un joueur dans un match ou dans une partie.</p>
+<ul>
+  <li>Un PR <strong>plus bas</strong> est meilleur.</li>
+  <li>Un PR de 0 signifie que chaque décision était la meilleure.</li>
+  <li>Un PR plus élevé signifie que davantage d'équité a été perdue par des erreurs.</li>
+</ul>
+<p>Le PR ne dépend pas de la chance. Il regarde seulement vos décisions. Vous pouvez perdre un match avec un très bon PR, et vous pouvez gagner avec un mauvais.</p>
+
+<h2 id="formula">Comment le PR est calculé</h2>
+<p>Le PR repose sur l'équité que vous avez perdue à chaque décision. Pour chaque décision, la perte est l'équité du meilleur choix moins l'équité de votre choix. Si vous avez joué le meilleur choix, la perte est 0.</p>
+<div class="tip">
+  <div class="box-title">La formule</div>
+  <p><strong>PR = 500 &times; (équité totale perdue &divide; nombre de décisions comptées)</strong></p>
+  <p>C'est la même chose que la perte d'équité moyenne par décision, multipliée par 500.</p>
+</div>
+
+<h3>Un exemple</h3>
+<p>Cet exemple utilise des nombres inventés. Disons que votre match a 60 décisions comptées. Sur tout le match, vous avez perdu au total 0.42 d'équité par des erreurs.</p>
+<ol>
+  <li>Perte moyenne par décision&nbsp;: 0.42 &divide; 60 = 0.007</li>
+  <li>PR&nbsp;: 0.007 &times; 500 = <strong>3.50</strong></li>
+</ol>
+<p>Un PR de 3.50 se situe dans la plage Grandmaster. Voir le tableau plus bas.</p>
+
+<h3 id="counted">Quelles décisions comptent</h3>
+<p>Toutes les décisions ne sont pas comptées. Voici les règles, une par une.</p>
+
+<h4>Coups de pions</h4>
+<p>Un coup de pions est compté quand ces deux conditions sont réunies&nbsp;:</p>
+<ul>
+  <li>Il y avait plus d'un coup légal. Un coup forcé n'est pas compté.</li>
+  <li>Les coups n'étaient pas tous égaux. Si le meilleur et le pire coup diffèrent de moins de 0.001, le coup n'est pas compté.</li>
+</ul>
+<p>La perte est l'équité du meilleur coup moins l'équité du coup que vous avez joué.</p>
+
+<h4>Décisions de videau</h4>
+<ul>
+  <li><strong>Double.</strong> Chaque double que vous faites est compté. La perte est 0 si doubler était juste. Si c'était une erreur, la perte est de combien c'était moins bon que la meilleure action de videau.</li>
+  <li><strong>Take.</strong> Chaque prise est comptée. La perte est 0 si prendre était juste. Si refuser était meilleur, la perte est la différence.</li>
+  <li><strong>Pass.</strong> Chaque refus est compté. La perte est 0 si refuser était juste. Si prendre était meilleur, la perte est la différence.</li>
+  <li><strong>No double.</strong> Un tour où vous auriez pu doubler mais ne l'avez pas fait est compté <em>seulement quand la décision était serrée</em>. Ces deux conditions doivent être réunies&nbsp;:
+    <ul>
+      <li>Vous étiez en avance. Cela signifie que l'équité de ne pas doubler est supérieure à 0.</li>
+      <li>Doubler n'aurait pas été beaucoup moins bon que ne pas doubler. Après un double, votre adversaire choisit la réponse (prendre ou refuser) qui est la meilleure pour lui. Votre équité après cette réponse doit être inférieure de moins de 0.200 à votre équité de ne pas doubler.</li>
+    </ul>
+    Si doubler était meilleur, la perte est la différence. Si ne pas doubler était juste, la perte est 0. Quand la décision n'est pas serrée, elle n'est pas comptée du tout.
+  </li>
+</ul>
+<p>Les décisions d'abandon ne sont pas comptées. Les décisions de videau ne sont comptées que lorsque le videau est utilisé et que le match a été analysé avec les décisions de videau activées.</p>
+
+<h4>Jeu de pions et jeu du videau séparément</h4>
+<p>La Game Review montre le PR du jeu de pions et celui des décisions de videau séparément, et un PR pour les deux ensemble. Chacun n'utilise que ses propres décisions comptées.</p>
+
+<h3>Quelle confiance accorder à un PR</h3>
+<ul>
+  <li>Une courte partie a peu de décisions, son PR peut donc monter ou descendre fortement. Un match entier donne un nombre plus stable.</li>
+  <li>Le PR dépend du <a href="05-analysis.html#levels">niveau d'analyse</a>. Un niveau plus profond peut trouver quelques erreurs de plus. Comparez les PR seulement quand ils viennent du même niveau.</li>
+</ul>
+
+<h2 id="levels">Niveaux de jeu</h2>
+<p>SHARK transforme le PR en un <strong>niveau de jeu</strong>, un nom plus facile à comprendre. Le niveau est montré avec le PR dans la <a href="06-game-review.html">Game Review</a>.</p>
+<table>
+  <tr><th>PR</th><th>Niveau de jeu</th></tr>
+  <tr><td>Moins de 2.50</td><td>Super Grandmaster (SGM)</td></tr>
+  <tr><td>2.50 à 3.99</td><td>Grandmaster (GM)</td></tr>
+  <tr><td>4.00 à 5.49</td><td>International Master (IM)</td></tr>
+  <tr><td>5.50 à 6.99</td><td>Master (M)</td></tr>
+  <tr><td>7.00 à 9.99</td><td>Expert</td></tr>
+  <tr><td>10.00 à 14.99</td><td>Advanced</td></tr>
+  <tr><td>15.00 à 19.99</td><td>Intermediate</td></tr>
+  <tr><td>20.00 à 27.99</td><td>Novice</td></tr>
+  <tr><td>28.00 et plus</td><td>Beginner</td></tr>
+</table>
+<p>Les formes courtes SGM, GM, IM et M apparaissent dans certains noms de bots, par exemple <em>SGM Carl</em> ou <em>IM Blake</em>.</p>
+
+<h3>Arrondi</h3>
+<p>Le niveau est choisi d'après le PR <em>tel qu'il est affiché</em>, arrondi à deux décimales. Vous ne voyez donc jamais un PR à côté d'un niveau qui ne lui correspond pas.</p>
+<p>Par exemple, un PR de 2.496 est affiché 2.50. Le niveau est donc Grandmaster, car 2.50 est la première valeur de la plage Grandmaster. Un PR de 2.494 est affiché 2.49 et est Super Grandmaster.</p>
+
+<h3>Trois niveaux dans la fenêtre Details</h3>
+<p>La fenêtre <span class="ui">Details</span> de la Game Review a une ligne <span class="ui">Playing level</span> sur chaque onglet. Le niveau de l'onglet <span class="ui">Overall</span> vient du PR global. Le niveau de <span class="ui">Checker play</span> vient du PR des pions. Le niveau de <span class="ui">Cube play</span> vient du PR du videau. Un même joueur peut donc avoir des niveaux différents sur les trois onglets.</p>
+<p>Si un joueur n'a aucune décision comptée sur un onglet, le PR et le niveau affichent <em>n/a</em>.</p>
+
+<h2 id="bots">PR et les bots</h2>
+<p>Chaque bot a un <strong>Median PR</strong> dans la liste des bots. C'est le PR typique de ce bot sur de nombreux matchs. Il vous aide à choisir un adversaire&nbsp;: un bot dont le Median PR est proche de votre propre PR est un adversaire à votre mesure. Voir <a href="01-getting-started.html#choose-bot">Choisir un bot</a>.</p>
+<div class="note">
+  <div class="box-title">Longueur du match et PR d'un bot</div>
+  <p>Dans un <strong>match de 1 point</strong>, un bot peut ne pas jouer à son niveau de PR. Pour voir un bot jouer à son niveau de PR, jouez un match d'<strong>au moins 3 points</strong>.</p>
+</div>
+
+<div class="pager"><a href="07-move-marks.html">&larr; 8. Marques des coups</a><a href="09-the-bots.html">10. Les bots &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

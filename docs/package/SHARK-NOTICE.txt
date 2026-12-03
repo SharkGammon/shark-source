@@ -1,0 +1,15 @@
+﻿SHARK - NOTICE OF CHANGES
+=========================
+
+SHARK 1.0 is a modified version of GNU Backgammon 1.08.003 (https://www.gnu.org/software/gnubg/).
+It was changed from November 2026 by Caglar Ozturk, with the help of Claude (Anthropic).
+The changes include a new user interface, new dice modes (Shark Bite, Re-roll), new computer players (bots),
+new analysis levels and move marks, a new Help, and changes to the program files that load its data.
+The detailed list is in the file docs/project_history.txt and in the version-control history of this source
+tree, with the date of each change.
+
+SHARK is licensed under the GNU General Public License, version 3 or (at your option) any later version.
+The authors of GNU Backgammon keep their copyright; their notices were not removed.
+Contact: info@sharkgammon.com (bug reports: support@sharkgammon.com)
+
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Zugmarkierungen - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/07-move-marks.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/07-move-marks.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/07-move-marks.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/07-move-marks.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/07-move-marks.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html" class="current"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Zugmarkierungen</h1>
+<p class="lead">Was die farbigen Markierungen und Labels bedeuten, und wo Sie sie sehen.</p>
+
+<h2 id="overview">Die Markierungen im Überblick</h2>
+<p>Nachdem SHARK ein Match analysiert hat, kann jeder Zug eine Markierung bekommen. Die Markierung sagt Ihnen, wie gut der Zug war. Jede Markierung hat einen Namen, eine Farbe und ein Symbol.</p>
+<table class="legend">
+  <tr><th>Label</th><th>Markierung</th><th>Was sie bedeutet</th></tr>
+  <tr>
+    <td><span class="tag tag-best">Best move</span></td>
+    <td><span class="mark mark-best">&#9733;</span></td>
+    <td>Sie haben den Zug gespielt, den SHARK am besten bewertet.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-great">Great move</span></td>
+    <td><span class="mark mark-great">!</span></td>
+    <td>Sie haben einen Zug gefunden, der schwer zu finden ist.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-brilliant">Brilliant move</span></td>
+    <td><span class="mark mark-brilliant">!!</span></td>
+    <td>Sie haben einen Zug gefunden, der noch schwerer zu finden ist.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-minor">Minor mistake</span></td>
+    <td><span class="mark mark-minor">?!</span></td>
+    <td>Ein kleiner Fehler. Ein besserer Zug war möglich.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-mistake">Mistake</span></td>
+    <td><span class="mark mark-mistake">?</span></td>
+    <td>Ein deutlicher Fehler. Sie haben einen spürbaren Teil Ihrer Stellung verloren.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-blunder">Blunder</span></td>
+    <td><span class="mark mark-blunder">??</span></td>
+    <td>Ein schwerer Fehler. Sie haben viel verloren.</td>
+  </tr>
+</table>
+<p>Es gibt noch eine Markierung: einen kleinen grauen Punkt <span class="mark mark-plain"></span>. Er erscheint in der Liste der Kandidatenzüge in der Analysekarte, bei einem Zug, der nicht der beste, aber auch kein Fehler ist.</p>
+
+<h2 id="best-great-brilliant">Best, Great und Brilliant</h2>
+<p>Diese drei Markierungen stehen für gutes Spiel.</p>
+<ul>
+  <li><strong>Best move.</strong> Sie haben den besten Zug der Analyse gespielt.</li>
+  <li><strong>Great move.</strong> Der beste Zug war schwer zu finden, und Sie haben ihn gefunden.</li>
+  <li><strong>Brilliant move.</strong> Der beste Zug war noch schwerer zu finden, und Sie haben ihn gefunden.</li>
+</ul>
+<p>Ein großartiger oder brillanter Zug ist immer auch der beste Zug. Deshalb zeigt die Analysekarte zwei Labels nebeneinander, zum Beispiel <span class="tag tag-best">Best move</span> <span class="tag tag-great">Great move</span>.</p>
+
+<h2 id="limits">Minor mistake, Mistake und Blunder</h2>
+<p>Diese drei Markierungen stehen für Fehler. Die Größe des Fehlers entscheidet, welche Markierung Sie bekommen.</p>
+<p>SHARK vergleicht Ihren Zug mit dem besten Zug. Die Differenz ist die Equity, die Sie verloren haben. Ein größerer Verlust bekommt eine stärkere Markierung.</p>
+<p>Jede Markierung beginnt bei einem <strong>Grenzwert</strong>: einem Equity-Verlust, ab dem ein Zug diese Markierung bekommt. Die Standard-Grenzwerte sind:</p>
+<table>
+  <tr><th>Markierung</th><th class="num">Beginnt bei einem Equity-Verlust von</th></tr>
+  <tr><td><span class="tag tag-minor">Minor mistake</span></td><td class="num">0.030</td></tr>
+  <tr><td><span class="tag tag-mistake">Mistake</span></td><td class="num">0.060</td></tr>
+  <tr><td><span class="tag tag-blunder">Blunder</span></td><td class="num">0.120</td></tr>
+</table>
+<p>Ein Zug, der 0.045 verliert, ist zum Beispiel ein Minor mistake. Ein Zug, der 0.150 verliert, ist ein Blunder.</p>
+
+<h3 id="change-limits">Die Grenzwerte ändern</h3>
+<p>Sie können die Grenzwerte ändern. Öffnen Sie <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> und sehen Sie sich <span class="ui">Mistake thresholds (equity loss)</span> an.</p>
+<p>Eine Änderung betrifft, <strong>was als Fehler bezeichnet wird</strong>. Sie betrifft nicht, <strong>wie viel Sie verloren haben</strong>.</p>
+<ul>
+  <li><strong>Sie ändert nicht,</strong> wie der Equity-Verlust und der <a href="08-pr-and-levels.html">PR</a> berechnet werden. Ein Zug, der 0.045 verloren hat, hat weiterhin 0.045 verloren.</li>
+  <li><strong>Sie ändert,</strong> welche Züge als Minor mistakes, Mistakes und Blunders gezählt werden. Die Zahlen im <a href="06-game-review.html#overall">Game Review</a> ändern sich also, und die Markierungen in der Zugliste auch.</li>
+</ul>
+<p>SHARK benutzt die Grenzwerte, wenn es ein Match analysiert. Wenn Sie einen Grenzwert ändern, nachdem ein Match analysiert wurde, analysieren Sie das Match noch einmal. Dann passen die Markierungen in der Liste und die Zahlen im Game Review zu den neuen Grenzwerten.</p>
+
+<h3 id="limits-used">Wo die Grenzwerte benutzt werden</h3>
+<p>Dieselben drei Grenzwerte werden an all diesen Stellen benutzt:</p>
+<ul>
+  <li>Die Markierungen in der Zugliste.</li>
+  <li>Die Labels in der Analysekarte, zum Beispiel <span class="tag tag-blunder">Blunder</span> oder <em>Cube: mistake</em>, und die Markierungen der Kandidatenzüge und der Optionen in der Cube-Karte.</li>
+  <li>Die Zahlen der Minor mistakes, Mistakes und Blunders im Game Review.</li>
+  <li>Der <span class="ui">Tutor</span>. Seine Warnungen benutzen dieselben Grenzwerte. <span class="ui">Tutor warns from</span> legt fest, zu welcher der drei Arten er sich meldet.</li>
+  <li><a href="04-shark-bite.html">Shark Bite</a>. Die Grenzwerte entscheiden, wann ein Spielzug ein Mistake oder ein Blunder ist und damit, wann der nächste Wurf verändert wird.</li>
+</ul>
+<p>Entscheidungen mit dem Doppelwürfel werden mit denselben Grenzwerten bewertet wie Spielzüge.</p>
+
+<h2 id="where">Wo Sie die Markierungen sehen</h2>
+
+<h3>In der Zugliste</h3>
+<p>Das rechte Panel listet jeden Zug auf. Rechts neben einem Zug sitzt eine runde Markierung. Nur die Züge, die Ihre Aufmerksamkeit brauchen, bekommen eine Markierung:</p>
+<ul>
+  <li>Fehler und grobe Fehler: <span class="mark mark-minor">?!</span> <span class="mark mark-mistake">?</span> <span class="mark mark-blunder">??</span></li>
+  <li>Großartige und brillante Züge: <span class="mark mark-great">!</span> <span class="mark mark-brilliant">!!</span></li>
+</ul>
+<p>Beste Züge und gewöhnliche Züge haben in der Liste keine Markierung. So bleibt die Liste ruhig, und die wichtigen Züge fallen auf.</p>
+<p>Die Markierungen erscheinen erst, nachdem das Match analysiert wurde.</p>
+
+<h3>In der Analysekarte</h3>
+<p>Klicken Sie auf einen Zug. Oben auf der Karte sagen Ihnen die Labels etwas über diesen Zug. Wenn die Entscheidung mit dem Doppelwürfel falsch war, sehen Sie außerdem ein Label wie <span class="tag tag-mistake">Cube: mistake</span>.</p>
+<p>In der Liste der Kandidatenzüge hat jede Zeile ebenfalls eine Markierung. Sie zeigt, wie dieser Kandidat bewertet würde. Der beste Zug hat einen Stern <span class="mark mark-best">&#9733;</span>. Ein großartiger oder brillanter Zug zeigt seine Markierung neben dem Stern.</p>
+<p>In der Cube-Karte hat jede Option ebenfalls eine Markierung.</p>
+
+<h3>Im Game Review</h3>
+<p>Die Seite Overall des <a href="06-game-review.html#overall">Game Review</a> zählt die Markierungen für jeden Spieler: Minor mistakes, Mistakes, Blunders, Great moves und Brilliant moves.</p>
+
+<h2 id="luck">Glücks-Labels</h2>
+<p>Neben den Markierungen für Ihr Spiel markiert SHARK auch das Glück. Wenn ein Wurf auffallend glücklich oder unglücklich war, zeigt der obere Rand der Analysekarte neben den Würfeln ein Glücks-Label. Eine kleine Zahl folgt darauf. Ein Pluszeichen bedeutet, dass der Wurf dem Spieler geholfen hat, der gewürfelt hat. Ein Minuszeichen bedeutet, dass der Wurf geschadet hat.</p>
+<table>
+  <tr><th>Label</th><th>Bedeutung</th></tr>
+  <tr><td><span class="tag luck-verylucky">Very lucky</span></td><td>Ein Wurf, der sehr geholfen hat.</td></tr>
+  <tr><td><span class="tag luck-lucky">Lucky</span></td><td>Ein Wurf, der geholfen hat.</td></tr>
+  <tr><td><span class="tag luck-unlucky">Unlucky</span></td><td>Ein Wurf, der geschadet hat.</td></tr>
+  <tr><td><span class="tag luck-veryunlucky">Very unlucky</span></td><td>Ein Wurf, der sehr geschadet hat.</td></tr>
+</table>
+<p>Glücks-Labels sind blau und violett. Das ist Absicht. Die Markierungen für Ihr Spiel gehen von Grün nach Rot. So können Sie beide nicht verwechseln.</p>
+<p>Wenn Shark Bite den Wurf ausgewählt hat, zeigt die Karte statt eines Glücks-Labels ein dunkelblaues <span class="tag tag-sharkbite">Shark Bite</span>-Label und einen Kasten mit einer Zahl. Siehe <a href="04-shark-bite.html#analysis-card">Shark Bite</a>.</p>
+<p>Die meisten Würfe sind gewöhnlich und haben kein Glücks-Label. Wie glücklich oder unglücklich ein Wurf sein muss, um ein Label zu bekommen, können Sie unter <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>, im Abschnitt <span class="ui">LUCK THRESHOLDS</span>, ändern.</p>
+<p>Der Reiter <span class="ui">Luck</span> des Game Review zählt die glücklichen und unglücklichen Würfe jedes Spielers.</p>
+
+<div class="pager"><a href="06-game-review.html">&larr; 7. Game Review</a><a href="08-pr-and-levels.html">9. PR und Spielstufen &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

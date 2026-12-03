@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Mit dem Doppelwürfel spielen - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/03-playing-the-cube.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/03-playing-the-cube.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/03-playing-the-cube.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/03-playing-the-cube.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/03-playing-the-cube.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html" class="current"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Mit dem Doppelwürfel spielen</h1>
+<p class="lead">Wie man verdoppelt, wie man auf eine Verdopplung antwortet, und welche besonderen Regeln zum Doppelwürfel gehören.</p>
+
+<h2 id="what">Was der Doppelwürfel tut</h2>
+<p>Der Doppelwürfel ist ein Block mit einer Zahl darauf. Die Zahl ist der Wert des aktuellen Spiels. Ein Spiel beginnt mit dem Doppelwürfel auf 1.</p>
+<p>Der Spieler, der das Spiel gewinnt, bekommt so viele Punkte, wie der Doppelwürfel zeigt. Ein Gammon zählt doppelt. Ein Backgammon zählt dreifach.</p>
+<table>
+  <tr><th>Wie das Spiel endet</th><th>Gewonnene Punkte</th></tr>
+  <tr><td>Einfaches Spiel</td><td>1 &times; der Doppelwürfel</td></tr>
+  <tr><td>Gammon</td><td>2 &times; der Doppelwürfel</td></tr>
+  <tr><td>Backgammon</td><td>3 &times; der Doppelwürfel</td></tr>
+</table>
+<p>Wenn ein Spieler glaubt, dass er vorn liegt, kann er <strong>verdoppeln</strong>. Das verdoppelt den Wert des Spiels. Der andere Spieler muss dann entscheiden, ob er <strong>annimmt</strong> oder <strong>passt</strong>.</p>
+
+<h2 id="double">Verdoppeln</h2>
+<p>Sie dürfen nur zu Beginn Ihres eigenen Zuges verdoppeln, bevor Sie würfeln.</p>
+<ol>
+  <li>Wenn Sie verdoppeln dürfen, zeigt das Brett zwei Schaltflächen: <span class="btn">Double</span> auf der linken Hälfte und <span class="btn primary">Roll</span> auf der rechten Hälfte.</li>
+  <li>Klicken Sie auf <span class="ui">Double</span>, um eine Verdopplung anzubieten.</li>
+  <li>Ihr Gegner antwortet. Wenn er annimmt, wandert der Doppelwürfel auf seine Seite und zeigt den neuen Wert. Dann würfeln Sie und spielen Ihren Zug.</li>
+</ol>
+<p>Wenn die Würfel automatisch für Sie geworfen werden, können Sie in diesem Zug nicht verdoppeln. Das passiert, wenn <span class="ui">Auto Roll</span> eingeschaltet ist oder wenn Sie nicht verdoppeln dürfen.</p>
+
+<h3>Wann Sie verdoppeln dürfen</h3>
+<p>SHARK zeigt die Schaltfläche <span class="ui">Double</span> nur, wenn Verdoppeln erlaubt ist. Sie dürfen verdoppeln, wenn alle diese Punkte zutreffen:</p>
+<ul>
+  <li>Der Doppelwürfel ist für dieses Match eingeschaltet.</li>
+  <li>Das Spiel ist kein Crawford-Spiel.</li>
+  <li>Der Doppelwürfel steht in der Mitte, oder Sie besitzen ihn.</li>
+  <li>Der Doppelwürfel hat seinen höchsten Wert nicht erreicht.</li>
+  <li>In einem Match: Ein Gewinn des Spiels beim aktuellen Wert des Doppelwürfels würde Ihnen das Match noch nicht bringen. Würde er es schon bringen, brächte eine Verdopplung nichts, und SHARK bietet sie nicht an.</li>
+</ul>
+
+<h2 id="owning">Wem der Doppelwürfel gehört</h2>
+<p>Zu Beginn eines Spiels steht der Doppelwürfel in der Mitte. Niemand besitzt ihn, und beide Spieler dürfen verdoppeln.</p>
+<p>Nachdem ein Spieler eine Verdopplung angenommen hat, besitzt dieser Spieler den Doppelwürfel. Nur der Besitzer darf wieder verdoppeln. Eine zweite Verdopplung durch den Besitzer heißt <strong>Redouble</strong>.</p>
+<p>Deshalb gibt Ihnen das Annehmen einer Verdopplung etwas Wertvolles. Sie sind der einzige Spieler, der als Nächster den Einsatz erhöhen kann.</p>
+<p>Auf dem Brett steht der Doppelwürfel am linken Rand. Wenn ihn niemand besitzt, steht er in der Mitte und zeigt <strong>64</strong>. So sieht nur ein Doppelwürfel aus, der niemandem gehört. Sein Wert ist 1. Nach einer Verdopplung wandert der Doppelwürfel auf die Seite seines Besitzers und zeigt seinen echten Wert.</p>
+
+<h2 id="answer">Wenn der Computer Sie verdoppelt</h2>
+<p>Wenn der Gegner verdoppelt, wird der angebotene Doppelwürfel auf der linken Brettseite gezeigt. Zwei Schaltflächen erscheinen auf der rechten Brettseite:</p>
+<ul>
+  <li><span class="btn primary">Take</span> nimmt die Verdopplung an. Das Spiel geht mit dem neuen Wert weiter. Sie besitzen jetzt den Doppelwürfel.</li>
+  <li><span class="btn">Pass</span> gibt das Spiel auf. Ihr Gegner gewinnt die Punkte des Spiels mit dem Wert, den der Doppelwürfel <em>vor</em> der Verdopplung hatte.</li>
+</ul>
+<p>Die Zugliste zeigt die Aktionen, zum Beispiel <em>Double to 2</em>, dann <em>Take</em> oder <em>Pass</em>.</p>
+
+<h2 id="crawford">Das Crawford-Spiel</h2>
+<p>Diese Regel gibt es nur in Matches mit einer festen Länge.</p>
+<p>Wenn ein Spieler nur noch einen Punkt vom Matchgewinn entfernt ist, ist das nächste Spiel das <strong>Crawford-Spiel</strong>. In diesem einen Spiel darf niemand verdoppeln. Nach dem Crawford-Spiel ist der Doppelwürfel wieder im Spiel.</p>
+<p>Das Label <span class="ui">Crawford game</span> auf der Match-Karte leuchtet während des Crawford-Spiels auf. Die Schaltfläche <span class="ui">Double</span> erscheint nicht.</p>
+
+<h2 id="jacoby">Die Jacoby-Regel und Beavers</h2>
+<p>Diese beiden Regeln sind nur in Spielen mit <span class="ui">Unlimited</span> wichtig. In einem Spiel ohne Limit gibt es keine Matchlänge. Sie spielen um Punkte, ein Spiel nach dem anderen.</p>
+<ul>
+  <li><strong>Jacoby.</strong> Wenn diese Regel eingeschaltet ist, zählen Gammons und Backgammons nur, nachdem der Doppelwürfel gedreht wurde. Wenn niemand verdoppelt hat, zählt ein Gammon wie ein einfaches Spiel. Sie schalten die Regel mit der Option <span class="ui">Jacoby</span> auf dem Play-Bildschirm ein oder aus. Die Option wird nur angezeigt, wenn die Matchlänge <span class="ui">Unlimited</span> ist.</li>
+  <li><strong>Beaver.</strong> Ein Beaver bedeutet, dass Sie eine Verdopplung annehmen und sofort wieder verdoppeln, und Sie behalten den Doppelwürfel. Ihr Gegner muss dann die neue Verdopplung annehmen oder passen. Eine Schaltfläche <span class="ui">Beaver</span> kann neben <span class="ui">Take</span> und <span class="ui">Pass</span> erscheinen, wenn Beavers in den Regeln erlaubt sind. Sie wird nur in Spielen ohne Limit angezeigt.</li>
+</ul>
+
+<h2 id="turn-off">Ohne Doppelwürfel spielen</h2>
+<p>Schalten Sie die Option <span class="ui">Cube</span> auf dem Play-Bildschirm aus. Dann gibt es keinen Doppelwürfel und keine Schaltfläche <span class="ui">Double</span>. Spiele sind 1 Punkt wert, 2 bei einem Gammon und 3 bei einem Backgammon.</p>
+
+<h2 id="review">Doppelentscheidungen in der Analyse</h2>
+<p>SHARK analysiert auch Ihre Entscheidungen mit dem Doppelwürfel. Sie bekommen dieselben Markierungen wie Spielzüge. Siehe <a href="05-analysis.html">Analyse</a> und <a href="07-move-marks.html">Zugmarkierungen</a>.</p>
+<p>Die Analysekarte für eine Verdopplung hat zwei Optionen:</p>
+<ul>
+  <li><span class="ui">Double</span> (oder <span class="ui">Redouble</span>, wenn Sie den Doppelwürfel besitzen)</li>
+  <li><span class="ui">No double</span></li>
+</ul>
+<p>Die Option, die Sie gewählt haben, hat einen blauen Hintergrund. Unter jeder Option erklärt ein kleiner Hinweis sie, zum Beispiel <em>proper cube action, the opponent takes</em>. Bei einer Entscheidung zwischen Annehmen und Passen sind die beiden Optionen <span class="ui">Take</span> und <span class="ui">Pass</span>.</p>
+
+<div class="pager"><a href="02-match-screen.html">&larr; 2. Der Match-Bildschirm</a><a href="04-shark-bite.html">4. Shark Bite &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

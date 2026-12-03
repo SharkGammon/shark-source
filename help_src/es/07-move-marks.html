@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Marcas de jugada - SHARK Ayuda</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Ayuda</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/07-move-marks.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/07-move-marks.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/07-move-marks.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/07-move-marks.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="es" aria-current="true">Español</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/07-move-marks.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenido de la ayuda">
+  <h2>SHARK Ayuda</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenido</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primeros pasos</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La pantalla del partido</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jugar con el cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Análisis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html" class="current"><span class="num">8.</span>Marcas de jugada</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR y niveles de juego</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Los bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Archivos</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Atajos de teclado</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glosario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career y Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>Preguntas frecuentes y Novedades</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Marcas de jugada</h1>
+<p class="lead">Qué significan las marcas y las etiquetas de color, y dónde las verá.</p>
+
+<h2 id="overview">Las marcas de un vistazo</h2>
+<p>Después de que SHARK analiza un partido, cada jugada puede recibir una marca. La marca le dice qué tan buena fue la jugada. Cada marca tiene un nombre, un color y un símbolo.</p>
+<table class="legend">
+  <tr><th>Etiqueta</th><th>Marca</th><th>Qué significa</th></tr>
+  <tr>
+    <td><span class="tag tag-best">Best move</span></td>
+    <td><span class="mark mark-best">&#9733;</span></td>
+    <td>Usted hizo la jugada que SHARK califica como la mejor.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-great">Great move</span></td>
+    <td><span class="mark mark-great">!</span></td>
+    <td>Encontró una jugada difícil de encontrar.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-brilliant">Brilliant move</span></td>
+    <td><span class="mark mark-brilliant">!!</span></td>
+    <td>Encontró una jugada todavía más difícil de encontrar.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-minor">Minor mistake</span></td>
+    <td><span class="mark mark-minor">?!</span></td>
+    <td>Un error pequeño. Había una jugada mejor.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-mistake">Mistake</span></td>
+    <td><span class="mark mark-mistake">?</span></td>
+    <td>Un error claro. Perdió una parte apreciable de su posición.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-blunder">Blunder</span></td>
+    <td><span class="mark mark-blunder">??</span></td>
+    <td>Un error grave. Perdió mucho.</td>
+  </tr>
+</table>
+<p>Hay una marca más: un pequeño punto gris <span class="mark mark-plain"></span>. Aparece en la lista de jugadas candidatas de la tarjeta de análisis, para una jugada que no es la mejor pero tampoco es un error.</p>
+
+<h2 id="best-great-brilliant">Best, Great y Brilliant</h2>
+<p>Estas tres marcas son para el buen juego.</p>
+<ul>
+  <li><strong>Best move.</strong> Usted hizo la mejor jugada del análisis.</li>
+  <li><strong>Great move.</strong> La mejor jugada era difícil de encontrar y usted la encontró.</li>
+  <li><strong>Brilliant move.</strong> La mejor jugada era todavía más difícil de encontrar y usted la encontró.</li>
+</ul>
+<p>Una jugada great o brilliant es siempre también la mejor jugada. Por eso la tarjeta de análisis muestra dos etiquetas una junto a otra, por ejemplo <span class="tag tag-best">Best move</span> <span class="tag tag-great">Great move</span>.</p>
+
+<h2 id="limits">Minor mistake, Mistake y Blunder</h2>
+<p>Estas tres marcas son para los errores. El tamaño del error decide qué marca recibe.</p>
+<p>SHARK compara su jugada con la mejor jugada. La diferencia es el equity que perdió. Una pérdida mayor recibe una marca más fuerte.</p>
+<p>Cada marca empieza en un <strong>límite</strong>: una pérdida de equity a partir de la cual una jugada recibe esa marca. Los límites estándar son:</p>
+<table>
+  <tr><th>Marca</th><th class="num">Empieza con una pérdida de equity de</th></tr>
+  <tr><td><span class="tag tag-minor">Minor mistake</span></td><td class="num">0.030</td></tr>
+  <tr><td><span class="tag tag-mistake">Mistake</span></td><td class="num">0.060</td></tr>
+  <tr><td><span class="tag tag-blunder">Blunder</span></td><td class="num">0.120</td></tr>
+</table>
+<p>Por ejemplo, una jugada que pierde 0.045 es un Minor mistake. Una jugada que pierde 0.150 es un Blunder.</p>
+
+<h3 id="change-limits">Cambiar los límites</h3>
+<p>Puede cambiar los límites. Abra <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> y busque <span class="ui">Mistake thresholds (equity loss)</span>.</p>
+<p>Un cambio afecta a <strong>lo que se llama error</strong>. No afecta a <strong>cuánto perdió usted</strong>.</p>
+<ul>
+  <li><strong>No cambia</strong> cómo se calculan la pérdida de equity y el <a href="08-pr-and-levels.html">PR</a>. Una jugada que perdió 0.045 sigue contando como una pérdida de 0.045.</li>
+  <li><strong>Sí cambia</strong> qué jugadas se cuentan como minor mistakes, mistakes y blunders. Por eso cambian los números del <a href="06-game-review.html#overall">Game Review</a>, y también las marcas de la lista de jugadas.</li>
+</ul>
+<p>SHARK usa los límites cuando analiza un partido. Si cambia un límite después de que se analizó un partido, analice el partido otra vez. Entonces las marcas de la lista y los números del Game Review coinciden con los nuevos límites.</p>
+
+<h3 id="limits-used">Dónde se usan los límites</h3>
+<p>Los mismos tres límites se usan en todos estos lugares:</p>
+<ul>
+  <li>Las marcas de la lista de jugadas.</li>
+  <li>Las etiquetas de la tarjeta de análisis, por ejemplo <span class="tag tag-blunder">Blunder</span> o <em>Cube: mistake</em>, y las marcas de las jugadas candidatas y de las opciones de la tarjeta del cubo.</li>
+  <li>Los recuentos de minor mistakes, mistakes y blunders en el Game Review.</li>
+  <li>El <span class="ui">Tutor</span>. Sus avisos usan los mismos límites. <span class="ui">Tutor warns from</span> elige sobre cuáles de los tres tipos interviene.</li>
+  <li><a href="04-shark-bite.html">Shark Bite</a>. Los límites deciden cuándo una jugada es un mistake o un blunder y, por tanto, cuándo se cambia la siguiente tirada.</li>
+</ul>
+<p>Las decisiones con el cubo se califican con los mismos límites que las jugadas de fichas.</p>
+
+<h2 id="where">Dónde ve las marcas</h2>
+
+<h3>En la lista de jugadas</h3>
+<p>El panel derecho enumera todas las jugadas. Una marca redonda está a la derecha de la jugada. Solo las jugadas que necesitan su atención reciben una marca:</p>
+<ul>
+  <li>Errores y blunders: <span class="mark mark-minor">?!</span> <span class="mark mark-mistake">?</span> <span class="mark mark-blunder">??</span></li>
+  <li>Jugadas great y brilliant: <span class="mark mark-great">!</span> <span class="mark mark-brilliant">!!</span></li>
+</ul>
+<p>Las mejores jugadas y las jugadas ordinarias no tienen marca en la lista. Así la lista se mantiene tranquila y las jugadas importantes destacan.</p>
+<p>Las marcas aparecen solo después de que se ha analizado el partido.</p>
+
+<h3>En la tarjeta de análisis</h3>
+<p>Haga clic en una jugada. En la parte superior de la tarjeta las etiquetas le informan sobre esa jugada. Si la decisión con el cubo fue incorrecta, también ve una etiqueta como <span class="tag tag-mistake">Cube: mistake</span>.</p>
+<p>En la lista de jugadas candidatas, cada fila también tiene una marca. Muestra cómo se calificaría esa candidata. La mejor jugada tiene una estrella <span class="mark mark-best">&#9733;</span>. Una jugada great o brilliant muestra su marca junto a la estrella.</p>
+<p>En la tarjeta del cubo, cada opción también tiene una marca.</p>
+
+<h3>En el Game Review</h3>
+<p>La página Overall del <a href="06-game-review.html#overall">Game Review</a> cuenta las marcas de cada jugador: minor mistakes, mistakes, blunders, great moves y brilliant moves.</p>
+
+<h2 id="luck">Etiquetas de suerte</h2>
+<p>Además de las marcas para su juego, SHARK también marca la suerte. Cuando una tirada tuvo notable suerte o mala suerte, la parte superior de la tarjeta de análisis muestra una etiqueta de suerte junto a los dados. Le sigue un número pequeño. Un signo más significa que la tirada ayudó al jugador que tiró. Un signo menos significa que la tirada perjudicó.</p>
+<table>
+  <tr><th>Etiqueta</th><th>Significado</th></tr>
+  <tr><td><span class="tag luck-verylucky">Very lucky</span></td><td>Una tirada que ayudó muchísimo.</td></tr>
+  <tr><td><span class="tag luck-lucky">Lucky</span></td><td>Una tirada que ayudó.</td></tr>
+  <tr><td><span class="tag luck-unlucky">Unlucky</span></td><td>Una tirada que perjudicó.</td></tr>
+  <tr><td><span class="tag luck-veryunlucky">Very unlucky</span></td><td>Una tirada que perjudicó muchísimo.</td></tr>
+</table>
+<p>Las etiquetas de suerte son azules y moradas. Es a propósito. Las marcas para su juego van del verde al rojo. Así no se pueden confundir.</p>
+<p>Si Shark Bite eligió la tirada, la tarjeta muestra una etiqueta azul oscuro <span class="tag tag-sharkbite">Shark Bite</span> y un recuadro con un número en lugar de una etiqueta de suerte. Vea <a href="04-shark-bite.html#analysis-card">Shark Bite</a>.</p>
+<p>La mayoría de las tiradas son ordinarias y no tienen etiqueta de suerte. Puede cambiar qué tan afortunada o desafortunada debe ser una tirada para recibir una etiqueta en <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>, bajo <span class="ui">LUCK THRESHOLDS</span>.</p>
+<p>La pestaña <span class="ui">Luck</span> del Game Review cuenta las tiradas afortunadas y desafortunadas de cada jugador.</p>
+
+<div class="pager"><a href="06-game-review.html">&larr; 7. Game Review</a><a href="08-pr-and-levels.html">9. PR y niveles de juego &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

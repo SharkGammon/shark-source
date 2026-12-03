@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. PR ve oyun seviyeleri - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/08-pr-and-levels.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/08-pr-and-levels.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/08-pr-and-levels.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/08-pr-and-levels.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/08-pr-and-levels.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html" class="current"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>PR ve oyun seviyeleri</h1>
+<p class="lead">Ne kadar iyi oynadığınızı söyleyen tek bir sayı ve ona karşılık gelen seviye.</p>
+
+<h2 id="what-is-pr">PR nedir</h2>
+<p><strong>PR</strong>, Performance Rating (Performans Derecesi) demektir. Bir oyuncunun bir maçta ya da bir oyunda ne kadar iyi oynadığını ölçen bir sayıdır.</p>
+<ul>
+  <li><strong>Daha düşük</strong> PR daha iyidir.</li>
+  <li>0 PR, her kararın en iyi karar olduğu anlamına gelir.</li>
+  <li>Daha yüksek PR, hatalar yüzünden daha fazla equity kaybedildiği anlamına gelir.</li>
+</ul>
+<p>PR şansa bağlı değildir. Yalnızca kararlarınıza bakar. Çok iyi bir PR ile maçı kaybedebilir, kötü bir PR ile kazanabilirsiniz.</p>
+
+<h2 id="formula">PR nasıl hesaplanır</h2>
+<p>PR, her kararda kaybettiğiniz equity'ye dayanır. Her karar için kayıp, en iyi seçimin equity'si eksi sizin seçiminizin equity'sidir. En iyi seçimi oynadıysanız kayıp 0'dır.</p>
+<div class="tip">
+  <div class="box-title">Formül</div>
+  <p><strong>PR = 500 &times; (kaybedilen toplam equity &divide; sayılan karar sayısı)</strong></p>
+  <p>Bu, karar başına ortalama equity kaybının 500 ile çarpılmasıyla aynıdır.</p>
+</div>
+
+<h3>Bir örnek</h3>
+<p>Bu örnek uydurma sayılar kullanır. Diyelim ki maçınızda sayılan 60 karar var. Tüm maç boyunca hatalarla toplam 0.42 equity kaybettiniz.</p>
+<ol>
+  <li>Karar başına ortalama kayıp: 0.42 &divide; 60 = 0.007</li>
+  <li>PR: 0.007 &times; 500 = <strong>3.50</strong></li>
+</ol>
+<p>3.50 PR, Grandmaster aralığındadır. Aşağıdaki tabloya bakın.</p>
+
+<h3 id="counted">Hangi kararlar sayılır</h3>
+<p>Her karar sayılmaz. İşte kurallar, tek tek.</p>
+
+<h4>Pul hamleleri</h4>
+<p>Bir pul hamlesi, şu ikisi de doğruysa sayılır:</p>
+<ul>
+  <li>Birden fazla yasal hamle vardı. Zorunlu bir hamle sayılmaz.</li>
+  <li>Hamlelerin hepsi eşit değildi. En iyi ve en kötü hamle arasındaki fark 0.001'den küçükse hamle sayılmaz.</li>
+</ul>
+<p>Kayıp, en iyi hamlenin equity'si eksi oynadığınız hamlenin equity'sidir.</p>
+
+<h4>Küp kararları</h4>
+<ul>
+  <li><strong>Double.</strong> Yaptığınız her katlama sayılır. Katlamak doğruysa kayıp 0'dır. Hataysa kayıp, en iyi küp eyleminden ne kadar daha kötü olduğudur.</li>
+  <li><strong>Take.</strong> Her kabul sayılır. Kabul etmek doğruysa kayıp 0'dır. Pas geçmek daha iyiyse kayıp aradaki farktır.</li>
+  <li><strong>Pass.</strong> Her pas sayılır. Pas geçmek doğruysa kayıp 0'dır. Kabul etmek daha iyiyse kayıp aradaki farktır.</li>
+  <li><strong>No double.</strong> Katlayabileceğiniz ama katlamadığınız bir sıra, <em>yalnızca karar yakınsa</em> sayılır. Şu ikisi de doğru olmalıdır:
+    <ul>
+      <li>Öndeydiniz. Bu, katlamamanın equity'sinin 0'ın üstünde olduğu anlamına gelir.</li>
+      <li>Katlamak, katlamamaktan çok daha kötü olmazdı. Bir katlamadan sonra rakibiniz kendisi için en iyi cevabı (kabul ya da pas) seçer. Bu cevaptan sonraki equity'niz, katlamamanın equity'sinin 0.200'den az altında olmalıdır.</li>
+    </ul>
+    Katlamak daha iyiyse kayıp aradaki farktır. Katlamamak doğruysa kayıp 0'dır. Karar yakın değilse hiç sayılmaz.
+  </li>
+</ul>
+<p>Çekilme kararları sayılmaz. Küp kararları yalnızca küp kullanımdaysa ve maç küp kararları açık olarak analiz edildiyse sayılır.</p>
+
+<h4>Pul hamlesi ve küp oyunu ayrı ayrı</h4>
+<p>Game Review, pul hamleleri ve küp kararları için PR'yi ayrı ayrı, ikisi için birlikte de tek bir PR gösterir. Her biri yalnızca kendi sayılan kararlarını kullanır.</p>
+
+<h3>Bir PR'ye ne kadar güvenmeli</h3>
+<ul>
+  <li>Kısa bir oyunda az karar vardır; bu yüzden PR'si inip çıkabilir. Tüm bir maç daha kararlı bir sayı verir.</li>
+  <li>PR, <a href="05-analysis.html#levels">analiz seviyesine</a> bağlıdır. Daha derin bir seviye birkaç hata daha bulabilir. PR sayılarını yalnızca aynı seviyeden geldiklerinde karşılaştırın.</li>
+</ul>
+
+<h2 id="levels">Oyun seviyeleri</h2>
+<p>SHARK, PR'yi daha kolay anlaşılan bir ada, bir <strong>oyun seviyesine</strong> (playing level) çevirir. Seviye, PR ile birlikte <a href="06-game-review.html">Game Review</a>'da gösterilir.</p>
+<table>
+  <tr><th>PR</th><th>Oyun seviyesi</th></tr>
+  <tr><td>2.50'nin altı</td><td>Super Grandmaster (SGM)</td></tr>
+  <tr><td>2.50 ile 3.99 arası</td><td>Grandmaster (GM)</td></tr>
+  <tr><td>4.00 ile 5.49 arası</td><td>International Master (IM)</td></tr>
+  <tr><td>5.50 ile 6.99 arası</td><td>Master (M)</td></tr>
+  <tr><td>7.00 ile 9.99 arası</td><td>Expert</td></tr>
+  <tr><td>10.00 ile 14.99 arası</td><td>Advanced</td></tr>
+  <tr><td>15.00 ile 19.99 arası</td><td>Intermediate</td></tr>
+  <tr><td>20.00 ile 27.99 arası</td><td>Novice</td></tr>
+  <tr><td>28.00 ve üstü</td><td>Beginner</td></tr>
+</table>
+<p>SGM, GM, IM ve M kısaltmaları bazı bot adlarında görünür, örneğin <em>SGM Carl</em> veya <em>IM Blake</em>.</p>
+
+<h3>Yuvarlama</h3>
+<p>Seviye, <em>gösterildiği şekliyle</em>, iki ondalığa yuvarlanmış PR'den seçilir. Bu yüzden uymayan bir seviyenin yanında bir PR görmezsiniz.</p>
+<p>Örneğin 2.496 PR'si 2.50 olarak gösterilir. Bu yüzden seviye Grandmaster'dır, çünkü 2.50 Grandmaster aralığının ilk değeridir. 2.494 PR'si 2.49 olarak gösterilir ve Super Grandmaster'dır.</p>
+
+<h3>Details penceresinde üç seviye</h3>
+<p>Game Review'un <span class="ui">Details</span> penceresinde her sekmede bir <span class="ui">Playing level</span> satırı vardır. <span class="ui">Overall</span> sekmesindeki seviye, genel PR'den gelir. <span class="ui">Checker play</span> sekmesindeki seviye, pul hamlesi PR'sinden gelir. <span class="ui">Cube play</span> sekmesindeki seviye, küp PR'sinden gelir. Yani bir oyuncunun üç sekmede farklı seviyeleri olabilir.</p>
+<p>Bir oyuncunun bir sekmede sayılan kararı yoksa PR ve seviye <em>n/a</em> gösterir.</p>
+
+<h2 id="bots">PR ve botlar</h2>
+<p>Bot listesinde her botun bir <strong>Median PR</strong> değeri vardır. Bu, o botun birçok maç boyunca tipik PR'sidir. Rakip seçmenize yardım eder: Median PR'si sizin PR'nize yakın olan bir bot, sizin için dengeli bir rakiptir. Bkz. <a href="01-getting-started.html#choose-bot">Bot seçmek</a>.</p>
+<div class="note">
+  <div class="box-title">Maç uzunluğu ve botun PR'si</div>
+  <p><strong>1 puanlık bir maçta</strong> bir bot PR seviyesinde oynamayabilir. Bir botun PR seviyesinde oynadığını görmek için <strong>en az 3 puanlık</strong> bir maç oynayın.</p>
+</div>
+
+<div class="pager"><a href="07-move-marks.html">&larr; 8. Hamle işaretleri</a><a href="09-the-bots.html">10. Botlar &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Botlar - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/09-the-bots.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/09-the-bots.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/09-the-bots.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/09-the-bots.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/09-the-bots.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html" class="current"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Botlar</h1>
+<p class="lead">Kendi adları, yüzleri ve oyun tarzları olan on altı rakip.</p>
+
+<div class="note">
+  <div class="box-title">Maç uzunluğu ve botun PR'si</div>
+  <p><strong>1 puanlık bir maçta</strong> bir bot PR seviyesinde oynamayabilir. Bir botun PR seviyesinde oynadığını görmek için <strong>en az 3 puanlık</strong> bir maç oynayın.</p>
+</div>
+
+<h2 id="what">Botlar nedir</h2>
+<p>Bot, bir kişiliği olan bilgisayar rakibidir. Her botun bir adı, bir resmi ve oyun tarzının kısa bir tanımı vardır. Bir bot saldırmayı sever. Bir diğeri güvenli oynar. Bir başkası hatalarınızı bekler.</p>
+<p>Botlar ayrıca farklı güçlerde oynar. En güçlü bot bir Super Grandmaster gibi oynar. En zayıf bot oyunu yeni öğrenmiştir.</p>
+<p>Play ekranındaki sade bilgisayar rakip (<span class="ui">vs Computer</span>) farklıdır. Kişiliği yoktur. Yalnızca 0-ply'dan 4-ply'a kadar bir derinliği vardır. Bkz. <a href="01-getting-started.html#first-match">Başlarken</a>.</p>
+
+<h2 id="median-pr">Median PR ve seviye</h2>
+<p>Her botun bir <strong>Median PR</strong> değeri vardır. Bu, o botun birçok maç boyunca tipik <a href="08-pr-and-levels.html">PR</a>'sidir. Daha düşük sayı daha güçlü oyun demektir. Median PR aynı zamanda kendi PR'nizle karşılaştırdığınız sayıdır.</p>
+<p>Botun <a href="08-pr-and-levels.html#levels">oyun seviyesi</a> Median PR'sinden gelir. Bir botun bir maçtaki PR'si, tıpkı sizinki gibi, Median PR'sinden daha yüksek ya da daha düşük olabilir.</p>
+<p>Median PR'si kendi PR'nize yakın olan bir bot, sizin için dengeli bir rakiptir. Median PR'si çok daha düşük olan bir bot zor bir rakiptir. Çok daha yüksek olan bir bot kolay bir rakiptir.</p>
+
+<h2 id="list">16 bot</h2>
+<p>Aşağıdaki liste, programdaki listeyle aynı sıradadır: en güçlü bot ilk, en zayıf bot son.</p>
+<div class="table-wrap">
+<table>
+  <tr><th class="num">#</th><th>Bot</th><th>Seviye</th><th class="num">Median PR</th><th>Tarz</th></tr>
+  <tr><td class="num">1</td><td><strong>SGM Bruce</strong></td><td>Super Grandmaster</td><td class="num">2.2</td><td>Dünyanın en zor oyununu bile pazar yürüyüşü gibi gösterir. Güncel dünya şampiyonu.</td></tr>
+  <tr><td class="num">2</td><td><strong>SGM Carl</strong></td><td>Super Grandmaster</td><td class="num">2.4</td><td>Temkinli ve defansif. Pozisyonunu sağlam tutar ve rakiplerine çok az fırsat tanır.</td></tr>
+  <tr><td class="num">3</td><td><strong>GM Alex</strong></td><td>Grandmaster</td><td class="num">3.4</td><td>Agresif. Rakiplerine daha ilk atıştan baskı yapar.</td></tr>
+  <tr><td class="num">4</td><td><strong>GM Brandon</strong></td><td>Grandmaster</td><td class="num">3.9</td><td>Dengeli ve istikrarlı. İlk atıştan sonuncuya kadar aynı sağlam oyunu oynar.</td></tr>
+  <tr><td class="num">5</td><td><strong>IM Aaron</strong></td><td>International Master</td><td class="num">5.0</td><td>Korkusuz bir saldırgan. Güvenli hamleler yerine cesur hamleleri tercih eder.</td></tr>
+  <tr><td class="num">6</td><td><strong>IM Blake</strong></td><td>International Master</td><td class="num">5.5</td><td>Rahat ve kaygısız. Sezgilerine güvenir ve sürpriz yapmayı sever.</td></tr>
+  <tr><td class="num">7</td><td><strong>M Simon</strong></td><td>Master</td><td class="num">6.6</td><td>Sessiz ve mütevazı. Rakiplerinin sahneye çıkmasına izin verir ve şansını sabırla bekler.</td></tr>
+  <tr><td class="num">8</td><td><strong>Sophie</strong></td><td>Expert</td><td class="num">7.7</td><td>Yaratıcı ve sıra dışı olana düşkün. Hiç acele etmez.</td></tr>
+  <tr><td class="num">9</td><td><strong>Claire</strong></td><td>Expert</td><td class="num">8.1</td><td>Sakin ve temkinli. Güvende kalmayı tercih eder ve riskleri tartar.</td></tr>
+  <tr><td class="num">10</td><td><strong>Paul</strong></td><td>Expert</td><td class="num">8.4</td><td>Rakiplerinin hatalarına keskin bir gözü vardır. Ona karşı bir hata yapın, bunun bedelini ödetir.</td></tr>
+  <tr><td class="num">11</td><td><strong>Austin</strong></td><td>Expert</td><td class="num">9.4</td><td>Yalnızca saldırıyı önemser. Savunma onun sözlüğünde yok.</td></tr>
+  <tr><td class="num">12</td><td><strong>Trevor</strong></td><td>Advanced</td><td class="num">11.1</td><td>Doğuştan bir kurcalayıcı. Hep farklı bir yol arar.</td></tr>
+  <tr><td class="num">13</td><td><strong>Seth</strong></td><td>Advanced</td><td class="num">13.0</td><td>Ağırkanlı ve işleri kendi tarzında yapmaktan mutlu. Hafife almak kolaydır.</td></tr>
+  <tr><td class="num">14</td><td><strong>Tessa</strong></td><td>Intermediate</td><td class="num">17.4</td><td>Neşeli ve kaygısız. Oyunu keyfi için oynar.</td></tr>
+  <tr><td class="num">15</td><td><strong>Ted</strong></td><td>Novice</td><td class="num">21.8</td><td>Teori yerine iç güdüsüyle oynar. İnatçı ve biraz pervasız.</td></tr>
+  <tr><td class="num">16</td><td><strong>Betty</strong></td><td>Beginner</td><td class="num">29.5</td><td>Oyunu yeni öğrendi. Öğretmeni ona hiçbir zaman açık vermemesini öğütledi.</td></tr>
+</table>
+</div>
+<p>SGM, GM, IM ve M kısaltmaları botun adının parçasıdır. Super Grandmaster, Grandmaster, International Master ve Master anlamına gelirler. Master'ın altındaki botların kısaltması yoktur.</p>
+<p>Program, her botun tam tanımını bot listesinde gösterir.</p>
+
+<h2 id="play">Bir bota karşı nasıl oynanır</h2>
+<ol>
+  <li>Başlangıç ekranında <span class="ui">Play</span> butonuna tıklayın.</li>
+  <li><span class="ui">vs Bots</span> kartında <span class="ui">Choose a bot</span> butonuna tıklayın.</li>
+  <li>İstediğiniz bota tıklayın. Sonra <span class="btn primary">Play against selected bot</span> butonuna tıklayın.</li>
+</ol>
+<p>Başlamadan önce Play ekranında maç uzunluğunu, küpü ve zarları ayarlayın. Bu sayfanın en üstündeki kutuyu unutmayın: botun PR seviyesinde oynamasını istiyorsanız en az 3 puan seçin.</p>
+
+<h2 id="watch">Botların birbirine karşı oynaması</h2>
+<p><span class="ui">Custom</span> kartında her taraf için bir bot seçebilirsiniz. Sonra iki botun oynamasını izleyebilirsiniz. Sağ üstteki <span class="ui">Stop</span> butonu, iki bilgisayar arasındaki bir maçı duraklatır. Başka bir yere tıklamak onu durdurmaz.</p>
+
+<div class="pager"><a href="08-pr-and-levels.html">&larr; 9. PR ve oyun seviyeleri</a><a href="10-files.html">11. Dosyalar &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Analyse - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/05-analysis.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/05-analysis.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/05-analysis.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/05-analysis.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/05-analysis.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html" class="current"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Analyse</h1>
+<p class="lead">Laissez SHARK vérifier chaque coup d'un match, et apprenez à lire le résultat.</p>
+
+<h2 id="what">Ce que fait l'analyse</h2>
+<p>L'analyse regarde chaque décision d'un match&nbsp;: chaque coup de pions et chaque action de videau. Pour chaque décision, SHARK détermine quel choix était le meilleur. Il compare ensuite avec le choix qui a été fait.</p>
+<p>Le résultat est montré sous forme de <a href="07-move-marks.html">marques</a> à côté des coups, sous forme de <a href="#card">carte</a> pour chaque coup, et sous forme de <a href="06-game-review.html">Game Review</a> pour tout le match.</p>
+<p>L'analyse repose sur un nombre central&nbsp;: l'<strong>équité</strong> (equity). L'équité est la note de SHARK pour une position ou un coup. Un nombre plus élevé est meilleur pour vous. La <em>différence</em> entre le meilleur coup et le coup que vous avez joué est l'équité que vous avez perdue. Une petite perte est une petite erreur. Une grosse perte est un blunder.</p>
+
+<h2 id="start">Comment analyser un match</h2>
+<h3>Automatiquement après un match</h3>
+<p>Sur l'écran Play, activez <span class="ui">Analyze after match</span>. Quand un match se termine, SHARK l'analyse et ouvre la Game Review. Il utilise le niveau que vous avez choisi dans <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>.</p>
+
+<h3>Un match enregistré</h3>
+<ol>
+  <li>Sur l'écran d'accueil, cliquez sur <span class="ui">Analyze</span>. Choisissez un fichier de match.</li>
+  <li>Le match s'ouvre dans l'<a href="02-match-screen.html#after">affichage de revue</a>.</li>
+  <li>Cliquez sur le bouton <span class="btn primary">Analyze</span> au-dessus du plateau.</li>
+  <li>SHARK analyse tout le match. La Game Review s'ouvre ensuite toute seule.</li>
+</ol>
+<p>Le bouton <span class="ui">Analyze</span> utilise le niveau réglé dans <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. Un long match à un niveau profond peut prendre un moment. Utilisez le <a href="#stop">bouton Stop</a> si vous voulez l'interrompre.</p>
+<p>Les marques n'apparaissent dans la liste des coups qu'une fois le match analysé.</p>
+
+<h2 id="layout">L'affichage de revue</h2>
+<p>Quand vous ouvrez un match ou quand un match se termine, l'écran ressemble à ceci&nbsp;:</p>
+<ul>
+  <li>La barre en haut à gauche contient <span class="ui">Home</span>, <span class="ui">Settings</span> et <span class="ui">Files</span>. Le menu <span class="ui">Files</span> contient <span class="ui">Open...</span>, <span class="ui">Save...</span> et <span class="ui">Export...</span>.</li>
+  <li>Au-dessus du plateau, il y a deux boutons&nbsp;: <span class="btn primary">Analyze</span> et <span class="btn">Game Review</span>. <span class="ui">Game Review</span> ouvre la <a href="06-game-review.html">fenêtre de revue</a>.</li>
+  <li>Le panneau de droite montre la liste des coups et la carte d'analyse.</li>
+  <li>Les boutons en haut à droite sont <span class="ui">More</span>, <span class="ui">Panel</span> et <span class="ui">Stop</span>.</li>
+</ul>
+
+<h3 id="more">Le menu More</h3>
+<table>
+  <tr><th>Entrée</th><th>Ce qu'elle fait</th></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Vous permet de modifier à la main la position sur le plateau.</td></tr>
+  <tr><td><span class="ui">Direction: play clockwise</span></td><td>Montre le plateau dans l'autre sens, de sorte que les pions circulent dans l'autre direction.</td></tr>
+  <tr><td><span class="ui">End game</span></td><td>Laisse l'ordinateur jouer les deux camps jusqu'à la fin de la partie. Ce n'est pas un abandon.</td></tr>
+  <tr><td><span class="ui">Copy position</span></td><td>Une liste&nbsp;: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> et <span class="ui">Position as text</span>. Chacun copie la position dans le presse-papiers pour que vous puissiez la coller ailleurs. Il vous faut une position d'une partie&nbsp;: cliquez d'abord sur un coup.</td></tr>
+  <tr><td><span class="ui">Paste position</span></td><td>Colle une position que vous avez copiée auparavant.</td></tr>
+</table>
+
+<h3 id="panel">Le bouton Panel</h3>
+<p><span class="ui">Panel</span> cache ou affiche le panneau de droite. Quand le panneau est caché, le plateau a plus de place.</p>
+
+<h3 id="stop">Le bouton Stop</h3>
+<p><span class="ui">Stop</span> est en haut à droite, à côté de <span class="ui">Panel</span>. Il interrompt le processus en cours. Il est rouge pendant que SHARK travaille et gris quand rien ne tourne.</p>
+
+<h2 id="card">La carte d'analyse</h2>
+<p>Cliquez sur un coup dans la liste. La carte au bas du panneau de droite montre ce que SHARK en pense.</p>
+
+<h3>Le haut de la carte</h3>
+<ul>
+  <li>Les deux dés du jet, le plus grand dé en premier, par exemple <span class="die">6</span> <span class="die">5</span>.</li>
+  <li>Si le jet était notablement chanceux ou malchanceux, une <a href="07-move-marks.html#luck">étiquette de chance</a> et un petit nombre.</li>
+  <li>Si le jet a été choisi par <a href="04-shark-bite.html#analysis-card">Shark Bite</a>, une étiquette bleu foncé <span class="tag tag-sharkbite">Shark Bite</span> et une petite case avec un nombre, par exemple <span class="die rank">2</span>, à la place de l'étiquette de chance.</li>
+  <li><em>Moved</em> et le coup qui a été joué, à droite.</li>
+  <li>En dessous, les <a href="07-move-marks.html">étiquettes</a> du coup&nbsp;: par exemple <span class="tag tag-best">Best move</span> ou <span class="tag tag-blunder">Blunder</span>. Si la décision de videau était mauvaise, il y a aussi une étiquette telle que <em>Cube: mistake</em>.</li>
+</ul>
+
+<h3>La liste des coups candidats</h3>
+<p>Sous l'en-tête se trouve une liste des coups que SHARK préfère. Chaque ligne contient&nbsp;:</p>
+<ul>
+  <li>Un numéro de rang&nbsp;: 1 est le meilleur coup.</li>
+  <li>Le coup, en gras.</li>
+  <li>À droite, un nombre. Pour le meilleur coup, c'est son équité. Pour tous les autres coups, c'est la perte par rapport au meilleur coup, entre parenthèses, par exemple (-0.075).</li>
+  <li>Une <a href="07-move-marks.html">marque</a> qui montre comment ce coup serait noté.</li>
+  <li>Vos chances&nbsp;: la chance de gagner, et entre parenthèses la chance de gagner un gammon (<strong>G</strong>) et un backgammon (<strong>B</strong>).</li>
+</ul>
+<p>Le coup que vous avez joué a un anneau autour de son numéro de rang et un fond bleu pâle. La ligne sur laquelle vous avez cliqué est bleu foncé.</p>
+<p>Par défaut, la carte montre les 3 meilleurs coups. Le coup que vous avez joué est toujours montré aussi. Pour montrer plus de coups, changez <span class="ui">Moves shown in the analysis card</span> dans <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. Vous pouvez choisir 3, 5, 10 ou All.</p>
+
+<h3>Les onglets et le bouton de niveau</h3>
+<p>Au bas de la carte&nbsp;:</p>
+<ul>
+  <li>L'onglet <span class="ui">Checker</span> montre l'analyse du coup de pions.</li>
+  <li>L'onglet <span class="ui">Cube</span> montre l'analyse de la décision de videau. Il apparaît quand il y a une décision de videau à montrer. Voir <a href="03-playing-the-cube.html#review">Jouer avec le videau</a>.</li>
+  <li>Le bouton à l'extrémité droite de la rangée d'onglets, par exemple <span class="ui">2-ply</span>, vous dit quel niveau a analysé ce coup. Cliquez dessus pour ouvrir un menu. Choisissez un niveau, et SHARK analyse ce seul coup de nouveau à ce niveau. Le menu contient aussi <span class="ui">Rollout</span>. Un rollout joue la position jusqu'au bout un grand nombre de fois avec des dés aléatoires. Il prend beaucoup plus de temps, et c'est la vérification la plus soigneuse que vous puissiez demander.</li>
+</ul>
+
+<h2 id="levels">Niveaux d'analyse</h2>
+<p>Le niveau d'analyse décide de la profondeur avec laquelle SHARK réfléchit à chaque coup. Un niveau plus fort est plus lent. Mais même les niveaux rapides, à partir de 2-ply, donnent une analyse très solide. Vous n'avez pas besoin du niveau le plus lent pour obtenir un résultat fiable.</p>
+<p>Vous choisissez le niveau dans <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> &gt; <span class="ui">Analysis level</span>. Les niveaux de la liste sont, du plus rapide au plus profond&nbsp;:</p>
+<p><strong>0-ply, 1-ply, 2-ply, Instinct, Pulse, Wave, 3-ply, Deep, Fathom, Apex, 4-ply</strong></p>
+<p>Le choix standard est 2-ply. Le bouton <span class="ui">Advanced...</span> à côté du niveau vous permet de régler séparément les coups de pions et les décisions de videau.</p>
+
+<h3>Les six niveaux SHARK</h3>
+<p>Instinct, Pulse, Wave, Deep, Fathom et Apex sont les niveaux propres à SHARK. Ils ne regardent pas profondément chaque coup. Ils jettent un premier coup d'œil rapide à chaque coup. Ils regardent plus profondément seulement là où c'est important. Cela donne des résultats proches d'une analyse profonde en beaucoup moins de temps.</p>
+<table>
+  <tr><th>Niveau</th><th>Comment il fonctionne</th></tr>
+  <tr><td><span class="ui">Instinct</span></td><td>Un coup d'œil rapide à chaque coup. Un second regard, plus profond, seulement quand le premier regard trouve une erreur plus grosse.</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td>Un second regard dès que le premier regard trouve une erreur, quelle qu'elle soit.</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td>Comme Pulse. Il prend aussi un second regard quand un autre coup est proche du meilleur. Ses résultats sont très proches de 3-ply.</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td>Regarde plus profondément par étapes. Il passe à un niveau plus profond seulement quand le regard moins profond n'est pas sûr. Ses résultats sont plus proches de 4-ply que ne l'est 3-ply.</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td>Comme Deep, mais il va plus souvent jusqu'au regard le plus profond.</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td>Le niveau SHARK le plus soigneux. Il va jusqu'au regard le plus profond dès que les deux meilleurs coups sont proches.</td></tr>
+</table>
+<p>Décisions de videau&nbsp;: Instinct, Pulse et Wave les vérifient avec un regard 2-ply. Deep, Fathom et Apex regardent les décisions de videau de plus près.</p>
+
+<h3 id="times">Combien de temps cela prend-il&nbsp;?</h3>
+<p>Voici un exemple. Nous avons analysé un match de 7 points de 5 parties et 205 coups, un niveau après l'autre. Les coups de pions et les décisions de videau ont tous deux été analysés.</p>
+<table>
+  <tr><th>Niveau</th><th class="num">Temps en secondes</th></tr>
+  <tr><td><span class="ui">2-ply</span></td><td class="num">1.2</td></tr>
+  <tr><td><span class="ui">Instinct</span></td><td class="num">2.9</td></tr>
+  <tr><td><span class="ui">Pulse</span></td><td class="num">4.2</td></tr>
+  <tr><td><span class="ui">Wave</span></td><td class="num">5.3</td></tr>
+  <tr><td><span class="ui">3-ply</span></td><td class="num">8.5</td></tr>
+  <tr><td><span class="ui">Deep</span></td><td class="num">17.5</td></tr>
+  <tr><td><span class="ui">Fathom</span></td><td class="num">38.2</td></tr>
+  <tr><td><span class="ui">Apex</span></td><td class="num">84.7</td></tr>
+  <tr><td><span class="ui">4-ply</span></td><td class="num">155.2</td></tr>
+</table>
+<p>Les temps dépendent de votre ordinateur et de la façon dont le match a été joué. Les niveaux SHARK prennent un second regard sur les coups qui ressemblent à des erreurs. Un match avec plus d'erreurs demande donc plus de seconds regards et prend plus de temps. Vos temps seront différents.</p>
+<p class="small">Le test a utilisé un ordinateur avec un processeur AMD Ryzen 5 5600 (6 cœurs, 12 threads), les 12 threads, et l'analyse de la chance désactivée. Les temps incluent environ une demi-seconde pour démarrer le programme et charger le match.</p>
+
+<h3>Quel niveau dois-je utiliser&nbsp;?</h3>
+<ul>
+  <li><strong>0-ply et 1-ply&nbsp;:</strong> les plus rapides, mais approximatifs. Utilisez-les seulement pour un regard très rapide.</li>
+  <li><strong>2-ply&nbsp;:</strong> le choix standard. Rapide, et déjà une analyse très solide.</li>
+  <li><strong>Instinct, Pulse ou Wave&nbsp;:</strong> un peu plus lents que 2-ply et plus soigneux. Wave se rapproche très près de 3-ply.</li>
+  <li><strong>3-ply&nbsp;:</strong> quand vous voulez un regard plus profond sur chaque coup.</li>
+  <li><strong>Deep, Fathom, Apex ou 4-ply&nbsp;:</strong> l'analyse la plus soigneuse. Utilisez-les quand vous pouvez attendre.</li>
+</ul>
+<p>Les niveaux SHARK sont faits pour l'analyse. Quand vous jouez contre l'ordinateur, vous choisissez de 0-ply à 4-ply.</p>
+
+<h2 id="settings">Autres réglages d'analyse</h2>
+<p>Ils se trouvent sur la même page, <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>&nbsp;:</p>
+<ul>
+  <li><span class="ui">Rollout</span>&nbsp;: combien d'essais utilise un rollout. Le bouton <span class="ui">Advanced...</span> ouvre d'autres réglages de rollout.</li>
+  <li><span class="ui">Moves shown in the analysis card</span>&nbsp;: 3, 5, 10 ou All.</li>
+  <li><span class="ui">Mistake thresholds (equity loss)</span>&nbsp;: de quelle taille doit être une perte pour compter comme <em>Minor mistake</em>, <em>Mistake</em> ou <em>Blunder</em>. Voir <a href="07-move-marks.html#limits">Marques des coups</a>.</li>
+  <li><span class="ui">Luck thresholds</span>&nbsp;: à quel point un jet doit être chanceux ou malchanceux pour recevoir une étiquette de chance.</li>
+</ul>
+
+<h2 id="hint-tutor">Hint et Tutor</h2>
+<p>Le bouton <span class="ui">Hint</span> et le Tutor utilisent eux aussi un niveau d'analyse. La fenêtre Hint elle-même est décrite dans <a href="01-getting-started.html#hint">Premiers pas</a>.</p>
+<ul>
+  <li>Dans <span class="ui">Settings</span> &gt; <span class="ui">Game</span>, sous <span class="ui">HINT AND TUTOR</span>, l'interrupteur <span class="ui">Hint and tutor use the analysis level</span> décide du niveau qu'ils utilisent. Activé signifie le même niveau que l'analyse. Désactivé signifie leur propre niveau, que vous réglez sous <span class="ui">Advanced...</span>.</li>
+  <li>L'interrupteur <span class="ui">Tutor</span> active des avertissements <em>avant</em> que vous ne jouiez un mauvais coup. <span class="ui">Tutor warns from</span> règle le plus petit type d'erreur dont il parle&nbsp;: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> ou <span class="ui">Blunder</span>.</li>
+</ul>
+
+<div class="pager"><a href="04b-re-roll.html">&larr; 5. Re-roll</a><a href="06-game-review.html">7. Game Review &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

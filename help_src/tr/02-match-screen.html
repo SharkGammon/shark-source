@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Maç ekranı - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/02-match-screen.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/02-match-screen.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/02-match-screen.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/02-match-screen.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/02-match-screen.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html" class="current"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Maç ekranı</h1>
+<p class="lead">Oynarken gördüğünüz her şeye bir gezinti: tahta, sol menü, oyuncu kartları, butonlar ve sağ panel.</p>
+
+<h2 id="overview">Genel görünüm</h2>
+<p>Maç ekranının soldan sağa beş ana alanı vardır:</p>
+<ol>
+  <li>Hızlı ayarların bulunduğu <a href="#left-menu">sol menü</a>.</li>
+  <li><a href="#cards">Oyuncu kartları</a>: üstte rakibiniz, ortada maç, altta siz.</li>
+  <li><a href="#board">Tahta</a> ve <a href="#toolbar">üstündeki</a> butonlar.</li>
+  <li>Hamle listesinin ve analiz kartının bulunduğu <a href="#panel">sağ panel</a>.</li>
+  <li>En altta durum satırı. Az önce ne olduğunu söyler, örneğin <em>Betty moves 24/18(2) 13/7(2).</em></li>
+</ol>
+
+<h2 id="left-menu">Sol menü</h2>
+<p>Soldaki koyu mavi menünün üç bölümü vardır.</p>
+<ul>
+  <li>En üstte <span class="ui">Home</span>. Sizi başlangıç ekranına geri götürür. Maçınız hâlâ sürüyorsa SHARK ayrılmadan önce sorar.</li>
+  <li>Ortada <span class="ui">QUICK SETTINGS</span>. Her biri, oyunun ortasında bile istediğiniz an değiştirebileceğiniz bir anahtardır.</li>
+  <li>En altta <span class="ui">Settings</span>. Tam Settings penceresini açar.</li>
+</ul>
+<p>Menünün sağ kenarındaki küçük bir sekme menüyü gizler. Menüyü yeniden göstermek için sekmeye tekrar tıklayın. Tahta için daha fazla yer istediğinizde menüyü gizleyin.</p>
+
+<h3>Hızlı ayarlar</h3>
+<table>
+  <tr><th>Anahtar</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Sound</span></td><td>Tüm sesleri açar veya kapatır.</td></tr>
+  <tr><td><span class="ui">Auto Roll</span></td><td>Açık: zarlarınız her zaman sizin için atılır, bu yüzden zar atmadan önce katlayamazsınız. Kapalı: katlama hakkınız olduğunda <span class="ui">Roll</span> butonuna siz tıklarsınız. Katlama hakkınız olmadığında zarlar yine de sizin için atılır.</td></tr>
+  <tr><td><span class="ui">Auto confirm</span></td><td>Açık: SHARK hamleniz tamamlanır tamamlanmaz onu oynar. Zarlara tıklamanız gerekmez. Kapalı: zarlara kendiniz tıklarsınız.</td></tr>
+  <tr><td><span class="ui">Pip counts</span></td><td>Tahtanın barındaki pip sayılarını gösterir veya gizler. Aşağıdaki <a href="#pips">Pip sayıları</a> bölümüne bakın.</td></tr>
+  <tr><td><span class="ui">Rotate board</span></td><td>Tahtayı aynalar; böylece pullar tahtada diğer yöne doğru ilerler.</td></tr>
+  <tr><td><span class="ui">Animation</span></td><td>Pulların tahtada nasıl hareket ettiği: <span class="ui">Off</span>, <span class="ui">Normal</span>, <span class="ui">Fast</span> veya <span class="ui">Very fast</span>.</td></tr>
+</table>
+
+<h2 id="cards">Oyuncu kartları</h2>
+<p>Tahtanın solundaki sütunda üç kart vardır.</p>
+<ul>
+  <li><strong>Üstteki kart</strong> rakibinizi gösterir: bir resim, ad ve skor.</li>
+  <li><strong>Ortadaki kart</strong> maçı gösterir. Büyük rakamlarla maç uzunluğu vardır. Altında <span class="ui">Crawford game</span> etiketi bulunur. Etiket çoğu zaman soluktur. Geçerli oyun Crawford oyunu olduğunda yanar. Bkz. <a href="03-playing-the-cube.html#crawford">Küp ile oynamak</a>. Sınırsız bir oyunda etiket bunun yerine <span class="ui">Jacoby</span> olur.</li>
+  <li><strong>Alttaki kart</strong> sizi gösterir.</li>
+</ul>
+<p>Resimler şöyle çalışır:</p>
+<ul>
+  <li>Bir bot kendi portresini gösterir.</li>
+  <li>Sade bilgisayar rakip SHARK yüzgecini gösterir.</li>
+  <li>İnsan oyuncu, mavi bir karenin içinde adının ilk harfini gösterir. Bunun yerine kendi fotoğrafınızı kullanabilirsiniz. Resminize tıklayın ve bir fotoğraf seçin.</li>
+</ul>
+<p>Her adın yanındaki küçük bir daire, o oyuncunun pullarının rengini gösterir.</p>
+
+<h2 id="board">Tahta</h2>
+<p>Tahta, ekranın ana bölümüdür.</p>
+<ul>
+  <li>24 ok, kenarlar boyunca numaralanmıştır. Tahta döndürülmemişse 1'den 6'ya kadar olan numaralar sizin iç sahanızdır (home board). Bunlar sağ alttadır.</li>
+  <li>Bar, ortadaki dikey şerittir. Kırılan pullar orada bekler.</li>
+  <li>Pul toplama (bear-off) tepsileri tahtanın sağ tarafındadır.</li>
+  <li>İki zar tahtanın sağ yarısında görünür. Kullandığınız zar soluklaşır.</li>
+</ul>
+
+<h3 id="cube-on-board">Küp</h3>
+<p>Katlama küpü tahtanın sol kenarındadır.</p>
+<ul>
+  <li>Küpün sahibi yoksa ortadadır. <strong>64</strong> gösterir. Sahibi olmayan bir küp böyle görünür. Oyunun değeri hâlâ 1'dir.</li>
+  <li>Bir katlamadan sonra küp, sahibi olan oyuncunun tarafına geçer. Artık gerçek değerini gösterir, örneğin 2.</li>
+</ul>
+<p>Daha fazlası için <a href="03-playing-the-cube.html">Küp ile oynamak</a> sayfasına bakın.</p>
+
+<h3 id="reroll-dots">Re-roll noktaları</h3>
+<p><span class="ui">Re-roll</span> zar modunda barın üzerinde, her oyuncunun pip sayısının yanında üç küçük nokta durur. Bu noktalar, o oyuncunun bu oyunda kalan re-roll haklarını gösterir. Dolu nokta, kalan bir re-roll demektir. Halka, kullanılmış bir re-roll demektir. Bkz. <a href="04b-re-roll.html">Re-roll</a>.</p>
+
+<h3 id="pips">Pip sayıları</h3>
+<p>Pip sayısı, bir oyuncunun tüm pullarını eve getirip tahtadan çıkarmak için hâlâ oynaması gereken pip miktarıdır. Daha düşük bir sayı, oyuncunun yarışta önde olduğu anlamına gelir.</p>
+<p><span class="ui">Pip counts</span> açıkken her oyuncunun sayısı barın üzerine çizilir. Üstteki sayı tahtanın üstündeki oyuncuya aittir. Alttaki sayı tahtanın altındaki oyuncuya aittir.</p>
+<p><span class="ui">Settings</span> &gt; <span class="ui">Appearance</span> bölümünde sayıların neyi göstereceğini seçebilirsiniz: <span class="ui">Off</span>, <span class="ui">Pips</span> veya <span class="ui">EPC</span>.</p>
+
+<h3>Tahtadaki butonlar</h3>
+<p>Bazı butonlar tahtada yalnızca kullanabildiğiniz zaman görünür.</p>
+<table>
+  <tr><th>Buton</th><th>Nerede</th><th>Ne zaman görünür</th></tr>
+  <tr><td><span class="btn primary">Roll</span></td><td>Sağ yarı</td><td>Sıranızın başında, katlama hakkınız olduğunda ve Auto Roll kapalıyken.</td></tr>
+  <tr><td><span class="btn">Double</span></td><td>Sol yarı</td><td>Sıranızın başında, <span class="ui">Roll</span> ile aynı anda.</td></tr>
+  <tr><td><span class="btn">Undo</span></td><td>Sol yarı</td><td>Bir pul oynattıktan sonra, hamleyi onaylamadan önce.</td></tr>
+  <tr><td><span class="btn">Re-roll</span> ve <span class="btn primary">Confirm</span></td><td>Sol yarı ve sağ yarı</td><td>Yalnızca <span class="ui">Re-roll</span> zar modunda: zar attıktan sonra, bir re-roll hakkınız kaldıysa. Bkz. <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="btn primary">Take</span> ve <span class="btn">Pass</span></td><td>Sağ yarı</td><td>Rakip sizi katladığında. Önerilen küp sol yarıda gösterilir.</td></tr>
+</table>
+<p>İşaretçi üzerlerine geldiğinde butonların rengi değişir.</p>
+
+<h2 id="toolbar">Tahtanın üstündeki butonlar</h2>
+<p>Tahtanın ortasının üstünde iki buton durur: <span class="ui">Hint</span> ve <span class="ui">Resign</span>. Bunlar <a href="01-getting-started.html#moving">Başlarken</a> sayfasında açıklanır.</p>
+<p>Sağ üstte iki buton daha vardır:</p>
+<ul>
+  <li><span class="ui">Panel</span> sağ paneli gizler veya gösterir. Tahtaya daha fazla yer vermek için paneli gizleyin.</li>
+  <li><span class="ui">Stop</span> şu anda çalışan işlemi durdurur. Hiçbir şey çalışmıyorken gri olur. SHARK meşgulken, örneğin iki bilgisayar arasındaki bir maç sırasında, kırmızıya döner.</li>
+</ul>
+
+<h2 id="panel">Sağ panel</h2>
+<p>Sağ panelde iki kart vardır.</p>
+
+<h3>Oyun kaydı</h3>
+<p>Üstteki kart maçın her hamlesini listeler.</p>
+<ul>
+  <li>En üstteki menü oyunu seçer. Örneğin <span class="ui">Game 1: 0 - 0</span>.</li>
+  <li>Sütunlar hamle numarasını ve ardından her oyuncu için bir sütunu gösterir. Her hücrede <em>13/7 8/7</em> gibi bir hamle veya <em>Double to 2</em> ya da <em>Take</em> gibi bir küp eylemi bulunur.</li>
+  <li>Tahtayı o andaki hâliyle görmek için bir hamleye tıklayın. Sol ve sağ ok tuşları hamleler arasında gezinir.</li>
+</ul>
+<p>Bir maç analiz edildikten sonra hamlelerin yanında küçük işaretler belirir. Bkz. <a href="07-move-marks.html">Hamle işaretleri</a>.</p>
+
+<h3>Analiz kartı</h3>
+<p>Alttaki kart, seçtiğiniz hamlenin analizini gösterir. Maçı analiz edene kadar <em>No analysis available</em> yazar. Bkz. <a href="05-analysis.html">Analiz</a>.</p>
+
+<h2 id="after">Maçtan sonra</h2>
+<p>Bir maç bittiğinde ya da kayıtlı bir maçı açtığınızda ekran <strong>inceleme düzenine</strong> (review layout) dönüşür:</p>
+<ul>
+  <li>Sol menü kaybolur. Tahta daha fazla yer kazanır.</li>
+  <li>Sol üstteki çubukta <span class="ui">Home</span>, <span class="ui">Settings</span> ve <span class="ui">Files</span> vardır.</li>
+  <li>Tahtanın üstünde iki buton vardır: <span class="ui">Analyze</span> ve <span class="ui">Game Review</span>.</li>
+  <li><span class="ui">More</span>, <span class="ui">Panel</span> ve <span class="ui">Stop</span> butonları sağ üsttedir.</li>
+  <li>Sağ panel kendiliğinden açılır.</li>
+</ul>
+<p>Kendi başlattığınız bir maçtan sonra maç kartının altında bir <span class="btn primary">Rematch</span> butonu belirir. Aynı oyuncular, maç uzunluğu, küp ve zarlarla yeni bir maç başlatır.</p>
+<p>İnceleme düzeni <a href="05-analysis.html">Analiz</a> ve <a href="06-game-review.html">Game Review</a> sayfalarında anlatılır.</p>
+
+<div class="pager"><a href="01-getting-started.html">&larr; 1. Başlarken</a><a href="03-playing-the-cube.html">3. Küp ile oynamak &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Primi passi - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/01-getting-started.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/01-getting-started.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/01-getting-started.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/01-getting-started.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/01-getting-started.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="it" aria-current="true">Italiano</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenuti dell'Help">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenuti</a></li>
+    <li><a href="01-getting-started.html" class="current"><span class="num">1.</span>Primi passi</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La schermata del match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Giocare con il cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analisi</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Segni sulle mosse</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR e livelli di gioco</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>I bot</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>File</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Scorciatoie da tastiera</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career e Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ e Novità</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Primi passi</h1>
+<p class="lead">Giocare il primo match, imparare a muovere le pedine e conoscere il cubo.</p>
+
+<h2 id="start-screen">La schermata iniziale</h2>
+<p>All'apertura di SHARK compare la schermata iniziale. Ha quattro grandi pulsanti:</p>
+<table>
+  <tr><th>Pulsante</th><th>Che cosa fa</th></tr>
+  <tr><td><span class="ui">Play</span></td><td>Avvia un nuovo match contro il computer o contro un bot.</td></tr>
+  <tr><td><span class="ui">Analyze</span></td><td>Apre un match salvato e permette di guardarlo mossa per mossa. Vedere <a href="05-analysis.html">Analisi</a>.</td></tr>
+  <tr><td><span class="ui">Career</span></td><td>Prossimamente. Vedere <a href="13-career-and-training.html">Career e Training</a>.</td></tr>
+  <tr><td><span class="ui">Training</span></td><td>Prossimamente. Vedere <a href="13-career-and-training.html">Career e Training</a>.</td></tr>
+</table>
+<p>Sotto i grandi pulsanti ce ne sono tre piccoli: <span class="ui">Settings</span>, <span class="ui">Help</span> e <span class="ui">About</span>. Il pulsante <span class="ui">Quit</span> nell'angolo in basso a destra chiude il programma.</p>
+
+<h2 id="first-match">Il primo match</h2>
+<p>Fare clic su <span class="ui">Play</span>. Si apre la schermata Play. In alto ha tre schede e sotto di esse una riga di opzioni.</p>
+
+<h3>Passo 1: scegliere l'avversario</h3>
+<p>Ci sono tre possibilità.</p>
+<ul>
+  <li><strong>vs Computer.</strong> Si sceglie quanto in profondità pensa il computer: <span class="ui">0-ply</span>, <span class="ui">1-ply</span>, <span class="ui">2-ply</span>, <span class="ui">3-ply</span> o <span class="ui">4-ply</span>. Più ply significa un avversario più forte e più lento. Al primo avvio è selezionato <span class="ui">2-ply</span>.</li>
+  <li><strong>vs Bots.</strong> Si gioca contro uno dei 16 bot. Ogni bot ha il proprio stile. Vedere <a href="#choose-bot">Scegliere un bot</a> più sotto.</li>
+  <li><strong>Custom.</strong> Si sceglie da soli ogni lato. Ogni lato può essere un giocatore umano, un computer o un bot. Così si può giocare tra due persone oppure guardare giocare due computer.</li>
+</ul>
+<div class="tip">
+  <div class="box-title">Che cos'è un ply?</div>
+  <p>Un ply è un turno di un giocatore. Un computer che guarda avanti di 2 ply pensa alla propria mossa e alla risposta dell'avversario. Un computer che guarda avanti di 4 ply pensa due mosse più in là.</p>
+</div>
+
+<h3>Passo 2: impostare le opzioni</h3>
+<p>Le opzioni sono in una riga sotto le schede.</p>
+<table>
+  <tr><th>Opzione</th><th>Che cosa fa</th></tr>
+  <tr><td><span class="ui">Match length</span></td><td>Quanti punti servono a un giocatore per vincere il match. Si possono scegliere 1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 23 o 25 punti, oppure <span class="ui">Unlimited</span>. Il valore predefinito è 7.</td></tr>
+  <tr><td><span class="ui">Dice</span></td><td><span class="ui">Normal</span>, <span class="ui">Shark Bite</span> o <span class="ui">Re-roll</span>. I dadi normali sono casuali. Shark Bite e Re-roll hanno ciascuno una pagina dedicata: <a href="04-shark-bite.html">Shark Bite</a> e <a href="04b-re-roll.html">Re-roll</a>.</td></tr>
+  <tr><td><span class="ui">Cube</span></td><td>Attiva o disattiva il cubo del raddoppio. Per impostazione predefinita è attivo. Vedere <a href="03-playing-the-cube.html">Giocare con il cubo</a>.</td></tr>
+  <tr><td><span class="ui">Analyze after match</span></td><td>Se è attivo, SHARK analizza il match non appena finisce. Se è disattivo, non viene analizzato nulla in automatico. Il match si può sempre analizzare più tardi.</td></tr>
+  <tr><td><span class="ui">Jacoby</span></td><td>Viene mostrato solo quando la lunghezza del match è <span class="ui">Unlimited</span>. È una regola per le partite senza limite. Vedere <a href="03-playing-the-cube.html#jacoby">Giocare con il cubo</a>.</td></tr>
+</table>
+<p>SHARK ricorda le scelte fatte per la volta successiva.</p>
+
+<h3>Passo 3: iniziare</h3>
+<p>Fare clic su <span class="btn primary">Start match</span>. Si apre la schermata del match. È descritta in <a href="02-match-screen.html">La schermata del match</a>.</p>
+
+<h2 id="choose-bot">Scegliere un bot</h2>
+<p>Fare clic su <span class="ui">Choose a bot</span> nella schermata Play. Si apre l'elenco di tutti i 16 bot.</p>
+<p>L'elenco è ordinato per forza. Il bot più forte è in alto. Il bot più debole è in basso. Tutti i 16 bot sono descritti in <a href="09-the-bots.html">I bot</a>.</p>
+<p>Ogni riga mostra il numero del bot, la sua immagine e il suo nome, una breve descrizione del suo stile e il suo <strong>Median PR</strong>. Il PR è un numero che misura quanto bene gioca un giocatore. Un PR più basso significa un gioco più forte. Vedere <a href="08-pr-and-levels.html">PR e livelli di gioco</a>.</p>
+<p>Fare clic su una riga per selezionare un bot. Poi fare clic su <span class="btn primary">Play against selected bot</span>. Una riga in fondo alla schermata ricorda la lunghezza del match, il cubo e i dadi. Si cambiano nella schermata Play.</p>
+<p>Il pulsante <span class="ui">Back</span> in alto a sinistra riporta alla schermata Play.</p>
+<div class="note">
+  <div class="box-title">Lunghezza del match e PR di un bot</div>
+  <p>In un match da 1 punto un bot può non giocare al livello del suo PR. Per vedere un bot giocare al livello del suo PR, giocare un match di almeno 3 punti. Vedere <a href="08-pr-and-levels.html#bots">PR e bot</a>.</p>
+</div>
+
+<h2 id="moving">Muovere le pedine</h2>
+<h3>Tirare i dadi</h3>
+<p>Nella maggior parte dei turni i dadi vengono tirati automaticamente. All'inizio di un turno in cui si può raddoppiare, invece, sulla tavola compaiono due pulsanti:</p>
+<ul>
+  <li><span class="btn primary">Roll</span> nella metà destra della tavola.</li>
+  <li><span class="btn">Double</span> nella metà sinistra della tavola.</li>
+</ul>
+<p>Fare clic su <span class="ui">Roll</span> per tirare i dadi. Per l'altro pulsante vedere <a href="03-playing-the-cube.html">Giocare con il cubo</a>.</p>
+<p>Per far tirare i dadi automaticamente ogni volta, attivare <span class="ui">Auto Roll</span> nel menu a sinistra. In tal caso non si può raddoppiare prima del tiro.</p>
+
+<h3>Fare una mossa</h3>
+<p>Ogni dado tirato permette di muovere una pedina di tante punte quante indica il dado. Con un doppio, ogni dado si gioca due volte.</p>
+<ul>
+  <li><strong>Fare clic su una pedina.</strong> Un clic sinistro muove la pedina del valore del dado di sinistra. Un clic destro la muove del valore del dado di destra.</li>
+  <li><strong>Trascinare una pedina.</strong> Trascinarla sulla punta desiderata e rilasciare.</li>
+</ul>
+<p>Un dado si attenua quando è stato usato.</p>
+
+<h3>Concludere la mossa</h3>
+<p>Quando tutti i dadi sono stati usati, fare clic sui dadi per confermare la mossa. Poi gioca il computer.</p>
+<p>Per non dover fare clic sui dadi, attivare <span class="ui">Auto confirm</span> nel menu a sinistra. In tal caso SHARK gioca la mossa non appena è completa.</p>
+
+<h3>Annullare una mossa</h3>
+<p>Dopo aver mosso una pedina, nella metà sinistra della tavola compare un pulsante <span class="btn">Undo</span>. Annulla la mossa prima che venga confermata.</p>
+<p>Per impostazione predefinita, <span class="ui">Undo</span> annulla tutte le pedine mosse in quel turno. Si può cambiare in una pedina alla volta in <span class="ui">Settings</span> &gt; <span class="ui">Game</span> &gt; <span class="ui">Undo takes back</span>.</p>
+
+<h3>Altri pulsanti sopra la tavola</h3>
+<table>
+  <tr><th>Pulsante</th><th>Che cosa fa</th></tr>
+  <tr><td><span class="ui">Hint</span></td><td>Apre una finestra con le mosse migliori per il tiro, dalla migliore. Vedere <a href="#hint">La finestra Hint</a> più sotto.</td></tr>
+  <tr><td><span class="ui">Resign</span></td><td>Abbandona la partita. Si apre un piccolo menu con due scelte. La prima scelta è <span class="ui">Resign game</span>, <span class="ui">Resign gammon</span> o <span class="ui">Resign backgammon</span>, seguita dal numero di punti che si cedono. SHARK propone quella adatta alla posizione. La seconda scelta è <span class="ui">Resign match</span>, che abbandona l'intero match. L'abbandono vale subito. L'avversario non deve essere d'accordo.</td></tr>
+</table>
+
+<p>Sopra la tavola non c'è un pulsante Save. Per salvare un match, premere <span class="ui">Ctrl+S</span>. Vedere <a href="10-files.html#save">File</a>.</p>
+
+<h3 id="hint">La finestra Hint</h3>
+<p>Fare clic su <span class="ui">Hint</span> quando è il proprio turno e i dadi sono stati tirati. Si apre una piccola finestra con una tabella delle mosse migliori per il tiro, dalla migliore.</p>
+<table>
+  <tr><th>Colonna</th><th>Che cosa mostra</th></tr>
+  <tr><td><span class="ui">#</span></td><td>La posizione in classifica della mossa. 1 è la mossa migliore.</td></tr>
+  <tr><td><span class="ui">Move</span></td><td>La mossa stessa.</td></tr>
+  <tr><td><span class="ui">Equity</span></td><td>Il punteggio che SHARK dà alla posizione dopo questa mossa. Un numero più alto è meglio per chi gioca.</td></tr>
+  <tr><td><span class="ui">Diff.</span></td><td>Di quanto questa mossa è peggiore della mossa migliore. La mossa migliore qui non ha numero.</td></tr>
+  <tr><td><span class="ui">Win</span>, <span class="ui">Gammon</span>, <span class="ui">Backgammon</span></td><td>Le probabilità di chi gioca dopo questa mossa, in percentuale.</td></tr>
+</table>
+<ul>
+  <li>La finestra mostra le 3 mosse migliori. Fare clic su <span class="ui">Show more</span> per vedere le 10 migliori. Fare clic su <span class="ui">Show fewer</span> per tornare indietro.</li>
+  <li>Fare clic su una riga per vedere la mossa come frecce sulla tavola.</li>
+  <li>Con una riga selezionata, fare clic su <span class="ui">Play this move</span> per giocarla.</li>
+  <li>Fare clic su <span class="ui">Close</span> quando si ha finito.</li>
+</ul>
+<p>L'Hint usa un livello di analisi. Vedere <a href="05-analysis.html#hint-tutor">Hint e Tutor</a>.</p>
+
+<h2 id="cube">Il cubo del raddoppio</h2>
+<p>Il cubo è il blocchetto con un numero. Aumenta la posta di una partita. Si può offrire un raddoppio prima di tirare i dadi. L'altro giocatore decide poi se accettare o rifiutare.</p>
+<p>Le regole complete sono in <a href="03-playing-the-cube.html">Giocare con il cubo</a>. Si può anche giocare un intero match senza cubo. Si disattiva con l'opzione <span class="ui">Cube</span> nella schermata Play.</p>
+
+<h2 id="leaving">Lasciare un match</h2>
+<p>Fare clic su <span class="ui">Home</span> nel menu a sinistra per tornare alla schermata iniziale. Se un match è ancora in corso, SHARK chiede <em>Leave this match?</em> Si può scegliere <span class="ui">Cancel</span>, <span class="ui">Leave</span> o <span class="ui">Save and leave</span>.</p>
+<p>Quando un match finisce, la schermata cambia per permettere di rivedere il match. Vedere <a href="05-analysis.html">Analisi</a> e <a href="06-game-review.html">Game Review</a>.</p>
+
+<div class="pager"><a href="index.html">&larr; Contenuti</a><a href="02-match-screen.html">2. La schermata del match &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

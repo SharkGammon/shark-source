@@ -1,0 +1,293 @@
+/* SHARK Help - shared style sheet (all pages).
+   Colours follow the program: Deep #042C53, Navy #0C447C, Shark blue #185FA5, Sky #B5D4F4, Foam #E6F1FB.
+   The mark and tag colours are copied from the program (gnubg.css, .gnubg-tag-* and .gnubg-luck-*;
+   gtk/gtkmovelistctrl.c, GTKRatingMarkColour). If the program changes them, change them here too. */
+
+:root {
+  --deep: #042C53;
+  --navy: #0C447C;
+  --blue: #185FA5;
+  --sky: #B5D4F4;
+  --foam: #E6F1FB;
+  --white: #FFFFFF;
+  --text: #1B2B3A;
+  --muted: #5F7A94;
+  --line: #CFE0F2;
+  --note-bg: #FFF7E0;
+  --note-line: #F2D13A;
+  --soon-bg: #F2F5F9;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--foam);
+}
+
+a { color: var(--blue); }
+a:hover { color: var(--navy); }
+
+/* ---------- page frame ---------- */
+
+.topbar {
+  background: var(--deep);
+  color: var(--white);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar a { color: var(--white); text-decoration: none; }
+.topbar .brand { font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
+.topbar .brand span { font-weight: 400; color: var(--sky); margin-left: 6px; letter-spacing: 0; }
+
+/* language switcher: small calm strip under the top bar (class "lang-switch") */
+.lang-switch {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 24px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: right;
+  color: var(--muted);
+}
+.lang-switch a { color: var(--blue); text-decoration: none; padding: 2px 3px; }
+.lang-switch a:hover { color: var(--navy); text-decoration: underline; }
+.lang-switch .current { color: var(--deep); font-weight: 700; padding: 2px 3px; }
+.lang-switch .sep { color: var(--sky); }
+
+.layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.sidebar {
+  flex: 0 0 250px;
+  background: var(--white);
+  border: 1px solid var(--sky);
+  border-radius: 14px;
+  padding: 14px 8px;
+  position: sticky;
+  top: 16px;
+  font-size: 15px;
+}
+.sidebar h2 {
+  margin: 4px 12px 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sidebar ol { list-style: none; margin: 0; padding: 0; }
+.sidebar li a, .sidebar li span {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.sidebar li a { color: var(--navy); }
+.sidebar li a:hover { background: var(--foam); }
+.sidebar li a.current { background: var(--navy); color: var(--white); }
+.sidebar li span { color: #8A9BAD; }
+.sidebar li span > span { display: inline; }
+.sidebar .num { display: inline-block; min-width: 1.7em; color: var(--muted); }
+.sidebar li a.current .num { color: var(--sky); }
+.sidebar .later { font-size: 12px; margin-left: 6px; }
+
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--sky);
+  border-radius: 14px;
+  padding: 28px 36px 36px;
+}
+
+/* ---------- text ---------- */
+
+h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; color: var(--deep); }
+.lead { font-size: 19px; color: var(--navy); margin: 0 0 24px; }
+h2 {
+  margin: 36px 0 10px;
+  padding-top: 8px;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--navy);
+  border-top: 1px solid var(--line);
+}
+h2:first-of-type { border-top: none; }
+h3 { margin: 24px 0 6px; font-size: 19px; color: var(--deep); }
+h4 { margin: 18px 0 6px; font-size: 17px; color: var(--navy); }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 1.4em; }
+li { margin-bottom: 6px; }
+li > p { margin-bottom: 6px; }
+
+/* names of buttons, menus and settings, exactly as the program writes them */
+.ui {
+  font-weight: 600;
+  color: var(--deep);
+}
+.btn {
+  display: inline-block;
+  padding: 0 11px;
+  border: 1px solid var(--sky);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.btn.primary { background: var(--blue); border-color: var(--blue); color: var(--white); }
+
+/* ---------- boxes ---------- */
+
+.note, .tip, .soon {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left: 5px solid var(--sky);
+  background: var(--foam);
+}
+.note { background: var(--note-bg); border-left-color: var(--note-line); }
+.soon { background: var(--soon-bg); border-left-color: #9FB1C4; color: #3F566D; }
+.note > :last-child, .tip > :last-child, .soon > :last-child { margin-bottom: 0; }
+.box-title { font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+
+/* ---------- tables ---------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0 20px;
+  font-size: 16px;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+th { background: var(--sky); color: var(--deep); font-weight: 600; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+
+/* ---------- move marks and tags (same colours as the program) ---------- */
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.tag-best      { background: #2FB365; color: #06361B; }
+.tag-great     { background: #749BBF; color: #102A40; }
+.tag-brilliant { background: #26C2A3; color: #04342C; }
+.tag-minor     { background: #F2D13A; color: #3D3200; }
+.tag-mistake   { background: #F08A24; color: #4A2300; }
+.tag-blunder   { background: #E03B3B; color: #FFFFFF; }
+
+.luck-verylucky   { background: #7FB2EA; color: #042C53; }
+.luck-lucky       { background: #D6E8FA; color: #0C447C; }
+.luck-unlucky     { background: #E6E0F4; color: #4A3A7A; }
+.luck-veryunlucky { background: #C9BDE8; color: #2F2457; }
+
+/* the Shark Bite tag and the box with the rank of the roll (gnubg.css, .gnubg-sharkbite and .gnubg-sharkbite-rank) */
+.tag-sharkbite { background: #0C447C; color: #FFFFFF; }
+.die.rank { background: #0C447C; border-color: #0C447C; color: #FFFFFF; }
+
+/* the round mark with its symbol, as drawn in the game record and the analysis card */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  vertical-align: -0.12em;
+}
+.mark-plain     { background: #D3D1C7; width: 0.7em; height: 0.7em; }
+.mark-best      { background: #2FB365; }
+.mark-great     { background: #749BBF; }
+.mark-brilliant { background: #26C2A3; }
+.mark-minor     { background: #F2D13A; color: #3D3200; }
+.mark-mistake   { background: #F08A24; }
+.mark-blunder   { background: #E03B3B; }
+
+/* a small die, as shown in the analysis card */
+.die {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 4px;
+  text-align: center;
+  border: 1px solid var(--sky);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--deep);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+/* a wide table that scrolls sideways on a narrow screen instead of widening the page */
+.table-wrap { overflow-x: auto; }
+
+/* the glossary: the word column stays on one line */
+.glossary td:first-child { white-space: nowrap; width: 1%; }
+
+/* a row of marks in a legend */
+.legend td:first-child { white-space: nowrap; width: 1%; }
+.legend td:nth-child(2) { white-space: nowrap; width: 1%; }
+.legend td[colspan] { white-space: normal; width: auto; }
+
+/* ---------- page footer navigation ---------- */
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.pager a { text-decoration: none; font-weight: 600; }
+
+.small { font-size: 14px; color: var(--muted); }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  .lang-switch { padding: 6px 10px; text-align: center; }
+  .layout { flex-direction: column; align-items: stretch; padding: 12px 10px 32px; }
+  .sidebar { position: static; flex: none; width: 100%; }
+  main { padding: 20px 18px 28px; }
+  h1 { font-size: 26px; }
+  table { font-size: 15px; }
+}
+
+@media print {
+  .sidebar, .topbar, .pager, .lang-switch { display: none; }
+  body { background: #FFFFFF; font-size: 12pt; }
+  main { border: none; padding: 0; }
+}

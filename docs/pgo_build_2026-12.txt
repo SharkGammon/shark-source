@@ -1,0 +1,84 @@
+SHARK 1.0 - PGO (profile-guided optimization) build, December 2026
+====================================================================
+
+Source: gnubg repository, branch tavla-mod, tag shark-1.0-pre-pgo (commit 6c6835bf).
+Machine: Windows 10, AMD Ryzen 5 5600 (6 cores / 12 threads), MSYS2 UCRT64, GCC 16.2.0.
+No source file is changed: PGO only changes how the compiler lays out the same code.
+The real source folder (C:\TavlaProjesi\gnubg) and the real install folder were not touched.
+Everything was built in a separate clone under C:\TavlaProjesi\speedtest\pgo_final.
+
+Result
+------
+PGO program (not installed anywhere yet):
+  C:\TavlaProjesi\speedtest\pgo_final\stage_final\c\TavlaProjesi\install\bin\gnubg.exe
+  (the whole staged tree stage_final\c\TavlaProjesi\install\ has bin\ and share\gnubg\ like a normal install;
+   util.c finds <exe>\..\share\gnubg first. The DLLs come from C:\msys64\ucrt64\bin.)
+
+Speed, 12 threads, match m012 (205 moves, 7-point match), 3 runs each, seconds (average):
+
+  level    plain install   PGO build    faster
+  2-ply        1.30          1.26         3 %
+  3-ply        7.54          7.06         6 %
+  Deep        14.88         13.79         7 %
+  Fathom      34.14         32.27         5.5 %
+  Apex        70.71         66.10         6.5 %
+
+Run-to-run spread was small (for example Apex plain 70.53-70.85, PGO 65.83-66.36).
+The plain times are lower than in the earlier speed tests because the evaluation cache default is now 232 MB.
+
+Result equality: the exported analysis text (export match text, all 5 files per run) of the PGO build is
+identical to the plain build for 2-ply, 3-ply, Deep, Fathom and Apex (15 file pairs per level, only the
+"Output generated ... version" line differs by design).
+
+Headless smoke test (separate scratch prefs folders with -s, never the real settings):
+  - both builds print the version line "SHARK 1.0 20261202"
+  - 3-point bot match vs 0-ply reference, normal / "set sharkbite on" / "set reroll on", same seed 4242,
+    with analysis: all six runs exit 0, finish, and write an SGF; same final scores and the same
+    move and dice sequence in both builds. The SGF files are not byte-identical: the last digit
+    (1e-6) of a few evaluation numbers stored in the analysis part differs.
+  - GUI started with PATH = C:\Windows\System32;C:\Windows;C:\msys64\ucrt64\bin, own prefs folder:
+    window title "SHARK", responding after 10 s, closed again (only that process).
+  Not tested: playing by hand in the GUI, sounds, installer behaviour, other PCs.
+
+Exact commands (scripts are kept in C:\TavlaProjesi\speedtest\pgo_final\scripts)
+--------------------------------------------------------------------------------
+Run bash steps from PowerShell as:
+  $env:MSYSTEM='UCRT64'; $env:CHERE_INVOKING='1'
+  & C:\msys64\usr\bin\bash.exe -lc "sh /c/TavlaProjesi/speedtest/pgo_final/scripts/<script>.sh"
+
+1) 1_build_instrumented.sh  (instrumented build; make install uses DESTDIR, so nothing reaches the real install)
+     git clone --branch shark-1.0-pre-pgo file:///c/TavlaProjesi/gnubg src
+     cd src && ./autogen.sh
+     ./configure --prefix=/c/TavlaProjesi/install --without-python --with-gtk3 --without-board3d \
+        CFLAGS="-g -O2 -fprofile-generate=$W/pgo_data -fprofile-update=atomic" \
+        LDFLAGS="-fprofile-generate=$W/pgo_data"
+     make -j12
+     make install DESTDIR=$W/stage_gen
+   (W = /c/TavlaProjesi/speedtest/pgo_final. -fprofile-update=atomic is needed because the program is multithreaded.)
+
+2) 2_train.ps1  (training workload, run on the instrumented program from stage_gen, with -s <scratch prefs>)
+     - analysis of match m001 at 2-ply, then at 3-ply, 12 threads   (not the m012 timing match)
+     - two 5-point bot-vs-reference matches (personalities betty and paul), analysis 2-ply, 2 threads
+   Took about 4 minutes. It writes 91 profile files (.gcda) into pgo_data.
+   Commands are fed on stdin: gnubg -t -q -r -s <prefsdir>. The first stdin line must be empty
+   (PowerShell 5.1 puts a BOM in front of the first line).
+
+3) 3_build_optimized.sh  (same source folder, because the profile is matched by source path)
+     make clean
+     UF="-fprofile-use=$W/pgo_data -fprofile-correction -Wno-missing-profile"
+     make -j12 CFLAGS="-g -O2 $UF" LDFLAGS="-lws2_32 -lwinmm $UF"
+     make install DESTDIR=$W/stage_final CFLAGS="-g -O2 $UF" LDFLAGS="-lws2_32 -lwinmm $UF"
+   Important: LDFLAGS must keep -lws2_32 -lwinmm (configure puts them into LDFLAGS); without them the link fails.
+   The script reads the original LDFLAGS from the Makefile and only removes the -fprofile-generate flag.
+
+4) 4_compare_speed.ps1 / 5_smoke_headless.ps1  (the measurements above; results in results_speed and results_smoke)
+
+Notes for the public build scripts
+----------------------------------
+- Repeat the three steps after any change to the evaluation or neural-net code (the profile belongs to one
+  source state). Small UI or text changes do not need a new profile, but the profile is only used for files
+  whose source did not change; changed files are compiled without profile data (the warning is silenced).
+- Total time: about 10 minutes (instrumented build 2-3 minutes, training 4 minutes, optimized build 2-3 minutes).
+- PGO uses no CPU-specific instructions, so the program runs on the same CPUs as the plain build.
+- The profile data folder (pgo_data) holds absolute paths of the build folder; do not move the source folder
+  between step 1 and step 3.

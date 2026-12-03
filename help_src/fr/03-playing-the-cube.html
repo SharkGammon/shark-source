@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Jouer avec le videau - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/03-playing-the-cube.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/03-playing-the-cube.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/03-playing-the-cube.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/03-playing-the-cube.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/03-playing-the-cube.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html" class="current"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Jouer avec le videau</h1>
+<p class="lead">Comment doubler, comment répondre à un double, et les règles spéciales liées au videau.</p>
+
+<h2 id="what">Ce que fait le videau</h2>
+<p>Le videau est un bloc avec un nombre dessus. Ce nombre est la valeur de la partie en cours. Une partie commence avec le videau à 1.</p>
+<p>Le joueur qui gagne la partie reçoit autant de points que le videau en montre. Un gammon compte double. Un backgammon compte triple.</p>
+<table>
+  <tr><th>Comment la partie se termine</th><th>Points gagnés</th></tr>
+  <tr><td>Partie simple</td><td>1 &times; le videau</td></tr>
+  <tr><td>Gammon</td><td>2 &times; le videau</td></tr>
+  <tr><td>Backgammon</td><td>3 &times; le videau</td></tr>
+</table>
+<p>Quand un joueur pense être en avance, il peut <strong>doubler</strong>. Cela double la valeur de la partie. L'autre joueur doit alors décider de <strong>prendre</strong> ou de <strong>refuser</strong>.</p>
+
+<h2 id="double">Doubler</h2>
+<p>Vous ne pouvez doubler qu'au début de votre propre tour, avant de lancer les dés.</p>
+<ol>
+  <li>Quand vous pouvez doubler, le plateau affiche deux boutons&nbsp;: <span class="btn">Double</span> sur la moitié gauche et <span class="btn primary">Roll</span> sur la moitié droite.</li>
+  <li>Cliquez sur <span class="ui">Double</span> pour proposer un double.</li>
+  <li>Votre adversaire répond. S'il prend, le videau passe de son côté et affiche la nouvelle valeur. Vous lancez ensuite les dés et jouez votre tour.</li>
+</ol>
+<p>Si les dés sont lancés automatiquement pour vous, vous ne pouvez pas doubler pendant ce tour. Cela arrive quand <span class="ui">Auto Roll</span> est activé, ou quand vous n'avez pas le droit de doubler.</p>
+
+<h3>Quand vous pouvez doubler</h3>
+<p>SHARK affiche le bouton <span class="ui">Double</span> seulement quand le double est permis. Vous pouvez doubler quand toutes ces conditions sont réunies&nbsp;:</p>
+<ul>
+  <li>Le videau est activé pour ce match.</li>
+  <li>La partie n'est pas une partie Crawford.</li>
+  <li>Le videau est au milieu, ou vous le possédez.</li>
+  <li>Le videau n'a pas atteint sa valeur maximale.</li>
+  <li>Dans un match&nbsp;: gagner la partie à la valeur actuelle du videau ne vous ferait pas déjà gagner le match. Si c'était le cas, un double n'apporterait rien, et SHARK ne le propose pas.</li>
+</ul>
+
+<h2 id="owning">Qui possède le videau</h2>
+<p>Au début d'une partie, le videau est au milieu. Personne ne le possède, et les deux joueurs peuvent doubler.</p>
+<p>Après qu'un joueur a pris un double, ce joueur possède le videau. Seul le propriétaire peut doubler de nouveau. Un second double par le propriétaire s'appelle un <strong>redouble</strong>.</p>
+<p>Pour cette raison, accepter un double vous donne quelque chose de précieux. Vous êtes le seul joueur qui puisse augmenter la mise ensuite.</p>
+<p>Sur le plateau, le videau est posé au bord gauche. Quand personne ne le possède, il est au milieu et affiche <strong>64</strong>. C'est seulement l'aspect d'un videau qui n'appartient à personne. Sa valeur est 1. Après un double, le videau passe du côté de son propriétaire et affiche sa vraie valeur.</p>
+
+<h2 id="answer">Quand l'ordinateur vous double</h2>
+<p>Quand l'adversaire double, le videau proposé est affiché sur la moitié gauche du plateau. Deux boutons apparaissent sur la moitié droite&nbsp;:</p>
+<ul>
+  <li><span class="btn primary">Take</span> accepte le double. La partie continue à la nouvelle valeur. Vous possédez maintenant le videau.</li>
+  <li><span class="btn">Pass</span> abandonne la partie. Votre adversaire gagne les points de la partie à la valeur qu'avait le videau <em>avant</em> le double.</li>
+</ul>
+<p>La liste des coups de la partie indique les actions, par exemple <em>Double to 2</em>, puis <em>Take</em> ou <em>Pass</em>.</p>
+
+<h2 id="crawford">La partie Crawford</h2>
+<p>Cette règle n'existe que dans les matchs d'une longueur donnée.</p>
+<p>Quand un joueur est à un point de gagner le match, la partie suivante est la <strong>partie Crawford</strong>. Pendant cette seule partie, personne ne peut doubler. Après la partie Crawford, le videau est de nouveau en jeu.</p>
+<p>L'étiquette <span class="ui">Crawford game</span> sur la carte du match s'allume pendant la partie Crawford. Le bouton <span class="ui">Double</span> n'apparaît pas.</p>
+
+<h2 id="jacoby">La règle Jacoby et les beavers</h2>
+<p>Ces deux règles comptent seulement dans les parties <span class="ui">Unlimited</span>. Dans une partie illimitée, il n'y a pas de longueur de match. Vous jouez pour des points, une partie à la fois.</p>
+<ul>
+  <li><strong>Jacoby.</strong> Quand cette règle est activée, les gammons et les backgammons ne comptent qu'après que le videau a été tourné. Si personne n'a doublé, un gammon compte comme une partie simple. Vous activez ou désactivez la règle avec l'option <span class="ui">Jacoby</span> sur l'écran Play. L'option n'est affichée que lorsque la longueur du match est <span class="ui">Unlimited</span>.</li>
+  <li><strong>Beaver.</strong> Un beaver signifie que vous acceptez un double et redoublez aussitôt, en gardant le videau. Votre adversaire doit alors prendre ou refuser le nouveau double. Un bouton <span class="ui">Beaver</span> peut apparaître à côté de <span class="ui">Take</span> et <span class="ui">Pass</span> quand les beavers sont permis par les règles. Il n'est affiché que dans les parties illimitées.</li>
+</ul>
+
+<h2 id="turn-off">Jouer sans le videau</h2>
+<p>Désactivez l'option <span class="ui">Cube</span> sur l'écran Play. Il n'y a alors ni videau ni bouton <span class="ui">Double</span>. Les parties valent 1 point, 2 pour un gammon et 3 pour un backgammon.</p>
+
+<h2 id="review">Les décisions de videau dans l'analyse</h2>
+<p>SHARK analyse aussi vos décisions de videau. Elles reçoivent les mêmes marques que les coups de pions. Voir <a href="05-analysis.html">Analyse</a> et <a href="07-move-marks.html">Marques des coups</a>.</p>
+<p>La carte d'analyse d'un double a deux options&nbsp;:</p>
+<ul>
+  <li><span class="ui">Double</span> (ou <span class="ui">Redouble</span> quand le videau est possédé)</li>
+  <li><span class="ui">No double</span></li>
+</ul>
+<p>L'option que vous avez choisie a un fond bleu. Sous chaque option, une petite note l'explique, par exemple <em>proper cube action, the opponent takes</em>. Pour une décision de prendre ou de refuser, les deux options sont <span class="ui">Take</span> et <span class="ui">Pass</span>.</p>
+
+<div class="pager"><a href="02-match-screen.html">&larr; 2. L'écran de match</a><a href="04-shark-bite.html">4. Shark Bite &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

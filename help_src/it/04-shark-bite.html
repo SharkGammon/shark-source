@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Shark Bite - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/04-shark-bite.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/04-shark-bite.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/04-shark-bite.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/04-shark-bite.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/04-shark-bite.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="it" aria-current="true">Italiano</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenuti dell'Help">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenuti</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primi passi</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La schermata del match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Giocare con il cubo</a></li>
+    <li><a href="04-shark-bite.html" class="current"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analisi</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Segni sulle mosse</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR e livelli di gioco</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>I bot</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>File</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Scorciatoie da tastiera</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career e Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ e Novità</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Shark Bite</h1>
+<p class="lead">Una modalità speciale dei dadi in cui un errore può essere punito con un tiro migliore per l'avversario.</p>
+
+<h2 id="what">Che cos'è Shark Bite</h2>
+<p>Con i dadi <strong>Normal</strong>, ogni tiro è casuale, come con dadi veri. La fortuna non si cura di quanto bene si gioca.</p>
+<p>Con <strong>Shark Bite</strong>, i dadi reagiscono al gioco. Quando si commette un Mistake o un Blunder, il tiro successivo dell'avversario non è del tutto casuale. Viene scelto tra i migliori tiri che l'avversario potrebbe ottenere in quella posizione.</p>
+<p>Le buone mosse non vengono premiate e per gli errori piccoli non cambia nulla. Vengono puniti solo gli errori più grandi.</p>
+<p>Shark Bite è facoltativo. È pensato per chi vuole una partita più tagliente. Per il backgammon ordinario, usare <span class="ui">Normal</span>.</p>
+
+<h2 id="turn-on">Come attivarlo</h2>
+<p>Ci sono due modi:</p>
+<ul>
+  <li>Nella schermata Play, aprire il menu <span class="ui">Dice</span> e scegliere <span class="ui">Shark Bite</span>.</li>
+  <li>In <span class="ui">Settings</span> &gt; <span class="ui">Game</span>, sotto <span class="ui">DICE</span>, impostare <span class="ui">Dice type</span> su <span class="ui">Shark Bite</span>. Il testo sotto la scelta dice <em>Punishes mistakes and blunders.</em></li>
+</ul>
+<p>Può essere attiva una sola modalità dei dadi alla volta. Se si attiva <span class="ui">Manual dice</span> o <span class="ui">Dice manipulation</span> nella stessa pagina di Settings, Shark Bite si disattiva. Vale anche il contrario. Nemmeno Shark Bite e <a href="04b-re-roll.html">Re-roll</a> possono essere attivi insieme.</p>
+
+<h2 id="rules">Le regole</h2>
+<p>Dopo ogni mossa delle pedine, SHARK esegue in silenzio un'analisi <strong>2-ply</strong> in background per misurare la dimensione dell'errore. Lo fa qualunque livello di analisi sia stato scelto. Classifica l'errore con le stesse tre soglie dell'analisi: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> e <span class="ui">Blunder</span>. Le soglie si possono vedere e cambiare in <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. Se vengono cambiate, cambia anche Shark Bite. Vedere <a href="07-move-marks.html#limits">Segni sulle mosse</a>.</p>
+<p>Poi SHARK guarda i 21 tiri diversi che l'avversario potrebbe ottenere dopo. Per esempio, 6-1 e 1-6 contano come un solo tiro. SHARK ordina i 21 tiri dal migliore al peggiore per l'avversario.</p>
+<table>
+  <tr><th>La propria mossa è stata</th><th>Il tiro successivo dell'avversario</th></tr>
+  <tr><td>Buona, o con un errore molto piccolo</td><td>Tiro casuale ordinario</td></tr>
+  <tr><td>Un <span class="tag tag-minor">Minor mistake</span></td><td>Tiro casuale ordinario</td></tr>
+  <tr><td>Un <span class="tag tag-mistake">Mistake</span></td><td>Scelto a caso tra i <strong>6 tiri migliori</strong> dei 21</td></tr>
+  <tr><td>Un <span class="tag tag-blunder">Blunder</span></td><td>Scelto a caso tra i <strong>3 tiri migliori</strong> dei 21</td></tr>
+</table>
+<p>Ogni tiro del gruppo ha la stessa probabilità di essere scelto. Quindi un blunder non dà sempre all'avversario il tiro migliore. Gli dà uno dei tre migliori.</p>
+
+<h3>Altri dettagli</h3>
+<ul>
+  <li><strong>Funziona per entrambi i lati.</strong> Si applica nello stesso modo a chi gioca e al computer o al bot.</li>
+  <li><strong>Contano solo le mosse delle pedine.</strong> Le decisioni sul cubo non cambiano mai i dadi.</li>
+  <li><strong>Il primo tiro di una partita</strong> è un tiro ordinario, perché non c'è una mossa precedente.</li>
+  <li><strong>Le mosse obbligate</strong> non sono mai errori. Danno un tiro ordinario.</li>
+  <li><strong>Durante la partita non se ne vede alcun segno.</strong> Non ci sono segni né messaggi. I dadi escono e basta. Quali tiri ha scelto Shark Bite si può vedere <a href="#analysis-card">dopo l'analisi del match</a>.</li>
+  <li><strong>Undo non cambia i dadi.</strong> Il pulsante <span class="btn">Undo</span> annulla solo le pedine mosse e non ancora confermate. Non tira mai di nuovo i dadi. Quindi Undo non serve a ottenere un tiro diverso.</li>
+  <li><strong>I match salvati</strong> conservano i dadi che sono stati tirati. Aprendo il match più tardi, ci sono gli stessi dadi. Un match giocato d'ora in poi ricorda anche quali tiri ha scelto Shark Bite. I match salvati in precedenza non hanno questa informazione.</li>
+</ul>
+
+<div class="note">
+  <div class="box-title">Da ricordare</div>
+  <p>Con Shark Bite attivo, una cattiva mossa può dare all'avversario un tiro molto buono. Anche l'avversario può essere punito nello stesso modo. La fortuna non è più puramente casuale. Shark Bite favorisce chi gioca bene. Il gioco attento viene premiato, perché chi commette pochi errori raramente regala all'avversario un tiro utile. Chi gioca male viene punito più spesso.</p>
+</div>
+
+<h2 id="analysis-card">Shark Bite nella scheda di analisi</h2>
+<p>Dopo aver analizzato un match, fare clic su una mossa. Se il tiro di quella mossa è stato scelto da Shark Bite, in alto nella <a href="05-analysis.html#card">scheda di analisi</a> compare un'etichetta blu scuro <span class="tag tag-sharkbite">Shark Bite</span>. Accanto c'è un piccolo riquadro blu scuro con un numero, per esempio <span class="die rank">4</span>. Poi viene il piccolo numero grigio della fortuna, come per ogni altro tiro. L'etichetta e il riquadro sostituiscono la solita etichetta di fortuna per quel tiro.</p>
+<ul>
+  <li>L'etichetta compare sulla mossa del giocatore <strong>che ha ottenuto il tiro</strong>. È il giocatore che è stato aiutato.</li>
+  <li>Il numero dice quanto era buono il tiro tra i 21 tiri. <span class="die rank">1</span> è il tiro migliore per quel giocatore. Un mistake dà un numero da 1 a 6. Un blunder dà un numero da 1 a 3.</li>
+  <li>Solo i tiri scelti da un gruppo hanno l'etichetta. Un tiro ordinario non ha etichetta.</li>
+  <li>Solo i match giocati d'ora in poi hanno l'etichetta. I match più vecchi mostrano le solite etichette di fortuna.</li>
+</ul>
+
+<div class="pager"><a href="03-playing-the-cube.html">&larr; 3. Giocare con il cubo</a><a href="04b-re-roll.html">5. Re-roll &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

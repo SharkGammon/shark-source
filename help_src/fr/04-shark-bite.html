@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Shark Bite - SHARK Aide</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Aide</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/04-shark-bite.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/04-shark-bite.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/04-shark-bite.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="fr" aria-current="true">Français</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/04-shark-bite.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/04-shark-bite.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Sommaire de l'aide">
+  <h2>SHARK Aide</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Sommaire</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Premiers pas</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>L'écran de match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Jouer avec le videau</a></li>
+    <li><a href="04-shark-bite.html" class="current"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marques des coups</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR et niveaux de jeu</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Les bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Fichiers</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Raccourcis clavier</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossaire</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career et Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ et Nouveautés</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Shark Bite</h1>
+<p class="lead">Un mode de dés spécial où une erreur peut être punie par un meilleur jet pour votre adversaire.</p>
+
+<h2 id="what">Ce qu'est Shark Bite</h2>
+<p>Avec les dés <strong>Normal</strong>, chaque jet est aléatoire, comme de vrais dés. La chance ne se soucie pas de la qualité de votre jeu.</p>
+<p>Avec <strong>Shark Bite</strong>, les dés réagissent à votre jeu. Quand vous faites une erreur ou un blunder, le prochain jet de votre adversaire n'est pas entièrement aléatoire. Il est choisi parmi les meilleurs jets que votre adversaire pourrait obtenir dans cette position.</p>
+<p>Les bons coups ne sont pas récompensés et rien ne change pour les petites erreurs. Seules les erreurs plus grosses sont punies.</p>
+<p>Shark Bite est facultatif. Il est destiné aux joueurs qui veulent une partie plus tranchante. Si vous voulez du backgammon ordinaire, utilisez <span class="ui">Normal</span>.</p>
+
+<h2 id="turn-on">Comment l'activer</h2>
+<p>Vous avez deux façons&nbsp;:</p>
+<ul>
+  <li>Sur l'écran Play, ouvrez le menu <span class="ui">Dice</span> et choisissez <span class="ui">Shark Bite</span>.</li>
+  <li>Dans <span class="ui">Settings</span> &gt; <span class="ui">Game</span>, sous <span class="ui">DICE</span>, réglez <span class="ui">Dice type</span> sur <span class="ui">Shark Bite</span>. Le texte sous le choix dit <em>Punishes mistakes and blunders.</em></li>
+</ul>
+<p>Un seul mode de dés peut être actif à la fois. Si vous activez <span class="ui">Manual dice</span> ou <span class="ui">Dice manipulation</span> sur la même page de Settings, Shark Bite se désactive. L'inverse est vrai aussi. Shark Bite et <a href="04b-re-roll.html">Re-roll</a> ne peuvent pas non plus être activés ensemble.</p>
+
+<h2 id="rules">Les règles</h2>
+<p>Après chaque coup de pions, SHARK lance discrètement en arrière-plan une analyse <strong>2-ply</strong> pour mesurer la taille de l'erreur. Il le fait quel que soit le niveau d'analyse que vous avez choisi. Il classe l'erreur avec les trois mêmes limites que l'analyse&nbsp;: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> et <span class="ui">Blunder</span>. Vous pouvez voir et changer les limites dans <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span>. Si vous les changez, Shark Bite change avec elles. Voir <a href="07-move-marks.html#limits">Marques des coups</a>.</p>
+<p>SHARK regarde ensuite les 21 jets différents que votre adversaire pourrait obtenir ensuite. Par exemple, 6-1 et 1-6 comptent pour un seul jet. SHARK classe les 21 jets du meilleur jet pour votre adversaire au pire.</p>
+<table>
+  <tr><th>Votre coup était</th><th>Le prochain jet de votre adversaire</th></tr>
+  <tr><td>Bon, ou une toute petite erreur</td><td>Jet aléatoire ordinaire</td></tr>
+  <tr><td>Une <span class="tag tag-minor">Minor mistake</span></td><td>Jet aléatoire ordinaire</td></tr>
+  <tr><td>Une <span class="tag tag-mistake">Mistake</span></td><td>Choisi au hasard parmi les <strong>6 meilleurs</strong> jets des 21</td></tr>
+  <tr><td>Un <span class="tag tag-blunder">Blunder</span></td><td>Choisi au hasard parmi les <strong>3 meilleurs</strong> jets des 21</td></tr>
+</table>
+<p>Chaque jet du groupe a la même chance d'être choisi. Un blunder ne donne donc pas toujours le meilleur jet à votre adversaire. Il lui donne l'un des trois meilleurs.</p>
+
+<h3>Plus de détails</h3>
+<ul>
+  <li><strong>Cela vaut pour les deux camps.</strong> Cela s'applique à vous et à l'ordinateur ou au bot de la même façon.</li>
+  <li><strong>Seuls les coups de pions comptent.</strong> Les décisions de videau ne changent jamais les dés.</li>
+  <li><strong>Le premier jet d'une partie</strong> est un jet ordinaire, car il n'y a pas de coup précédent.</li>
+  <li><strong>Les coups forcés</strong> ne sont jamais des erreurs. Ils donnent un jet ordinaire.</li>
+  <li><strong>Vous ne voyez aucun signe</strong> pendant la partie. Il n'y a ni marques ni messages. Les dés tombent, tout simplement. Vous pouvez voir quels jets Shark Bite a choisis <a href="#analysis-card">après l'analyse du match</a>.</li>
+  <li><strong>Undo ne change pas les dés.</strong> Le bouton <span class="btn">Undo</span> reprend seulement les pions que vous avez déplacés et pas encore confirmés. Il ne relance jamais les dés. Vous ne pouvez donc pas utiliser Undo pour obtenir un autre jet.</li>
+  <li><strong>Les matchs enregistrés</strong> gardent les dés qui ont été lancés. Quand vous rouvrez le match plus tard, les mêmes dés sont là. Un match que vous jouez à partir de maintenant se souvient aussi des jets que Shark Bite a choisis. Les matchs enregistrés plus tôt n'ont pas cette information.</li>
+</ul>
+
+<div class="note">
+  <div class="box-title">À retenir</div>
+  <p>Avec Shark Bite activé, un mauvais coup peut offrir un très bon jet à votre adversaire. Votre adversaire peut aussi être puni de la même façon. La chance n'est plus purement aléatoire. Shark Bite favorise le joueur qui joue bien. Le jeu soigné est récompensé, car un joueur qui fait peu d'erreurs donne rarement un jet utile à son adversaire. Un joueur qui joue mal est puni plus souvent.</p>
+</div>
+
+<h2 id="analysis-card">Shark Bite dans la carte d'analyse</h2>
+<p>Après avoir analysé un match, cliquez sur un coup. Si le jet de ce coup a été choisi par Shark Bite, le haut de la <a href="05-analysis.html#card">carte d'analyse</a> montre une étiquette bleu foncé <span class="tag tag-sharkbite">Shark Bite</span>. À côté se trouve une petite case bleu foncé avec un nombre, par exemple <span class="die rank">4</span>. Vient ensuite le petit nombre gris de chance, comme pour tout autre jet. L'étiquette et la case remplacent l'étiquette de chance habituelle pour ce jet.</p>
+<ul>
+  <li>L'étiquette apparaît sur le coup du joueur <strong>qui a reçu le jet</strong>. C'est le joueur qui a été aidé.</li>
+  <li>Le nombre dit à quel point le jet était bon parmi les 21 jets. <span class="die rank">1</span> est le meilleur jet pour ce joueur. Une Mistake donne un nombre de 1 à 6. Un Blunder donne un nombre de 1 à 3.</li>
+  <li>Seuls les jets qui ont été choisis dans un groupe ont l'étiquette. Un jet ordinaire n'a pas d'étiquette.</li>
+  <li>Seuls les matchs que vous jouez à partir de maintenant ont l'étiquette. Les matchs plus anciens montrent les étiquettes de chance habituelles.</li>
+</ul>
+
+<div class="pager"><a href="03-playing-the-cube.html">&larr; 3. Jouer avec le videau</a><a href="04b-re-roll.html">5. Re-roll &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

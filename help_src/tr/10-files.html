@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Dosyalar - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/10-files.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/10-files.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/10-files.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/10-files.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/10-files.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html" class="current"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Dosyalar</h1>
+<p class="lead">Bir maç nasıl kaydedilir, yeniden açılır ve dışarı gönderilir.</p>
+
+<h2 id="kinds">Bir dosya neyi saklar</h2>
+<p>SHARK bir maçı kendi dosya türünde kaydeder. Dosya adı <span class="ui">.sgf</span> ile biter. Programda bu türe <strong>SHARK File</strong> denir. Dosya tüm maçı saklar: oyuncuları, skoru, her atışı ve her hamleyi. Maçı kaydetmeden önce analiz ettiyseniz dosya analizi de saklar.</p>
+<p>SHARK ayrıca <span class="ui">.mat</span> maç dosyalarını içe ve dışa aktarabilir.</p>
+<p>Program başka dosya türlerini de tanır. Bu Yardım henüz onları kapsamıyor.</p>
+
+<h2 id="folder">Matches klasörü</h2>
+<p>Open ve Save pencereleri <strong>Matches klasöründe</strong> başlar. Bu klasörü <span class="ui">Settings</span> &gt; <span class="ui">General</span> içinde, <span class="ui">FILES</span> bölümünde seçersiniz. Oradaki metin şunu söyler: <em>The folder where the Open and Save windows start.</em></p>
+
+<h2 id="save">Bir maçı kaydetmek</h2>
+<p>Kaydetmenin şu yolları vardır:</p>
+<ul>
+  <li>Bir maç sırasında <span class="ui">Ctrl+S</span> tuşlarına basın. Pencerenin adı <span class="ui">Save or export to file</span>'dır. <a href="#export">Dışa aktarmak</a> bölümündeki pencereyle aynıdır.</li>
+  <li>İnceleme düzeninde <span class="ui">Files</span> menüsünü açın ve <span class="ui">Save...</span> seçeneğini seçin. Pencerenin adı <span class="ui">Save to file</span>'dır.</li>
+</ul>
+<p><span class="ui">Save to file</span> penceresinin şu bölümleri vardır:</p>
+<table>
+  <tr><th>Bölüm</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Name</span></td><td>Dosyanın adı. SHARK sizin için bir ad önerir. <span class="ui">.sgf</span> ile biter.</td></tr>
+  <tr><td>Klasör listesi</td><td>Dosyanın gideceği klasörü seçin.</td></tr>
+  <tr><td><span class="ui">match</span></td><td><span class="ui">match</span>, <span class="ui">game</span> ve <span class="ui">position</span> içeren bir liste. Neyi kaydetmek istediğinizi seçin: tüm maçı, yalnızca baktığınız oyunu ya da yalnızca tahtadaki konumu.</td></tr>
+  <tr><td><span class="ui">SHARK File</span></td><td>Dosya türü.</td></tr>
+  <tr><td><span class="ui">Update extension</span></td><td>Açıkken adın sonu, dosya türüne uyacak şekilde kendiliğinden değişir.</td></tr>
+</table>
+<p>Dosyayı kaydetmek için <span class="ui">Save</span>, pencereyi kapatmak için <span class="ui">Cancel</span> butonuna tıklayın.</p>
+
+<h2 id="open">Bir dosyayı açmak</h2>
+<p>Open penceresini açmanın şu yolları vardır:</p>
+<ul>
+  <li>Başlangıç ekranında <span class="ui">Analyze</span> butonuna tıklayın.</li>
+  <li>İnceleme düzeninde <span class="ui">Files</span> menüsünü açın ve <span class="ui">Open...</span> seçeneğini seçin.</li>
+  <li><span class="ui">Ctrl+O</span> tuşlarına basın.</li>
+</ul>
+<p>Pencerenin adı <span class="ui">Open backgammon file</span>'dır. Bir dosya seçin ve <span class="ui">Open</span> butonuna tıklayın. Maç <a href="02-match-screen.html#after">inceleme düzeninde</a> açılır. Oradan <span class="btn primary">Analyze</span> veya <span class="btn">Game Review</span> butonuna tıklayabilirsiniz. Bkz. <a href="05-analysis.html">Analiz</a>.</p>
+<p>Pencerenin altında:</p>
+<ul>
+  <li><span class="ui">Open as</span>, <span class="ui">Automatic</span> olarak ayarlıdır. SHARK dosyaya bakar ve türünü kendisi bulur. Onu <span class="ui">Automatic</span> olarak bırakın.</li>
+  <li><span class="ui">Selected file type</span>, tıkladığınız dosya için SHARK'ın bulduğu türü gösterir. Bir SHARK dosyası için <span class="ui">SHARK File</span> yazar.</li>
+  <li>Sağdaki listede <span class="ui">Supported files</span> ve <span class="ui">All Files</span> ve daha fazlası vardır. Yalnızca o dosyaları göstermek için birini seçin.</li>
+</ul>
+<p><span class="ui">Open as</span> <span class="ui">Automatic</span> durumundayken ve SHARK dosyayı tanımadığında <span class="ui">Open</span> butonu gri kalır.</p>
+
+<h2 id="export">Dışa aktarmak</h2>
+<p>Bir maçı, bir oyunu ya da bir konumu dışarı göndermek için inceleme düzeninde <span class="ui">Files</span> menüsünü açın ve <span class="ui">Export...</span> seçeneğini seçin. <span class="ui">Ctrl+S</span> tuşlarına da basabilirsiniz. Pencerenin adı <span class="ui">Save or export to file</span>'dır. Save penceresine benzer. Dosya adını, klasörü, neyin dışa aktarılacağını (<span class="ui">match</span>, <span class="ui">game</span> veya <span class="ui">position</span>) ve dosya türünü seçin.</p>
+<p>Seçtiğiniz dosya türü, seçtiğiniz şeyi içeremiyorsa <span class="ui">Save</span> butonu gri olur.</p>
+<p>Bu Yardım iki dosya türünü kapsar: <span class="ui">SHARK File</span> (<span class="ui">.sgf</span>) ve <span class="ui">.mat</span> maç dosyaları. Pencere başka türler de sunar. Onlar burada henüz kapsanmıyor.</p>
+
+<h2 id="ids">Bir konumu kopyalamak</h2>
+<p><strong>Position ID</strong>, tahtadaki pullar için kısa bir koddur. <strong>Match ID</strong>, maç durumu için, örneğin skor ve küp için kısa bir koddur. Onları panoya kopyalayıp başka bir yere yapıştırabilirsiniz.</p>
+<ul>
+  <li>İnceleme düzeninde <span class="ui">More</span> menüsünde <span class="ui">Copy position</span> vardır. Bkz. <a href="05-analysis.html#more">More menüsü</a>.</li>
+  <li>Bir oyun sürerken <span class="ui">Ctrl+P</span>, <span class="ui">Ctrl+M</span> ve <span class="ui">Ctrl+C</span> tuşları sırasıyla Position ID'yi, Match ID'yi ve ikisini birlikte kopyalar. <span class="ui">Ctrl+V</span> bir ID'yi yapıştırır. Bkz. <a href="11-keyboard-shortcuts.html">Klavye kısayolları</a>.</li>
+</ul>
+
+<h2 id="more-settings">Otomatik kayıt</h2>
+<p>SHARK sizin için ara sıra kaydedebilir. Ayarlar <span class="ui">Settings</span> &gt; <span class="ui">Advanced</span> &gt; <span class="ui">Files and saving</span> içindedir. Orada SHARK'ın bir dosyanın üzerine yazmadan önce sorup sormayacağını da seçebilirsiniz.</p>
+
+<div class="pager"><a href="09-the-bots.html">&larr; 10. Botlar</a><a href="11-keyboard-shortcuts.html">12. Klavye kısayolları &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

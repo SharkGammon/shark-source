@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. FAQ and What's new - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><span class="current" lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/14-faq-and-whats-new.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/14-faq-and-whats-new.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/14-faq-and-whats-new.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/14-faq-and-whats-new.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/14-faq-and-whats-new.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Help contents">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contents</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Getting started</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>The match screen</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Playing the cube</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analysis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Move marks</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR and playing levels</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>The bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Files</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Keyboard shortcuts</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossary</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career and Training</a></li>
+    <li><a href="14-faq-and-whats-new.html" class="current"><span class="num">15.</span>FAQ and What's new</a></li>
+  </ol>
+</nav>
+<main>
+<h1>FAQ and What's new</h1>
+<p class="lead">Answers to common questions, and the changes in each version.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3 id="q-roll">Why is there no Roll or Double button?</h3>
+<p>The buttons appear only at the start of your turn, and only when you may double. If <span class="ui">Auto Roll</span> is on, your dice are rolled for you and you cannot double before you roll. The cube must also be on, and the game must not be a Crawford game. See <a href="03-playing-the-cube.html#double">Doubling</a>.</p>
+
+<h3 id="q-undo">Can I take back a move after I confirmed it?</h3>
+<p>No. The <span class="btn">Undo</span> button takes back only the checkers you moved and have not confirmed yet. See <a href="01-getting-started.html#moving">Getting started</a>.</p>
+
+<h3 id="q-hint">How do I get help with a move?</h3>
+<p>Click <span class="ui">Hint</span> above the board, or press <span class="ui">Ctrl+H</span>. A window shows the best moves for your roll. See <a href="01-getting-started.html#hint">The Hint window</a>.</p>
+
+<h3 id="q-cube64">Why does the cube show 64?</h3>
+<p>That is only how an unowned cube looks. The value of the game is 1. After a double, the cube shows its real value. See <a href="03-playing-the-cube.html#owning">Who owns the cube</a>.</p>
+
+<h3 id="q-slow">Why does the analysis take so long?</h3>
+<p>A stronger analysis level is slower. The standard level, 2-ply, is fast, and it already gives a very strong analysis. See <a href="05-analysis.html#times">How long does it take?</a></p>
+
+<h3 id="q-level">Which analysis level should I use?</h3>
+<p>Start with 2-ply, the standard choice. Choose a deeper level when you want a more careful analysis and you can wait. See <a href="05-analysis.html#levels">Analysis levels</a>.</p>
+
+<h3 id="q-great">Why does my old match show no Great or Brilliant moves?</h3>
+<p>These moves are counted only for matches analyzed with this version of SHARK. Open the match and click <span class="btn primary">Analyze</span> again. See <a href="06-game-review.html#overall">Game review</a>.</p>
+
+<h3 id="q-limits">I changed the mistake limits. Why do the marks look wrong?</h3>
+<p>SHARK uses the limits when it analyzes a match. After you change a limit, analyze the match again. See <a href="07-move-marks.html#change-limits">Changing the limits</a>.</p>
+
+<h3 id="q-luck">Does luck change my PR?</h3>
+<p>No. PR looks only at your decisions. See <a href="08-pr-and-levels.html#what-is-pr">What PR is</a>.</p>
+
+<h3 id="q-pr">Which PR is a good PR?</h3>
+<p>A lower PR is better. The table of playing levels shows what each PR means. See <a href="08-pr-and-levels.html#levels">Playing levels</a>.</p>
+
+<h3 id="q-bot">Why does a bot not play as well as its Median PR?</h3>
+<p>In a 1-point match, a bot may not play at its PR level. Play a match of at least 3 points. See <a href="09-the-bots.html">The bots</a>.</p>
+
+<h3 id="q-sharkbite">Can I see which rolls Shark Bite gave?</h3>
+<p>Yes, for matches you play from now on. After you analyze the match, the analysis card shows a dark blue <span class="tag tag-sharkbite">Shark Bite</span> tag for those rolls. See <a href="04-shark-bite.html#analysis-card">Shark Bite</a>.</p>
+
+<h3 id="q-reroll">How many re-rolls do I have in the Re-roll mode?</h3>
+<p>Each player has 3 re-rolls in each game. A new game starts with 3 again. After you roll, click <span class="btn">Re-roll</span> to throw the dice away and roll again, or <span class="btn primary">Confirm</span> to play them. The new dice are final. See <a href="04b-re-roll.html">Re-roll</a>.</p>
+
+<h3 id="q-open">Which files can I open and save?</h3>
+<p>SHARK saves and opens its own <span class="ui">.sgf</span> matches. It also imports and exports <span class="ui">.mat</span> match files. See <a href="10-files.html">Files</a>.</p>
+
+<h3 id="q-where">Where are my saved matches?</h3>
+<p>The Open and Save windows start in the Matches folder. You choose it in <span class="ui">Settings</span> &gt; <span class="ui">General</span>. See <a href="10-files.html#folder">Files</a>.</p>
+
+
+
+<h3 id="q-language">Can I change the language?</h3>
+<p>The program's own texts (buttons, menus and settings) are in English. The Help opens in your Windows language when a translation exists, and in English otherwise. To switch the language of the Help, use the language list at the top of every Help page.</p>
+
+<h3 id="q-keys">Where can I see all the keyboard shortcuts?</h3>
+<p>On <a href="11-keyboard-shortcuts.html">Keyboard shortcuts</a>.</p>
+
+<h3 id="q-comma">Why does the program show a comma in numbers?</h3>
+<p>The program writes numbers in the format of your Windows language. In some languages the decimal separator is a comma, for example 0,030 instead of 0.030. This Help writes numbers with a dot.</p>
+
+<h3 id="q-career">Are Career and Training available?</h3>
+<p>Not yet. See <a href="13-career-and-training.html">Career and Training</a>.</p>
+
+<h2 id="whats-new">What's new</h2>
+<p>This part will list the changes in each version of SHARK. This is the first version of the Help. It describes these parts of the program:</p>
+<ul>
+  <li>Matches against the computer or against one of 16 <a href="09-the-bots.html">bots</a>, with a doubling cube and the <a href="03-playing-the-cube.html">Crawford and Jacoby rules</a>.</li>
+  <li>The <a href="04-shark-bite.html">Shark Bite</a> and <a href="04b-re-roll.html">Re-roll</a> dice modes.</li>
+  <li><a href="05-analysis.html">Analysis</a> with the levels Instinct, Pulse, Wave, Deep, Fathom and Apex, and the <a href="06-game-review.html">Game Review</a>.</li>
+  <li><a href="07-move-marks.html">Move marks</a>, including Great move and Brilliant move, and the <a href="08-pr-and-levels.html">PR</a> with its playing levels.</li>
+  <li>A compact <a href="01-getting-started.html#hint">Hint window</a>.</li>
+  <li>The <a href="10-files.html">Files</a> window for saving, opening and exporting, and a list of <a href="11-keyboard-shortcuts.html">keyboard shortcuts</a>.</li>
+  <li>This Help is available in English, Turkish, German, French, Spanish and Italian.</li>
+</ul>
+
+<h3 id="coming-soon">Coming soon</h3>
+<div class="soon">
+  <div class="box-title">Coming soon</div>
+  <ul>
+    <li>Career and Training. See <a href="13-career-and-training.html">Career and Training</a>.</li>
+  </ul>
+</div>
+
+<div class="pager"><a href="13-career-and-training.html">&larr; 14. Career and Training</a><a href="index.html">Contents &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Game Review - SHARK Hilfe</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Hilfe</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/06-game-review.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/06-game-review.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="de" aria-current="true">Deutsch</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/06-game-review.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/06-game-review.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/06-game-review.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Hilfe-Inhalt">
+  <h2>SHARK Hilfe</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Inhalt</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Erste Schritte</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Der Match-Bildschirm</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Mit dem Doppelwürfel spielen</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analyse</a></li>
+    <li><a href="06-game-review.html" class="current"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Zugmarkierungen</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR und Spielstufen</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Die Bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dateien</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Tastenkürzel</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossar</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career und Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ und Neuigkeiten</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Game Review</h1>
+<p class="lead">Eine Zusammenfassung eines ganzen Matches oder eines einzelnen Spiels, mit einem genaueren Blick auf Fehler und Glück.</p>
+
+<h2 id="open">So öffnen Sie es</h2>
+<p>Das Game Review zeigt das Ergebnis einer <a href="05-analysis.html">Analyse</a>. Öffnen Sie es auf eine dieser Arten:</p>
+<ul>
+  <li>Klicken Sie in der Review-Ansicht über dem Brett auf <span class="btn">Game Review</span>.</li>
+  <li>Klicken Sie über dem Brett auf <span class="btn primary">Analyze</span>. Wenn die Analyse fertig ist, öffnet sich das Game Review von selbst.</li>
+  <li>Schalten Sie auf dem Play-Bildschirm <span class="ui">Analyze after match</span> ein. Das Game Review öffnet sich, wenn Ihr Match zu Ende ist.</li>
+</ul>
+<p>Das Game Review öffnet sich in einem eigenen Fenster über dem Brett. Klicken Sie auf <span class="ui">Back to board</span>, um es zu schließen.</p>
+
+<h2 id="summary">Die Zusammenfassung</h2>
+<p>Der erste Bildschirm ist die Zusammenfassung. Sie hat eine Spalte für jeden Spieler und eine Spalte in der Mitte.</p>
+
+<h3>Jeder Spieler</h3>
+<ul>
+  <li>Ein Bild und der Name.</li>
+  <li><span class="ui">Winner</span> oder <span class="ui">Loser</span> über dem Bild. Das wird nur angezeigt, wenn das Match oder das ausgewählte Spiel beendet ist. Der Gewinner hat einen goldenen Ring um das Bild.</li>
+  <li>Die <strong>Spielstufe</strong>, zum Beispiel <span class="ui">Expert</span> oder <span class="ui">Master</span>. Sie kommt aus dem PR. Siehe <a href="08-pr-and-levels.html">PR und Spielstufen</a>.</li>
+  <li>Der <strong>PR</strong> in großen Zahlen. Eine niedrigere Zahl ist besser.</li>
+  <li>Eine Krone neben dem besseren PR. Die Krone zeigt den Spieler, der besser gespielt hat. Das ist nicht immer der Gewinner des Matches, denn auch die Würfel entscheiden, wer gewinnt.</li>
+  <li>Das <strong>Glück</strong> des Spielers, in einem kleinen farbigen Label unter dem PR, zum Beispiel <em>-2.4 Unlucky</em> oder <em>+0.5 Average</em>. Das Label ist rot bei Pech, grün bei Glück und grau bei durchschnittlichem Glück. Wenn die Datei keine Glücksanalyse hat, wird die Glückszeile nicht angezeigt.</li>
+</ul>
+
+<h3>In der Mitte</h3>
+<ul>
+  <li>Der Spielstand des Matches, in zwei großen Kästen.</li>
+  <li>Die Wörter <span class="ui">Playing level</span>, <span class="ui">PR</span> und <span class="ui">Luck</span> als Überschriften der Zeilen.</li>
+  <li>Ein Balken zwischen den beiden PR-Zahlen. Der blaue Teil gehört dem Spieler mit dem besseren PR.</li>
+</ul>
+
+<h3>Ganzes Match oder ein Spiel</h3>
+<p>Unten im Fenster sind zwei Pfeile mit einem Label dazwischen. Das Label beginnt als <span class="ui">Whole match</span>. Klicken Sie auf den rechten Pfeil, um <span class="ui">Game 1</span> zu sehen, dann <span class="ui">Game 2</span> und so weiter. Klicken Sie auf den linken Pfeil, um zurückzugehen.</p>
+<p>Bei einem einzelnen Spiel bezieht sich alles im Fenster nur auf dieses Spiel. Der Spielstand zeigt das Ergebnis nach diesem Spiel.</p>
+
+<h2 id="details">Das Fenster Details</h2>
+<p>Klicken Sie oben rechts in der Zusammenfassung auf <span class="btn primary">Details</span>. Ein zweites Fenster mit weiteren Zahlen öffnet sich. Es hat oben vier Reiter: <span class="ui">Overall</span>, <span class="ui">Checker play</span>, <span class="ui">Cube play</span> und <span class="ui">Luck</span>.</p>
+<p>Die Pfeile unten funktionieren wie in der Zusammenfassung. Die Reiter folgen Ihrer Wahl des Spiels.</p>
+<p>Klicken Sie auf <span class="ui">Back to summary</span>, um das Fenster Details zu schließen. Die Zusammenfassung zeigt dann das Spiel, das Sie in Details gewählt haben.</p>
+
+<h3 id="overall">Overall</h3>
+<p>Dieser Reiter zeigt beide Spieler nebeneinander. Die Zeilen sind:</p>
+<table class="legend">
+  <tr><td><strong>PR</strong></td><td colspan="2">Der PR des ganzen Matches oder Spiels, für Spielzüge und Entscheidungen mit dem Doppelwürfel zusammen.</td></tr>
+  <tr><td><span class="mark mark-minor">?!</span></td><td><strong>Minor mistake</strong></td><td>Wie viele kleine Fehler der Spieler gemacht hat.</td></tr>
+  <tr><td><span class="mark mark-mistake">?</span></td><td><strong>Mistake</strong></td><td>Wie viele Fehler.</td></tr>
+  <tr><td><span class="mark mark-blunder">??</span></td><td><strong>Blunder</strong></td><td>Wie viele grobe Fehler.</td></tr>
+  <tr><td><span class="mark mark-great">!</span></td><td><strong>Great moves</strong></td><td>Wie viele großartige Züge der Spieler gefunden hat.</td></tr>
+  <tr><td><span class="mark mark-brilliant">!!</span></td><td><strong>Brilliant moves</strong></td><td>Wie viele brillante Züge der Spieler gefunden hat.</td></tr>
+  <tr><td><strong>Equity loss</strong></td><td colspan="2">Die gesamte Equity, die der Spieler durch Fehler abgegeben hat, zusammengerechnet. In einem Match mit fester Länge zeigt eine zweite Zahl in Klammern denselben Verlust als Prozentsatz der Gewinnchancen im Match.</td></tr>
+  <tr><td><strong>Playing level</strong></td><td colspan="2">Die Stufe, die zum PR gehört.</td></tr>
+</table>
+<p>Was die Markierungen bedeuten, wird unter <a href="07-move-marks.html">Zugmarkierungen</a> erklärt.</p>
+<div class="note">
+  <p>Great moves und Brilliant moves werden nur für Matches gezählt, die mit dieser Version von SHARK analysiert wurden. Wenn Sie ein älteres Match öffnen, analysieren Sie es noch einmal.</p>
+</div>
+
+<h3 id="checker-cube">Checker play und Cube play</h3>
+<p>Diese beiden Reiter teilen die Ergebnisse nach Art der Entscheidung auf. Jeder Reiter hat dieselben Zeilen wie <span class="ui">Overall</span>, ohne <span class="ui">Great moves</span> und <span class="ui">Brilliant moves</span>.</p>
+<ul>
+  <li><span class="ui">Checker play</span>: PR und Fehler nur der Spielzüge.</li>
+  <li><span class="ui">Cube play</span>: PR und Fehler nur der Entscheidungen mit dem Doppelwürfel.</li>
+</ul>
+<p>Wenn ein Spieler auf einem Reiter keine gezählten Entscheidungen hat, zeigen der PR und die Spielstufe <em>n/a</em>.</p>
+
+<h3 id="luck">Luck</h3>
+<p>Dieser Reiter zeigt das Glück jedes Spielers.</p>
+<ul>
+  <li><strong>Luck rating.</strong> Eine Zahl für jeden Spieler, mit einem Wort darunter. Die Zahl liegt um 0, wenn das Glück etwa durchschnittlich war. Eine positive Zahl bedeutet einen Spieler mit Glück. Eine negative Zahl bedeutet einen Spieler mit Pech. Das Wort fasst es zusammen: <em>Extremely lucky</em>, <em>Very lucky</em>, <em>Lucky</em>, <em>Average</em>, <em>Unlucky</em>, <em>Very unlucky</em> oder <em>Extremely unlucky</em>.</li>
+  <li><strong>Very lucky rolls, Lucky rolls, Unlucky rolls, Very unlucky rolls.</strong> Wie viele Würfe jeder Art der Spieler hatte.</li>
+</ul>
+<p>Dieselben Würfe haben in der Analysekarte <a href="07-move-marks.html#luck">Glücks-Labels</a>.</p>
+
+<h2 id="why">Das Review nutzen</h2>
+<p>So nutzen Sie das Game Review gut:</p>
+<ol>
+  <li>Sehen Sie sich den PR und die Spielstufe jedes Spielers an.</li>
+  <li>Öffnen Sie <span class="ui">Details</span> und sehen Sie sich die Zahl der groben Fehler und Fehler an.</li>
+  <li>Klicken Sie auf <span class="ui">Back to board</span>. Suchen Sie in der Zugliste die Markierungen. Klicken Sie auf jeden groben Fehler und lesen Sie seine Analysekarte.</li>
+</ol>
+<p>Vergleichen Sie PR und Glück zusammen. Ein Match kann durch Pech verloren gehen, auch wenn Sie gut gespielt haben. Der PR zeigt, wie gut Sie gespielt haben, und die Luck rating zeigt, wie die Würfel Sie behandelt haben.</p>
+
+<div class="pager"><a href="05-analysis.html">&larr; 6. Analyse</a><a href="07-move-marks.html">8. Zugmarkierungen &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

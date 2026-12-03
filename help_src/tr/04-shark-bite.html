@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Shark Bite - SHARK Yardım</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Yardım</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/04-shark-bite.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="tr" aria-current="true">Türkçe</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/04-shark-bite.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/04-shark-bite.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/04-shark-bite.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/04-shark-bite.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Yardım içindekiler">
+  <h2>SHARK Yardım</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>İçindekiler</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Başlarken</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>Maç ekranı</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Küp ile oynamak</a></li>
+    <li><a href="04-shark-bite.html" class="current"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analiz</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Hamle işaretleri</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR ve oyun seviyeleri</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Botlar</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Dosyalar</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Klavye kısayolları</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Sözlük</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career ve Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>SSS ve Yenilikler</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Shark Bite</h1>
+<p class="lead">Bir hatanın, rakibinize daha iyi bir zarla cezalandırılabildiği özel bir zar modu.</p>
+
+<h2 id="what">Shark Bite nedir</h2>
+<p><strong>Normal</strong> zarlarda her atış, gerçek zarlarda olduğu gibi rastgeledir. Şans, ne kadar iyi oynadığınızı umursamaz.</p>
+<p><strong>Shark Bite</strong> ile zarlar oyununuza tepki verir. Bir hata ya da blunder yaptığınızda rakibinizin bir sonraki atışı tamamen rastgele değildir. Rakibinizin o konumda alabileceği en iyi atışlar arasından seçilir.</p>
+<p>İyi hamleler ödüllendirilmez ve küçük hatalarda hiçbir şey değişmez. Yalnızca daha büyük hatalar cezalandırılır.</p>
+<p>Shark Bite isteğe bağlıdır. Daha sert bir oyun isteyen oyuncular içindir. Sıradan tavla istiyorsanız <span class="ui">Normal</span> seçeneğini kullanın.</p>
+
+<h2 id="turn-on">Nasıl açılır</h2>
+<p>İki yolu vardır:</p>
+<ul>
+  <li>Play ekranında <span class="ui">Dice</span> menüsünü açın ve <span class="ui">Shark Bite</span> seçeneğini seçin.</li>
+  <li><span class="ui">Settings</span> &gt; <span class="ui">Game</span> içinde, <span class="ui">DICE</span> başlığı altında <span class="ui">Dice type</span> ayarını <span class="ui">Shark Bite</span> yapın. Seçimin altındaki metin şunu söyler: <em>Punishes mistakes and blunders.</em></li>
+</ul>
+<p>Aynı anda yalnızca bir zar modu etkin olabilir. Aynı Settings sayfasında <span class="ui">Manual dice</span> veya <span class="ui">Dice manipulation</span> seçeneğini açarsanız Shark Bite kapanır. Tersi de aynı şekilde geçerlidir. Shark Bite ve <a href="04b-re-roll.html">Re-roll</a> da birlikte açık olamaz.</p>
+
+<h2 id="rules">Kurallar</h2>
+<p>Her pul hamlesinden sonra SHARK, hatanın büyüklüğünü ölçmek için arka planda sessizce <strong>2-ply</strong> bir analiz çalıştırır. Bunu, hangi analiz seviyesini seçmiş olursanız olun yapar. Hatayı, analizle aynı üç sınıra göre sınıflandırır: <span class="ui">Minor mistake</span>, <span class="ui">Mistake</span> ve <span class="ui">Blunder</span>. Sınırları <span class="ui">Settings</span> &gt; <span class="ui">Analysis</span> bölümünde görebilir ve değiştirebilirsiniz. Onları değiştirirseniz Shark Bite de onlarla birlikte değişir. Bkz. <a href="07-move-marks.html#limits">Hamle işaretleri</a>.</p>
+<p>Sonra SHARK, rakibinizin bir sonraki alabileceği 21 farklı atışa bakar. Örneğin 6-1 ve 1-6 tek atış sayılır. SHARK, 21 atışı rakibiniz için en iyiden en kötüye doğru sıralar.</p>
+<table>
+  <tr><th>Hamleniz</th><th>Rakibinizin bir sonraki atışı</th></tr>
+  <tr><td>İyi ya da çok küçük bir hata</td><td>Sıradan rastgele atış</td></tr>
+  <tr><td>Bir <span class="tag tag-minor">Minor mistake</span></td><td>Sıradan rastgele atış</td></tr>
+  <tr><td>Bir <span class="tag tag-mistake">Mistake</span></td><td>21 atışın <strong>en iyi 6</strong> atışı arasından rastgele seçilir</td></tr>
+  <tr><td>Bir <span class="tag tag-blunder">Blunder</span></td><td>21 atışın <strong>en iyi 3</strong> atışı arasından rastgele seçilir</td></tr>
+</table>
+<p>Gruptaki her atışın seçilme şansı aynıdır. Yani bir blunder, rakibinize her zaman en iyi atışı vermez. En iyi üçünden birini verir.</p>
+
+<h3>Daha fazla ayrıntı</h3>
+<ul>
+  <li><strong>İki taraf için de çalışır.</strong> Size ve bilgisayara ya da bota aynı şekilde uygulanır.</li>
+  <li><strong>Yalnızca pul hamleleri sayılır.</strong> Küp kararları zarları asla değiştirmez.</li>
+  <li><strong>Bir oyunun ilk atışı</strong> sıradan bir atıştır, çünkü öncesinde bir hamle yoktur.</li>
+  <li><strong>Zorunlu hamleler</strong> asla hata sayılmaz. Sıradan bir atış verirler.</li>
+  <li><strong>Oyun sırasında bunun hiçbir belirtisini görmezsiniz.</strong> İşaret de mesaj da yoktur. Zarlar öylece gelir. Shark Bite'ın hangi atışları seçtiğini <a href="#analysis-card">maç analiz edildikten sonra</a> görebilirsiniz.</li>
+  <li><strong>Undo zarları değiştirmez.</strong> <span class="btn">Undo</span> butonu yalnızca oynattığınız ve henüz onaylamadığınız pulları geri alır. Zarları asla yeniden atmaz. Yani farklı bir atış almak için Undo kullanamazsınız.</li>
+  <li><strong>Kaydedilen maçlar</strong> atılan zarları saklar. Maçı sonra açtığınızda aynı zarlar oradadır. Bundan sonra oynadığınız bir maç, Shark Bite'ın hangi atışları seçtiğini de hatırlar. Daha önce kaydedilen maçlarda bu bilgi yoktur.</li>
+</ul>
+
+<div class="note">
+  <div class="box-title">Unutmayın</div>
+  <p>Shark Bite açıkken kötü bir hamle, rakibinize çok iyi bir atış verebilir. Rakibiniz de aynı şekilde cezalandırılabilir. Şans artık tamamen rastgele değildir. Shark Bite iyi oynayan oyuncudan yanadır. Dikkatli oyun ödüllendirilir, çünkü az hata yapan bir oyuncu rakibine nadiren yardımcı bir atış verir. Kötü oynayan oyuncu ise daha sık cezalandırılır.</p>
+</div>
+
+<h2 id="analysis-card">Analiz kartında Shark Bite</h2>
+<p>Bir maçı analiz ettikten sonra bir hamleye tıklayın. O hamlenin atışı Shark Bite tarafından seçildiyse <a href="05-analysis.html#card">analiz kartının</a> üstünde koyu mavi bir <span class="tag tag-sharkbite">Shark Bite</span> etiketi görünür. Yanında içinde sayı olan küçük, koyu mavi bir kutu vardır, örneğin <span class="die rank">4</span>. Ondan sonra, diğer her atışta olduğu gibi küçük gri şans sayısı gelir. Etiket ve kutu, o atış için olağan şans etiketinin yerini alır.</p>
+<ul>
+  <li>Etiket, <strong>atışı alan</strong> oyuncunun hamlesinde görünür. Yani yardım gören oyuncudur.</li>
+  <li>Sayı, atışın 21 atış arasında ne kadar iyi olduğunu söyler. <span class="die rank">1</span>, o oyuncu için en iyi atıştır. Bir mistake 1 ile 6 arasında bir sayı verir. Bir blunder 1 ile 3 arasında bir sayı verir.</li>
+  <li>Etiketi yalnızca bir gruptan seçilen atışlar taşır. Sıradan bir atışta etiket yoktur.</li>
+  <li>Etiketi yalnızca bundan sonra oynadığınız maçlar taşır. Eski maçlarda olağan şans etiketleri görünür.</li>
+</ul>
+
+<div class="pager"><a href="03-playing-the-cube.html">&larr; 3. Küp ile oynamak</a><a href="04b-re-roll.html">5. Re-roll &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

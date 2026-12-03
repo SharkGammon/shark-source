@@ -1,0 +1,1565 @@
+/*
+ * Copyright (C) 2016 Jeremy Moore <jmoore@ieee.org>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/*
+ * SHARK THEME (UI step 1, see docs\ui_design.txt Part 3). Colours only, no layout changes.
+ *   Deep #042C53  Navy #0C447C  Shark blue #185FA5  Sky #B5D4F4  Foam #E6F1FB  White
+ *   Meaning colours (move quality tags etc.) stay in the rules further below.
+ * The original GNU rules follow after this block and keep working unchanged.
+ */
+
+/* ---- base: window colour, text colour, font ---- */
+window {
+    background-color: #E6F1FB;
+    color: #0C447C;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* dialogs showed a white background in the first test: set it explicitly */
+window.background, window.dialog, dialog, messagedialog, .background {
+    background-color: #E6F1FB;
+}
+
+/* ---- buttons: secondary by default (white, thin Sky border, pill) ---- */
+button {
+    background-image: none;
+    background-color: #FFFFFF;
+    color: #0C447C;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 4px 14px;
+}
+
+button:hover {
+    background-color: #E6F1FB;
+    border-color: #185FA5;
+}
+
+button:active, button:checked {
+    background-color: #B5D4F4;
+    color: #042C53;
+}
+
+button:disabled {
+    background-color: #DCE9F7;
+    color: #8AA9C9;
+    border-color: #DCE9F7;
+}
+
+/* primary: filled Shark blue (dialog default button, "suggested" buttons) */
+button.suggested-action,
+button.default {
+    background-color: #185FA5;
+    color: #FFFFFF;
+    border-color: #185FA5;
+}
+
+button.suggested-action:hover,
+button.default:hover {
+    background-color: #0C447C;
+    border-color: #0C447C;
+}
+
+button.suggested-action:disabled,
+button.default:disabled {
+    background-color: #DCE9F7;
+    color: #8AA9C9;
+    border-color: #DCE9F7;
+}
+
+/* danger: red tint */
+button.destructive-action {
+    background-color: #F7C1C1;
+    color: #791F1F;
+    border-color: #F7C1C1;
+}
+
+button.destructive-action:hover {
+    background-color: #F2A9A9;
+    border-color: #F2A9A9;
+}
+
+/* ghost: toolbar buttons are text/icon only until hovered */
+toolbar button {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+toolbar button:hover {
+    background-color: #B5D4F4;
+    border-color: transparent;
+}
+
+/* bigger click targets for the main buttons (Undo, Hint, Resign, Save, ...) */
+toolbar toolitem > button {
+    border-radius: 14px;
+    padding: 8px 12px;
+    min-width: 48px;
+}
+
+toolbar button:disabled {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* "More" menu button at the right end of the toolbar: a normal secondary pill */
+toolbar toolitem > button.gnubg-more-button {
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    padding: 5px 20px;
+    min-width: 0;
+}
+
+toolbar button.gnubg-more-button:hover {
+    background-color: #E6F1FB;
+    border-color: #185FA5;
+}
+
+/* Analyze / Game Review above the board (analysis layout): the same pills as Roll / Double on the board */
+button.gnubg-top-button {
+    background-color: #FFFFFF;
+    background-image: none;
+    border: 2px solid #185FA5;
+    border-radius: 999px;
+    padding: 8px 26px;
+    min-width: 0;
+    min-height: 0;
+    color: #185FA5;
+    font-size: 12pt;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+button.gnubg-top-button:hover {
+    background-color: #E6F1FB;
+}
+
+button.gnubg-top-main {
+    background-color: #185FA5;
+    color: #FFFFFF;
+}
+
+button.gnubg-top-main:hover {
+    background-color: #0C447C;
+}
+
+/* special buttons keep a calmer shape */
+combobox button {
+    border-radius: 10px;
+}
+
+/* no extra dotted focus frame around drop-down boxes */
+combobox button:focus, combobox:focus, combobox button:focus:hover {
+    outline: none;
+    outline-width: 0;
+}
+
+spinbutton button {
+    border-radius: 0;
+    border-width: 0;
+    background-color: transparent;
+    padding: 2px 6px;
+}
+
+treeview header button {
+    border-radius: 0;
+    background-color: #B5D4F4;
+    color: #0C447C;
+    border: none;
+    border-bottom: 1px solid #185FA5;
+    border-right: 1px solid #E6F1FB;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+.linked > button {
+    border-radius: 0;
+}
+
+.linked > button:first-child {
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+}
+
+.linked > button:last-child {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+}
+
+/* ---- left menu (UI step 2a): dark Deep column, ghost buttons, selected = Shark blue ---- */
+.gnubg-leftmenu {
+    background-color: #042C53;
+    padding: 10px;
+}
+
+.gnubg-leftmenu button {
+    background-color: transparent;
+    color: #B5D4F4;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-weight: 600;
+}
+
+.gnubg-leftmenu button:hover {
+    background-color: #0C447C;
+    color: #FFFFFF;
+}
+
+.gnubg-leftmenu button:checked {
+    background-color: #185FA5;
+    color: #FFFFFF;
+}
+
+.gnubg-leftmenu button:disabled {
+    background-color: transparent;
+    color: #4F7AA6;
+}
+
+/* Home (top) and Settings (bottom) of the left menu: big, centred, with a thin line between them and the rest */
+.gnubg-leftmenu button.gnubg-leftbig {
+    font-size: 15pt;
+    padding: 12px 14px;
+}
+
+.gnubg-leftline {
+    background-color: #1D4A78;
+    min-height: 1px;
+}
+
+/* quick settings in the left menu: caption, labels, switches and the animation box on the dark column */
+.gnubg-leftmenu-caption {
+    color: #6E97C4;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.gnubg-leftmenu label {
+    color: #CFE3F8;
+}
+
+.gnubg-qs-label {
+    font-size: 11.5pt;
+}
+
+.gnubg-leftmenu switch {
+    background-color: #3A5878;
+    min-width: 46px;
+    min-height: 24px;
+}
+
+/* the handle that closes and opens the left panel: a strip with a bright blue tab in the middle */
+.gnubg-leftstrip {
+    background-color: #03223F;
+}
+
+.gnubg-lefthandle {
+    background-color: #2F7FD1;
+    background-image: none;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    min-width: 24px;
+    min-height: 84px;
+    padding: 0;
+    font-size: 22pt;
+    font-weight: 700;
+}
+
+.gnubg-lefthandle:hover {
+    background-color: #5AA0EC;
+}
+
+.gnubg-leftmenu switch:checked {
+    background-color: #2F7FD1;
+}
+
+.gnubg-leftmenu combobox button {
+    background-color: #0C447C;
+    color: #FFFFFF;
+    padding: 2px 8px;
+    font-weight: 400;
+    border-radius: 8px;
+}
+
+/* ---- right panel as cards (UI step 2c) ---- */
+.gnubg-panel-pane {
+    padding: 8px;
+}
+
+.gnubg-card {
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 14px;
+    margin: 4px 0;
+}
+
+/* ---- quality tags in the analysis card (words; colours match the dots of the move list) ---- */
+.gnubg-tag {
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 10pt;
+    font-weight: 600;
+}
+
+.gnubg-tag-best {
+    background-color: #2FB365;
+    color: #06361B;
+}
+
+.gnubg-tag-great {
+    background-color: #749BBF;
+    color: #102A40;
+}
+
+.gnubg-tag-brilliant {
+    background-color: #26C2A3;
+    color: #04342C;
+}
+
+.gnubg-tag-minor {
+    background-color: #F2D13A;
+    color: #3D3200;
+}
+
+.gnubg-tag-mistake {
+    background-color: #F08A24;
+    color: #4A2300;
+}
+
+.gnubg-tag-blunder {
+    background-color: #E03B3B;
+    color: #FFFFFF;
+}
+
+/* ---- player cards (left of the board): big score / cube numbers ---- */
+.gnubg-score {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #0C447C;
+}
+
+.gnubg-playername {
+    font-size: 13pt;
+    font-weight: 600;
+    color: #042C53;
+}
+
+.gnubg-pips {
+    font-size: 12pt;
+    color: #0C447C;
+}
+
+/* match card: as high as a player card, the match length very large */
+.gnubg-matchcap {
+    font-size: 12pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #4A6B8C;
+}
+.gnubg-matchcap-small {
+    font-size: 12pt;
+    color: #4A6B8C;
+}
+.gnubg-matchnum {
+    font-size: 38pt;
+    font-weight: 700;
+    color: #0C447C;
+}
+.gnubg-matchnum-small {
+    font-size: 22pt;
+}
+/* "Crawford game" / "Jacoby" of the match card: a pill without a tick box.  Pale when it is off, solid blue with white
+ * letters when it is on.  (The check button is only read-only outside Edit mode, so it is "disabled" all the time:
+ * the theme's pale look for disabled widgets is switched off here.) */
+.gnubg-crawford,
+.gnubg-crawford:disabled {
+    opacity: 1;
+    background-color: #EEF4FB;
+    background-image: none;
+    border: none;
+    border-radius: 999px;
+    box-shadow: none;
+    padding: 5px 18px 5px 4px;      /* (the hidden tick box leaves a gap on the left: the text is centred this way) */
+    min-height: 0;
+}
+
+.gnubg-crawford:checked,
+.gnubg-crawford:checked:disabled {
+    background-color: #185FA5;
+}
+
+.gnubg-crawford check,
+.gnubg-crawford:disabled check {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    -gtk-icon-source: none;
+}
+
+.gnubg-crawford label,
+.gnubg-crawford:disabled label {
+    opacity: 1;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #A7BAD0;
+}
+
+.gnubg-crawford:checked label,
+.gnubg-crawford:checked:disabled label {
+    color: #FFFFFF;
+}
+
+/* ---- start screen ---- */
+.gnubg-startpage {
+    background-color: #042C53;
+}
+
+.gnubg-start-title {
+    color: #FFFFFF;
+    font-size: 60pt;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.gnubg-start-tagline {
+    color: #E6F1FB;
+    font-size: 20pt;
+}
+
+.gnubg-start-note {
+    color: #8FB2D9;
+    font-size: 11pt;
+}
+
+button.gnubg-bigbutton {
+    background-color: #185FA5;
+    background-image: none;
+    border: 2px solid #185FA5;
+    border-radius: 14px;
+    padding: 6px 14px 14px 14px;
+    min-width: 150px;
+}
+
+button.gnubg-bigbutton:hover {
+    background-color: #2272BC;
+    border-color: #2272BC;
+}
+
+button.gnubg-bigbutton label.gnubg-big-title {
+    color: #FFFFFF;
+    font-size: 18pt;
+    font-weight: 600;
+}
+
+button.gnubg-bigbutton label.gnubg-big-sub {
+    color: #B5D4F4;
+    font-size: 11pt;
+}
+
+/* locked (Career, Training in the free build): dark fill, dashed Sky border, dimmed text, amber PRO tag */
+button.gnubg-bigbutton.gnubg-locked,
+button.gnubg-bigbutton.gnubg-locked:hover {
+    background-color: #0A2F57;
+    border: 2px dashed #B5D4F4;
+}
+
+button.gnubg-bigbutton.gnubg-locked label.gnubg-big-title,
+button.gnubg-bigbutton.gnubg-locked label.gnubg-big-sub {
+    color: #7FA3CC;
+}
+
+label.gnubg-pro-tag {
+    background-color: #FAC775;
+    color: #633806;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 9pt;
+    font-weight: 700;
+}
+
+button.gnubg-startsmall {
+    background-color: transparent;
+    background-image: none;
+    color: #B5D4F4;
+    border: 1px solid #5E8FC4;
+    border-radius: 999px;
+    padding: 6px 22px;
+}
+
+button.gnubg-startsmall:hover {
+    background-color: #0C447C;
+    color: #FFFFFF;
+    border-color: #B5D4F4;
+}
+
+.gnubg-start-note {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+button.gnubg-startsmall {
+    background-color: rgba(4, 44, 83, 0.65);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- Stop button (right end of the toolbar): red while a process runs, pale otherwise ---- */
+.gnubg-stopbutton {
+    background-color: #E03B3B;
+    border-radius: 999px;
+    padding: 6px 22px;
+}
+
+.gnubg-stopbutton:disabled {
+    background-color: #DCE9F7;
+}
+
+label.gnubg-stoplabel {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.gnubg-stopbutton:disabled label.gnubg-stoplabel {
+    color: #8AA9C9;
+}
+
+/* ---- Play screen ---- */
+.gnubg-flatpage {
+    background-color: #E6F1FB;
+}
+
+.gnubg-page-title {
+    color: #0C447C;
+    font-size: 22pt;
+    font-weight: 600;
+}
+
+frame.gnubg-playcard > border {
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 14px;
+}
+
+frame.gnubg-playcard-selected > border {
+    border: 2px solid #185FA5;
+}
+
+.gnubg-playcard-title {
+    color: #0C447C;
+    font-size: 20pt;
+    font-weight: 600;
+}
+
+.gnubg-playcard-text {
+    color: #0C447C;
+    font-size: 13pt;
+}
+
+button.gnubg-levelpill {
+    padding: 10px 22px;
+    font-size: 13pt;
+}
+
+.gnubg-playstrip combobox button {
+    padding: 10px 16px;
+    font-size: 13pt;
+}
+
+.gnubg-playstrip button.suggested-action,
+.gnubg-flatpage button.suggested-action {
+    padding: 14px 44px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+button.gnubg-levelpill:checked {
+    background-color: #185FA5;
+    color: #FFFFFF;
+    border-color: #185FA5;
+}
+
+/* ---- text fields ---- */
+entry, spinbutton {
+    background-image: none;
+    background-color: #FFFFFF;
+    color: #042C53;
+    border: 1px solid #B5D4F4;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+entry:focus, spinbutton:focus {
+    border-color: #185FA5;
+}
+
+entry:disabled, spinbutton:disabled {
+    background-color: #F1F6FC;
+    color: #8AA9C9;
+}
+
+spinbutton entry {
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+/* ---- check boxes and radio buttons: ON = Shark blue ---- */
+check, radio {
+    background-image: none;
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    box-shadow: none;
+    color: #FFFFFF;
+}
+
+check:checked, check:indeterminate,
+radio:checked, radio:indeterminate {
+    background-color: #185FA5;
+    border-color: #185FA5;
+    color: #FFFFFF;
+}
+
+check:disabled, radio:disabled {
+    background-color: #DCE9F7;
+    border-color: #DCE9F7;
+}
+
+/* ---- switches (GtkSwitch): OFF pale blue, ON Shark blue ---- */
+switch {
+    background-image: none;
+    background-color: #B5D4F4;
+    color: #0C447C;
+    border: none;
+    border-radius: 999px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+switch:checked {
+    background-color: #185FA5;
+    color: #FFFFFF;
+}
+
+switch:disabled {
+    background-color: #DCE9F7;
+}
+
+switch slider {
+    background-image: none;
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+switch:checked slider {
+    border-color: #185FA5;
+}
+
+/* ---- lists and tables: Sky header (above), light selected row ---- */
+treeview.view {
+    background-color: #FFFFFF;
+    color: #042C53;
+    border-color: #DCE9F7;
+}
+
+/* Hint window table (normal mode): larger text */
+treeview.gnubg-hint-table {
+    font-size: 15px;
+}
+
+treeview.view:selected,
+treeview.view:selected:focus {
+    background-color: #CFE3F7;
+    color: #042C53;
+}
+
+treeview.view:hover {
+    background-color: #F1F6FC;
+}
+
+textview text, iconview {
+    background-color: #FFFFFF;
+    color: #042C53;
+}
+
+/* ---- scrolled areas, frames, cards ---- */
+scrolledwindow {
+    border-color: #B5D4F4;
+}
+
+frame > border {
+    border: 1px solid #B5D4F4;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+}
+
+/* ---- notebooks: Shark blue line under the active tab ---- */
+notebook > header {
+    background-color: #E6F1FB;
+    border-color: #B5D4F4;
+}
+
+notebook > header > tabs > tab {
+    background-color: transparent;
+    color: #0C447C;
+    border-color: transparent;
+    padding: 4px 14px;
+}
+
+notebook > header > tabs > tab:checked {
+    background-color: #FFFFFF;
+    color: #185FA5;
+    font-weight: 600;
+}
+
+notebook > header.top > tabs > tab:checked {
+    box-shadow: inset 0 -3px #185FA5;
+}
+
+notebook > header.bottom > tabs > tab:checked {
+    box-shadow: inset 0 3px #185FA5;
+}
+
+/* analysis level button next to the Checker / Cube tabs */
+.gnubg-level-button {
+    background-image: none;
+    background-color: #FFFFFF;
+    color: #0C447C;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    padding: 2px 14px;
+    margin: 4px 8px;
+    font-weight: 600;
+}
+
+.gnubg-level-button:checked {
+    background-color: #CFE3F7;
+}
+
+/* header of the analysis card: dice, luck tag and value, the move played */
+.gnubg-die {
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 6px;
+    min-width: 22px;
+    min-height: 22px;
+    color: #042C53;
+    font-weight: 600;
+}
+
+.gnubg-luck {
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 10pt;
+    font-weight: 600;
+}
+
+.gnubg-luck-verylucky {
+    background-color: #7FB2EA;
+    color: #042C53;
+}
+
+.gnubg-luck-lucky {
+    background-color: #D6E8FA;
+    color: #0C447C;
+}
+
+.gnubg-luck-unlucky {
+    background-color: #E6E0F4;
+    color: #4A3A7A;
+}
+
+.gnubg-luck-veryunlucky {
+    background-color: #C9BDE8;
+    color: #2F2457;
+}
+
+/* Shark Bite: the tag and the rank box next to it, the same dark blue */
+.gnubg-sharkbite {
+    background-color: #0C447C;
+    color: #FFFFFF;
+}
+
+.gnubg-sharkbite-rank {
+    background-color: #0C447C;
+    border-color: #0C447C;
+    color: #FFFFFF;
+}
+
+.gnubg-luckvalue {
+    color: #5F7A94;
+    font-size: 10pt;
+}
+
+.gnubg-moved {
+    color: #5F7A94;
+}
+
+.gnubg-recordtitle {
+    color: #042C53;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.gnubg-movedtext {
+    color: #042C53;
+    font-weight: 700;
+}
+
+/* cube decision of the analysis card ("Cube" tab): rows like the candidate moves of the Checker tab */
+.gnubg-cuberow {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #DCE9F7;
+    border-left: 3px solid transparent;
+    padding: 8px 12px 8px 8px;
+}
+
+.gnubg-cuberow-played {
+    background-color: #CCE0F4;
+    border-left-color: #185FA5;
+}
+
+.gnubg-cuberank {
+    border-radius: 999px;
+    color: #5F7A94;
+    font-size: 11pt;
+}
+
+.gnubg-cuberank-played {
+    border: 1px solid #185FA5;
+    color: #185FA5;
+    font-weight: 600;
+}
+
+.gnubg-cubename {
+    color: #042C53;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.gnubg-cubeeq {
+    color: #5F7A94;
+    font-size: 11pt;
+}
+
+.gnubg-cubeeq-best {
+    color: #042C53;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.gnubg-cubenote {
+    color: #5F7A94;
+    font-size: 9pt;
+}
+
+/* the "Chances for ..." line under the cube options: bold and one step larger */
+.gnubg-cubenote.gnubg-cubechances {
+    font-size: 10pt;
+    font-weight: 700;
+}
+
+notebook > stack {
+    background-color: #FFFFFF;
+}
+
+/* ---- menus ---- */
+menubar {
+    background-color: #FFFFFF;
+    background-image: none;
+    color: #0C447C;
+    border-bottom: 1px solid #B5D4F4;
+}
+
+menubar > menuitem:hover {
+    background-color: #E6F1FB;
+}
+
+menu, .popup menu {
+    background-color: #FFFFFF;
+    color: #0C447C;
+    border: 1px solid #B5D4F4;
+}
+
+menuitem:hover {
+    background-color: #E6F1FB;
+    color: #042C53;
+}
+menuitem:disabled {
+    color: #8AA9C9;
+}
+
+/* ---- combo drop-downs, tooltips, progress bars, scrollbars ---- */
+tooltip, tooltip.background {
+    background-color: #042C53;
+    color: #FFFFFF;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #FFFFFF;
+}
+
+progressbar trough {
+    background-color: #B5D4F4;
+    border: none;
+    border-radius: 999px;
+    min-height: 8px;
+}
+
+progressbar progress {
+    background-image: none;
+    background-color: #185FA5;
+    border: none;
+    border-radius: 999px;
+    min-height: 8px;
+}
+
+scale trough {
+    background-color: #B5D4F4;
+    border: none;
+}
+
+scale highlight {
+    background-color: #185FA5;
+}
+
+scale slider {
+    background-image: none;
+    background-color: #185FA5;
+    border-color: #185FA5;
+}
+
+scrollbar slider {
+    background-color: #B5D4F4;
+    border-radius: 999px;
+}
+
+scrollbar slider:hover {
+    background-color: #185FA5;
+}
+
+/*
+ * Set font-size using pt rather than px for DPI-aware scaling.
+ */
+.gnubg-main {
+    font-size: 11pt;
+}
+
+/*
+ * Colour definitions for GTK3.
+ * Ported from the gtkrc file used for GTK2.
+ */
+
+/*
+ * Style for the move list (e.g. the hint window) for highlighting the actual
+ * move made.
+ */
+#gnubg-move-done:active {
+    color: red;
+}
+
+/*
+ * Style for the move list, used in detail view, sets font colour for stat line
+ */
+#gnubg-move-winlossfg:active {
+    color: gray;
+}
+
+/*
+ * Style for the uncompleted move (shown as you move pieces around)
+ */
+#gnubg-move-current:active {
+    color: red;
+}
+
+/*
+ * Styles for showing the graphical overview of the market windows.
+ *
+ * ACTIVE is used for showing the "double, take" window
+ * HOVER is used for showing the "double, pass" window
+ * SELECTED is used for showing the "too good" window
+ */
+#gnubg-doubling-window-graph:active {
+    background-color: green;
+}
+
+#gnubg-doubling-window-graph:hover {
+    background-color: red;
+}
+
+#gnubg-doubling-window-graph:selected {
+    background-color: blue;
+}
+
+/*
+ * Styles for moves in game list
+ *
+ * Checker and cube errors use the same colours; the cell of the move is filled:
+ *   blunder (??) red, error (?) orange, doubtful (?!) yellow.
+ */
+#gnubg-gamelist-chequer-blunder,
+#gnubg-gamelist-cube-blunder {
+    background-color: #ff4d4d;
+}
+
+#gnubg-gamelist-chequer-error,
+#gnubg-gamelist-cube-error {
+    background-color: #ff9933;
+}
+
+#gnubg-gamelist-chequer-doubtful,
+#gnubg-gamelist-cube-doubtful {
+    background-color: #ffe933;
+}
+/*
+ * Styles for "good moves" in the game list: the best move was played although the
+ * 0-ply favourite is clearly worse. Two shades of turquoise, darker = rarer.
+ */
+#gnubg-gamelist-chequer-great {
+    background-color: #4FD1C5;
+}
+
+#gnubg-gamelist-chequer-brilliant {
+    background-color: #0E8F88;
+}
+
+#gnubg-gamelist-luck-bad {
+    font-style: italic;
+}
+
+#gnubg-gamelist-luck-good {
+    font-weight: bold;
+}
+
+/*
+ * Styles for match equity table
+ *
+ * The style for "met-matching-score" is used for highlighting the row
+ * and column that matches the current score. For example, if the score
+ * is 4-away,7-away the row for 4-away and the column for 7-away is highlighted.
+ * The style for "met-the-score" is used to highlight the exact score, e.g.,
+ * in the example above, the entry at 4-away,7-away is highlighted.
+ */
+#gnubg-met-matching-score {
+    color: red;
+}
+
+#gnubg-met-the-score {
+    color: green;
+}
+
+/*
+ * Style for squares in the temperature map
+ */
+.gnubg-temp-map-quadrant {
+    border-width: 1px;
+    border-color: gray;
+    border-style: inset;
+}
+
+/*
+ * Style for buttons underneath the move list (Eval, Rollout, etc.)
+ */
+.gnubg-analysis-button {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+
+/*
+ * Style for the progress bars displayed for game analysis and rollouts.
+ * Applies only to gtk 3.20 or later.
+ */
+progressbar {
+    padding: 10px;
+}
+
+/* ---- Game Review (replaces the Statistics dialog) ---- */
+.gr-dialog {
+    background-color: #E6F1FB;
+}
+.gr-title {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #042C53;
+}
+.gr-button {
+    background-image: none;
+    background-color: #FFFFFF;
+    border: 1px solid #85B7EB;
+    border-radius: 999px;
+    padding: 5px 18px;
+    color: #0C447C;
+    font-size: 11pt;
+}
+.gr-button:hover {
+    background-color: #D5E6F8;
+}
+.gr-button-primary {
+    background-image: none;
+    background-color: #185FA5;
+    border: 1px solid #185FA5;
+    border-radius: 999px;
+    padding: 5px 22px;
+    color: #FFFFFF;
+    font-size: 11pt;
+    font-weight: 600;
+}
+.gr-button-primary:hover {
+    background-color: #0C447C;
+}
+.gr-chip {
+    background-image: none;
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    padding: 2px 12px;
+    color: #0C447C;
+    font-size: 10pt;
+}
+.gr-chip-on {
+    background-color: #CFE3F8;
+    border-color: #378ADD;
+    color: #042C53;
+    font-weight: 600;
+}
+.gr-arrow {
+    background-image: none;
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    padding: 0 16px 4px 16px;
+    color: #0C447C;
+    font-size: 20pt;
+    font-weight: 700;
+}
+.gr-arrow:hover {
+    background-color: #D5E6F8;
+    color: #042C53;
+}
+.gr-arrow:disabled {
+    color: #B5D4F4;
+}
+.gr-stepper {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #042C53;
+}
+.gr-tab {
+    background-image: none;
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 999px;
+    padding: 5px 18px;
+    color: #0C447C;
+    font-size: 11pt;
+}
+.gr-tab-on {
+    background-color: #042C53;
+    border-color: #042C53;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+.gr-card {
+    background-color: #FFFFFF;
+    border: 1px solid #B5D4F4;
+    border-radius: 14px;
+}
+.gr-tag {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #5F7A96;
+}
+.gr-tag-win {
+    color: #27701B;
+}
+.gr-photo {
+    border: 4px solid transparent;
+    border-radius: 999px;
+    padding: 2px;
+}
+.gr-photo-win {
+    border: 4px solid #FAC775;
+    border-radius: 999px;
+    padding: 2px;
+}
+.gr-name {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #042C53;
+}
+.gr-scorebox {
+    background-color: #E6F1FB;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 44pt;
+    font-weight: 700;
+    color: #042C53;
+}
+.gr-scoredash {
+    font-size: 26pt;
+    color: #85B7EB;
+    padding: 0 8px;
+}
+.gr-rowlabel {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0C447C;
+}
+.gr-level {
+    background-color: #CFE3F8;
+    border-radius: 999px;
+    padding: 4px 18px;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0C447C;
+}
+.gr-pr {
+    font-size: 36pt;
+    font-weight: 700;
+    color: #042C53;
+}
+.gr-sub {
+    font-size: 10pt;
+    color: #5F7A96;
+}
+.gr-detail-head {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #042C53;
+}
+.gr-detail-label {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0C447C;
+    padding-left: 16px;
+}
+/* name next to a marker (dot or badge): the marker slot carries the left space */
+.gr-detail-name {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0C447C;
+}
+.gr-marker {
+    font-size: 13pt;
+}
+.gr-detail-value {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #042C53;
+}
+/* the PR and the luck rating share one size on the detail pages */
+.gr-detail-big, .gr-luck-num {
+    font-size: 22pt;
+    font-weight: 700;
+}
+.gr-detail-big {
+    color: #042C53;
+}
+.gr-detail-label-big {
+    font-size: 22pt;
+}
+.gr-detail-label-pill {
+    font-size: 14pt;
+}
+/* table lines of the detail pages */
+.gr-line {
+    border-top: 1px solid #B5D4F4;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.gr-line-v {
+    border-left: 1px solid #B5D4F4;
+}
+.gr-level.gr-luck-good { background-color: #D6ECC8; }
+.gr-level.gr-luck-bad { background-color: #F7D2D2; }
+.gr-level.gr-luck-even { background-color: #E3EAF2; }
+.gr-luck-good { color: #27701B; }
+.gr-luck-bad { color: #A32D2D; }
+.gr-luck-even { color: #5F7A96; }
+.gr-button:hover, .gr-button:active, .gr-button:focus,
+.gr-chip:hover, .gr-chip:active, .gr-chip:focus {
+    color: #042C53;
+}
+.gr-chip:hover, .gr-tab:hover {
+    background-color: #D5E6F8;
+}
+.gr-tab:hover, .gr-tab:active, .gr-tab:focus {
+    color: #042C53;
+}
+.gr-tab-on:hover, .gr-tab-on:active, .gr-tab-on:focus {
+    background-color: #042C53;
+    color: #FFFFFF;
+}
+.gr-button-primary:hover, .gr-button-primary:active, .gr-button-primary:focus {
+    color: #FFFFFF;
+}
+
+/* ---- New Settings dialog (gtkoptions.c, GTKSettingsDialog) ---- */
+.gnubg-set-nav {
+    background-color: #042C53;
+    padding-top: 18px;
+}
+
+label.gnubg-set-navhead {
+    color: #FFFFFF;
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 4px 20px 22px 20px;
+}
+
+.gnubg-set-nav list,
+.gnubg-set-nav list row {
+    background-color: transparent;
+}
+
+label.gnubg-set-navitem {
+    color: #B5D4F4;
+    font-size: 12pt;
+    padding: 0 20px;
+}
+
+/* the four main pages are spread over the height of the window; Advanced stands alone at the bottom */
+.gnubg-set-mainlist row {
+    min-height: 112px;
+}
+
+.gnubg-set-advlist row {
+    min-height: 72px;
+}
+
+.gnubg-set-navsep {
+    background-color: #1D4A78;
+    min-height: 1px;
+    margin: 0 20px;
+}
+
+/* the list that does not hold the page shown is not drawn as selected */
+.gnubg-set-nav list.gnubg-set-inactive row:selected {
+    background-color: transparent;
+    border-left-color: transparent;
+}
+
+.gnubg-set-nav list.gnubg-set-inactive row:selected label.gnubg-set-navitem {
+    color: #B5D4F4;
+    font-weight: 400;
+}
+
+.gnubg-set-nav list row {
+    border-left: 4px solid transparent;
+    padding: 0;
+}
+
+.gnubg-set-nav list row:hover {
+    background-color: #0C3A68;
+}
+
+.gnubg-set-nav list row:selected {
+    background-color: #0C447C;
+    border-left-color: #378ADD;
+}
+
+.gnubg-set-nav list row:selected label.gnubg-set-navitem {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+label.gnubg-set-pagetitle {
+    color: #042C53;
+    font-size: 18pt;
+    font-weight: 600;
+}
+
+/* the small round "?" next to a Settings section title (opens the Help) */
+button.gnubg-set-help {
+    min-width: 18px;
+    min-height: 18px;
+    padding: 0;
+    margin-top: 16px;
+    margin-bottom: 4px;
+    border-radius: 9px;
+    border: 1px solid #9DB4CC;
+    background: transparent;
+    box-shadow: none;
+    color: #4A6B8C;
+    font-size: 8pt;
+    font-weight: 700;
+}
+
+button.gnubg-set-help:hover {
+    background: #DCE8F5;
+}
+
+label.gnubg-set-section {
+    color: #4A6B8C;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    margin-bottom: 6px;
+}
+
+label.gnubg-set-title {
+    color: #042C53;
+    font-size: 11pt;
+}
+
+label.gnubg-set-explain {
+    color: #6B87A6;
+    font-size: 9.5pt;
+}
+
+label.gnubg-set-value {
+    color: #042C53;
+    font-weight: 700;
+}
+
+.gnubg-set-row {
+    padding: 9px 0;
+    border-bottom: 1px solid #EEF4FB;
+}
+
+.gnubg-set-foot {
+    background-color: #F6FAFF;
+    border-top: 1px solid #D7E6F6;
+    padding: 12px 24px;
+}
+
+button.gnubg-set-button {
+    background-color: #FFFFFF;
+    background-image: none;
+    border: 1px solid #185FA5;
+    border-radius: 999px;
+    color: #185FA5;
+    font-weight: 600;
+    padding: 6px 20px;
+    min-height: 0;
+    box-shadow: none;
+}
+
+button.gnubg-set-button:hover {
+    background-color: #E6F1FB;
+}
+
+button.gnubg-set-button:disabled {
+    background-color: #EEF3F8;
+    border-color: #B5C7DA;
+    color: #9AAFC4;
+}
+
+button.gnubg-set-main {
+    background-color: #185FA5;
+    color: #FFFFFF;
+}
+
+button.gnubg-set-main:hover {
+    background-color: #0C447C;
+}
+
+/* segmented choice (Normal / Shark Bite) */
+button.gnubg-set-seg {
+    background-color: #FFFFFF;
+    background-image: none;
+    border: 1px solid #185FA5;
+    color: #185FA5;
+    font-weight: 600;
+    padding: 6px 20px;
+    min-height: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+button.gnubg-set-seg:first-child {
+    border-radius: 999px 0 0 999px;
+}
+
+button.gnubg-set-seg:last-child {
+    border-radius: 0 999px 999px 0;
+}
+
+button.gnubg-set-seg:checked {
+    background-color: #185FA5;
+    color: #FFFFFF;
+}
+
+label.gnubg-set-dicebox {
+    background-color: #F1F7FD;
+    color: #0C447C;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+label.gnubg-set-note {
+    background-color: #FDECCC;
+    color: #8A5A00;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 9pt;
+    font-weight: 600;
+}
+
+/* board design cards (Settings > Appearance) */
+button.gnubg-set-board {
+    background-color: #FFFFFF;
+    background-image: none;
+    border: 2px solid #D7E6F6;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: none;
+}
+
+button.gnubg-set-board:hover {
+    border-color: #B5D4F4;
+}
+
+button.gnubg-set-board-on {
+    border-color: #185FA5;
+    background-color: #F1F7FD;
+}
+
+button.gnubg-set-star {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: #E0A800;
+    font-size: 13pt;
+    padding: 0;
+    min-height: 0;
+}
+
+/* cards of the Advanced page */
+.gnubg-set-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D7E6F6;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+label.gnubg-set-cardtitle {
+    color: #042C53;
+    font-size: 11pt;
+    font-weight: 700;
+}

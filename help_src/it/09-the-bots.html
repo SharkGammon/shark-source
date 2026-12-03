@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. I bot - SHARK Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Help</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/09-the-bots.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/09-the-bots.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/09-the-bots.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/09-the-bots.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../es/09-the-bots.html" lang="es" hreflang="es">Español</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="it" aria-current="true">Italiano</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenuti dell'Help">
+  <h2>SHARK Help</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenuti</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primi passi</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La schermata del match</a></li>
+    <li><a href="03-playing-the-cube.html"><span class="num">3.</span>Giocare con il cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Analisi</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Segni sulle mosse</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR e livelli di gioco</a></li>
+    <li><a href="09-the-bots.html" class="current"><span class="num">10.</span>I bot</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>File</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Scorciatoie da tastiera</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glossario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career e Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>FAQ e Novità</a></li>
+  </ol>
+</nav>
+<main>
+<h1>I bot</h1>
+<p class="lead">Sedici avversari con nomi, volti e stili di gioco propri.</p>
+
+<div class="note">
+  <div class="box-title">Lunghezza del match e PR di un bot</div>
+  <p>In un <strong>match da 1 punto</strong> un bot può non giocare al livello del suo PR. Per vedere un bot giocare al livello del suo PR, giocare un match di <strong>almeno 3 punti</strong>.</p>
+</div>
+
+<h2 id="what">Che cosa sono i bot</h2>
+<p>Un bot è un avversario computer con una personalità. Ogni bot ha un nome, un'immagine e una breve descrizione del suo stile. Un bot ama attaccare. Un altro gioca sul sicuro. Un altro aspetta gli errori dell'avversario.</p>
+<p>I bot giocano anche a forze diverse. Il bot più forte gioca come un Super Grandmaster. Il bot più debole ha appena imparato il gioco.</p>
+<p>L'avversario computer semplice nella schermata Play (<span class="ui">vs Computer</span>) è diverso. Non ha personalità. Ha solo una profondità, da 0-ply a 4-ply. Vedere <a href="01-getting-started.html#first-match">Primi passi</a>.</p>
+
+<h2 id="median-pr">Median PR e livello</h2>
+<p>Ogni bot ha un <strong>Median PR</strong>. È il <a href="08-pr-and-levels.html">PR</a> tipico di quel bot su molti match. Un numero più basso significa un gioco più forte. Il Median PR è anche il numero da confrontare con il proprio PR.</p>
+<p>Il <a href="08-pr-and-levels.html#levels">livello di gioco</a> del bot deriva dal suo Median PR. Il PR di un bot in un match può essere più alto o più basso del suo Median PR, proprio come il proprio.</p>
+<p>Un bot con un Median PR vicino al proprio PR è un avversario adatto. Un bot con un Median PR molto più basso è un avversario difficile. Un bot con un Median PR molto più alto è un avversario facile.</p>
+
+<h2 id="list">I 16 bot</h2>
+<p>L'elenco qui sotto ha lo stesso ordine dell'elenco nel programma: prima il bot più forte, per ultimo il più debole.</p>
+<div class="table-wrap">
+<table>
+  <tr><th class="num">#</th><th>Bot</th><th>Livello</th><th class="num">Median PR</th><th>Stile</th></tr>
+  <tr><td class="num">1</td><td><strong>SGM Bruce</strong></td><td>Super Grandmaster</td><td class="num">2.2</td><td>Fa sembrare il gioco più difficile del mondo una passeggiata domenicale. Il campione del mondo in carica.</td></tr>
+  <tr><td class="num">2</td><td><strong>SGM Carl</strong></td><td>Super Grandmaster</td><td class="num">2.4</td><td>Prudente e difensivo. Mantiene la posizione solida e lascia ai suoi avversari pochissimo con cui lavorare.</td></tr>
+  <tr><td class="num">3</td><td><strong>GM Alex</strong></td><td>Grandmaster</td><td class="num">3.4</td><td>Aggressivo. Mette sotto pressione gli avversari fin dal primo tiro.</td></tr>
+  <tr><td class="num">4</td><td><strong>GM Brandon</strong></td><td>Grandmaster</td><td class="num">3.9</td><td>Costante e ben equilibrato. Gioca la stessa partita solida dal primo tiro all'ultimo.</td></tr>
+  <tr><td class="num">5</td><td><strong>IM Aaron</strong></td><td>International Master</td><td class="num">5.0</td><td>Un attaccante senza paura. Preferisce le mosse audaci a quelle sicure.</td></tr>
+  <tr><td class="num">6</td><td><strong>IM Blake</strong></td><td>International Master</td><td class="num">5.5</td><td>Rilassato e alla mano. Si fida del proprio istinto e gli piace una bella sorpresa.</td></tr>
+  <tr><td class="num">7</td><td><strong>M Simon</strong></td><td>Master</td><td class="num">6.6</td><td>Tranquillo e modesto. Lascia la scena agli avversari e aspetta con pazienza la sua occasione.</td></tr>
+  <tr><td class="num">8</td><td><strong>Sophie</strong></td><td>Expert</td><td class="num">7.7</td><td>Creativa, con un gusto per l'insolito. Non ha mai fretta.</td></tr>
+  <tr><td class="num">9</td><td><strong>Claire</strong></td><td>Expert</td><td class="num">8.1</td><td>Calma e cauta. Preferisce restare al sicuro e valuta i rischi.</td></tr>
+  <tr><td class="num">10</td><td><strong>Paul</strong></td><td>Expert</td><td class="num">8.4</td><td>Ha un occhio acuto per gli errori degli avversari. Se si sbaglia contro di lui, la si paga.</td></tr>
+  <tr><td class="num">11</td><td><strong>Austin</strong></td><td>Expert</td><td class="num">9.4</td><td>Gli importa solo dell'attacco. La difesa non fa parte del suo vocabolario.</td></tr>
+  <tr><td class="num">12</td><td><strong>Trevor</strong></td><td>Advanced</td><td class="num">11.1</td><td>Un nato sperimentatore. Cerca sempre una strada diversa.</td></tr>
+  <tr><td class="num">13</td><td><strong>Seth</strong></td><td>Advanced</td><td class="num">13.0</td><td>Tranquillo e felice di fare le cose a modo suo. Facile da sottovalutare.</td></tr>
+  <tr><td class="num">14</td><td><strong>Tessa</strong></td><td>Intermediate</td><td class="num">17.4</td><td>Giocosa e spensierata. Gioca per il piacere di farlo.</td></tr>
+  <tr><td class="num">15</td><td><strong>Ted</strong></td><td>Novice</td><td class="num">21.8</td><td>Va a intuito più che a teoria. Testardo e un po' sconsiderato.</td></tr>
+  <tr><td class="num">16</td><td><strong>Betty</strong></td><td>Beginner</td><td class="num">29.5</td><td>Ha appena conosciuto il gioco. La sua insegnante le ha consigliato di non lasciare mai un blot.</td></tr>
+</table>
+</div>
+<p>Le sigle SGM, GM, IM e M fanno parte del nome del bot. Stanno per Super Grandmaster, Grandmaster, International Master e Master. I bot sotto Master non hanno sigla.</p>
+<p>Il programma mostra la descrizione completa di ogni bot nell'elenco dei bot.</p>
+
+<h2 id="play">Come giocare contro un bot</h2>
+<ol>
+  <li>Nella schermata iniziale, fare clic su <span class="ui">Play</span>.</li>
+  <li>Nella scheda <span class="ui">vs Bots</span>, fare clic su <span class="ui">Choose a bot</span>.</li>
+  <li>Fare clic sul bot desiderato. Poi fare clic su <span class="btn primary">Play against selected bot</span>.</li>
+</ol>
+<p>Impostare la lunghezza del match, il cubo e i dadi nella schermata Play prima di iniziare. Ricordare il riquadro in cima a questa pagina: scegliere almeno 3 punti se si vuole che il bot giochi al livello del suo PR.</p>
+
+<h2 id="watch">Bot contro bot</h2>
+<p>Nella scheda <span class="ui">Custom</span> si può scegliere un bot per ogni lato. Così si possono guardare due bot giocare. Il pulsante <span class="ui">Stop</span> in alto a destra mette in pausa un match tra due computer. Fare clic altrove non lo ferma.</p>
+
+<div class="pager"><a href="08-pr-and-levels.html">&larr; 9. PR e livelli di gioco</a><a href="10-files.html">11. File &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>

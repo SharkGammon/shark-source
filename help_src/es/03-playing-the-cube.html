@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Jugar con el cubo - SHARK Ayuda</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">SHARK<span>Ayuda</span></a></header>
+<nav class="lang-switch" id="lang-switch" aria-label="Language"><a href="../en/03-playing-the-cube.html" lang="en" hreflang="en">English</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../tr/03-playing-the-cube.html" lang="tr" hreflang="tr">Türkçe</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../de/03-playing-the-cube.html" lang="de" hreflang="de">Deutsch</a><span class="sep" aria-hidden="true"> &middot; </span><a href="../fr/03-playing-the-cube.html" lang="fr" hreflang="fr">Français</a><span class="sep" aria-hidden="true"> &middot; </span><span class="current" lang="es" aria-current="true">Español</span><span class="sep" aria-hidden="true"> &middot; </span><a href="../it/03-playing-the-cube.html" lang="it" hreflang="it">Italiano</a></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Contenido de la ayuda">
+  <h2>SHARK Ayuda</h2>
+  <ol>
+    <li><a href="index.html"><span class="num">&#8962;</span>Contenido</a></li>
+    <li><a href="01-getting-started.html"><span class="num">1.</span>Primeros pasos</a></li>
+    <li><a href="02-match-screen.html"><span class="num">2.</span>La pantalla del partido</a></li>
+    <li><a href="03-playing-the-cube.html" class="current"><span class="num">3.</span>Jugar con el cubo</a></li>
+    <li><a href="04-shark-bite.html"><span class="num">4.</span>Shark Bite</a></li>
+    <li><a href="04b-re-roll.html"><span class="num">5.</span>Re-roll</a></li>
+    <li><a href="05-analysis.html"><span class="num">6.</span>Análisis</a></li>
+    <li><a href="06-game-review.html"><span class="num">7.</span>Game Review</a></li>
+    <li><a href="07-move-marks.html"><span class="num">8.</span>Marcas de jugada</a></li>
+    <li><a href="08-pr-and-levels.html"><span class="num">9.</span>PR y niveles de juego</a></li>
+    <li><a href="09-the-bots.html"><span class="num">10.</span>Los bots</a></li>
+    <li><a href="10-files.html"><span class="num">11.</span>Archivos</a></li>
+    <li><a href="11-keyboard-shortcuts.html"><span class="num">12.</span>Atajos de teclado</a></li>
+    <li><a href="12-glossary.html"><span class="num">13.</span>Glosario</a></li>
+    <li><a href="13-career-and-training.html"><span class="num">14.</span>Career y Training</a></li>
+    <li><a href="14-faq-and-whats-new.html"><span class="num">15.</span>Preguntas frecuentes y Novedades</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Jugar con el cubo</h1>
+<p class="lead">Cómo doblar, cómo responder a un doble y las reglas especiales que acompañan al cubo.</p>
+
+<h2 id="what">Qué hace el cubo</h2>
+<p>El cubo de doblaje es un bloque con un número. El número es el valor de la partida actual. Una partida empieza con el cubo en 1.</p>
+<p>El jugador que gana la partida obtiene tantos puntos como muestra el cubo. Un gammon cuenta doble. Un backgammon cuenta triple.</p>
+<table>
+  <tr><th>Cómo termina la partida</th><th>Puntos ganados</th></tr>
+  <tr><td>Partida simple</td><td>1 &times; el cubo</td></tr>
+  <tr><td>Gammon</td><td>2 &times; el cubo</td></tr>
+  <tr><td>Backgammon</td><td>3 &times; el cubo</td></tr>
+</table>
+<p>Cuando un jugador cree que va por delante, puede <strong>doblar</strong>. Eso duplica el valor de la partida. El otro jugador debe decidir entonces si <strong>acepta</strong> o <strong>rechaza</strong>.</p>
+
+<h2 id="double">Doblar</h2>
+<p>Solo puede doblar al comienzo de su propio turno, antes de tirar los dados.</p>
+<ol>
+  <li>Cuando puede doblar, el tablero muestra dos botones: <span class="btn">Double</span> en la mitad izquierda y <span class="btn primary">Roll</span> en la mitad derecha.</li>
+  <li>Haga clic en <span class="ui">Double</span> para ofrecer un doble.</li>
+  <li>Su rival responde. Si acepta, el cubo pasa a su lado y muestra el nuevo valor. Luego usted tira los dados y juega su turno.</li>
+</ol>
+<p>Si los dados se tiran por usted automáticamente, no puede doblar en ese turno. Esto ocurre cuando <span class="ui">Auto Roll</span> está activado, o cuando no se le permite doblar.</p>
+
+<h3>Cuándo puede doblar</h3>
+<p>SHARK muestra el botón <span class="ui">Double</span> solo cuando se permite doblar. Puede doblar cuando se cumple todo lo siguiente:</p>
+<ul>
+  <li>El cubo está activado en este partido.</li>
+  <li>La partida no es una partida Crawford.</li>
+  <li>El cubo está en el medio, o lo posee usted.</li>
+  <li>El cubo no ha llegado a su valor máximo.</li>
+  <li>En un partido: ganar la partida con el valor actual del cubo no le daría ya la victoria en el partido. Si se la diera, doblar no aporta nada y SHARK no lo ofrece.</li>
+</ul>
+
+<h2 id="owning">Quién posee el cubo</h2>
+<p>Al comienzo de una partida el cubo está en el medio. Nadie lo posee y ambos jugadores pueden doblar.</p>
+<p>Cuando un jugador acepta un doble, ese jugador posee el cubo. Solo el propietario puede volver a doblar. Un segundo doble del propietario se llama <strong>redoble</strong>.</p>
+<p>Por eso, aceptar un doble le da algo valioso. Usted es el único jugador que puede subir la apuesta a continuación.</p>
+<p>En el tablero el cubo está en el borde izquierdo. Cuando nadie lo posee, está en el medio y muestra <strong>64</strong>. Es solo el aspecto de un cubo sin propietario. Su valor es 1. Después de un doble el cubo pasa al lado de su propietario y muestra su valor real.</p>
+
+<h2 id="answer">Cuando la computadora le dobla</h2>
+<p>Cuando el rival dobla, el cubo ofrecido se muestra en la mitad izquierda del tablero. Aparecen dos botones en la mitad derecha:</p>
+<ul>
+  <li><span class="btn primary">Take</span> acepta el doble. La partida continúa con el nuevo valor. Ahora usted posee el cubo.</li>
+  <li><span class="btn">Pass</span> abandona la partida. Su rival gana los puntos de la partida con el valor que tenía el cubo <em>antes</em> del doble.</li>
+</ul>
+<p>El registro de la partida enumera las acciones, por ejemplo <em>Double to 2</em>, luego <em>Take</em> o <em>Pass</em>.</p>
+
+<h2 id="crawford">La partida Crawford</h2>
+<p>Esta regla existe solo en los partidos con una longitud definida.</p>
+<p>Cuando un jugador está a un punto de ganar el partido, la partida siguiente es la <strong>partida Crawford</strong>. En esta única partida, nadie puede doblar. Después de la partida Crawford, el cubo vuelve a estar en juego.</p>
+<p>La etiqueta <span class="ui">Crawford game</span> de la tarjeta del partido se enciende durante la partida Crawford. El botón <span class="ui">Double</span> no aparece.</p>
+
+<h2 id="jacoby">La regla Jacoby y los beavers</h2>
+<p>Estas dos reglas importan solo en las partidas <span class="ui">Unlimited</span>. En una partida ilimitada no hay longitud de partido. Se juega por puntos, una partida a la vez.</p>
+<ul>
+  <li><strong>Jacoby.</strong> Cuando esta regla está activada, los gammons y los backgammons cuentan solo después de que se ha doblado el cubo. Si nadie dobló, un gammon cuenta como una partida simple. Se activa o desactiva la regla con la opción <span class="ui">Jacoby</span> en la pantalla Play. La opción se muestra solo cuando la longitud del partido es <span class="ui">Unlimited</span>.</li>
+  <li><strong>Beaver.</strong> Un beaver significa que usted acepta un doble y de inmediato dobla otra vez, y se queda con el cubo. Su rival debe entonces aceptar o rechazar el nuevo doble. Puede aparecer un botón <span class="ui">Beaver</span> junto a <span class="ui">Take</span> y <span class="ui">Pass</span> cuando las reglas permiten los beavers. Se muestra solo en las partidas ilimitadas.</li>
+</ul>
+
+<h2 id="turn-off">Jugar sin el cubo</h2>
+<p>Desactive la opción <span class="ui">Cube</span> en la pantalla Play. Entonces no hay cubo ni botón <span class="ui">Double</span>. Las partidas valen 1 punto, 2 por un gammon y 3 por un backgammon.</p>
+
+<h2 id="review">Las decisiones del cubo en el análisis</h2>
+<p>SHARK también analiza sus decisiones con el cubo. Reciben las mismas marcas que las jugadas de fichas. Vea <a href="05-analysis.html">Análisis</a> y <a href="07-move-marks.html">Marcas de jugada</a>.</p>
+<p>La tarjeta de análisis de un doble tiene dos opciones:</p>
+<ul>
+  <li><span class="ui">Double</span> (o <span class="ui">Redouble</span> cuando el cubo tiene propietario)</li>
+  <li><span class="ui">No double</span></li>
+</ul>
+<p>La opción que usted eligió tiene un fondo azul. Bajo cada opción, una nota pequeña la explica, por ejemplo <em>proper cube action, the opponent takes</em>. Para una decisión de aceptar o rechazar, las dos opciones son <span class="ui">Take</span> y <span class="ui">Pass</span>.</p>
+
+<div class="pager"><a href="02-match-screen.html">&larr; 2. La pantalla del partido</a><a href="04-shark-bite.html">4. Shark Bite &rarr;</a></div>
+</main>
+</div>
+</body>
+</html>
