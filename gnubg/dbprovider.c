@@ -275,6 +275,8 @@ DefaultDBSettings(void)
 #if defined(USE_SQLITE)
     /* native sqlite3 */
     providers[i++].database = g_strdup("gnubg");
+    /* a fresh profile has no saved "relational setup dbtype" line: use SQLite by default */
+    dbProviderType = SQLITE;
 #endif
 #if defined(USE_PYTHON)
 #if !defined(USE_SQLITE)

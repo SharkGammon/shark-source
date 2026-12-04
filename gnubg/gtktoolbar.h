@@ -56,6 +56,7 @@ extern void
 extern GtkWidget *image_from_xpm_d(char **xpm, GtkWidget * pw);
 
 extern void click_edit(void);
+extern void ToolbarEditStop(int fRestore);      /* leave edit mode (fRestore: show the game again as it was) */
 extern void click_swapdirection(void);
 
 #endif                          /* GTKTOOLBAR_H */

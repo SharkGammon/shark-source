@@ -62,7 +62,8 @@ extern void GTKMatchStarting(void);    /* a new match is starting (forgets an ol
 extern void GTKMatchOver(void);         /* the match is over: show Rematch if it can be played again */
 extern void GTKRematch(void);           /* the same match again */
 extern int GTKInReviewMode(void);       /* TRUE in the analysis layout */
-extern void GTKSetReviewMode(int f);    /* analysis layout: no left menu, no Undo/Hint/Resign/Save */
+extern void GTKMatchSaved(void);       /* the finished match was saved: leaving it asks nothing */
+extern void GTKSetReviewMode(int f);   /* analysis layout: no left menu, no Undo/Hint/Resign/Save */
 extern int fGUILeftMenu;        /* the left panel is open (set gui leftmenu) */
 extern GtkWidget *GTKAnalysisLevelCombo(void);  /* the predefined analysis levels, for the new Settings dialog */
 extern int GTKAnalysisLevelLoad(GtkWidget * combo);
@@ -78,6 +79,7 @@ extern void GTKShortcutsDialog(void);    /* the flag dialog for choosing the pro
 extern char szGUIFavouriteBoards[512];     /* titles of the four favourite board designs, "|" between (set gui favouriteboards) */
 extern int fGUIUndoStep;      /* Undo takes back one checker move at a time (set gui undostep) */
 extern void GTKUndoUser(void);
+extern void GTKEditAnalyze(void);       /* "Analyze this position" of the position editor */
 extern int fGUIDeveloper;    /* developer mode: the Developer card in Settings > Advanced (set gui developer) */
 extern int fGUIClassicMenu;    /* the classic GNU menu bar is shown, developers only (set gui classicmenu) */
 extern void GTKLeftMenuSync(void);      /* show or hide the left panel as the setting says */

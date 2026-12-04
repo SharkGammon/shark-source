@@ -1,11 +1,11 @@
-﻿SHARK - THIRD-PARTY NOTICES
+SHARK - THIRD-PARTY NOTICES
 ===========================
 
 SHARK is free software based on GNU Backgammon (https://www.gnu.org/software/gnubg/), released under the GNU
 General Public License, version 3 or (at your option) any later version. The full text is in the file COPYING and
 in the program (Help > About SHARK > License).
 
-SHARK 1.0 is a modified version of GNU Backgammon 1.08.003. See the file SHARK-NOTICE.txt.
+SHARK 1.1 is a modified version of GNU Backgammon 1.08.003. See the file SHARK-NOTICE.txt.
 
 Source code
 -----------

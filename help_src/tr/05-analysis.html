@@ -66,12 +66,45 @@
 <h3 id="more">More menüsü</h3>
 <table>
   <tr><th>Madde</th><th>Ne yapar</th></tr>
-  <tr><td><span class="ui">Edit position</span></td><td>Tahtadaki konumu elle değiştirmenizi sağlar.</td></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Bir konumu elle kurmanızı ve onu analiz etmenizi sağlar. Aşağıdaki <a href="#edit-position">Edit position</a> bölümüne bakın.</td></tr>
   <tr><td><span class="ui">Direction: play clockwise</span></td><td>Tahtayı ters yönde gösterir; böylece pullar diğer yöne doğru ilerler.</td></tr>
   <tr><td><span class="ui">End game</span></td><td>Oyun bitene kadar bilgisayarın iki tarafı da oynamasını sağlar. Bu bir çekilme değildir.</td></tr>
   <tr><td><span class="ui">Copy position</span></td><td>Bir liste: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> ve <span class="ui">Position as text</span>. Her biri konumu panoya kopyalar; böylece başka bir yere yapıştırabilirsiniz. Bir oyundan bir konum gerekir: önce bir hamleye tıklayın.</td></tr>
   <tr><td><span class="ui">Paste position</span></td><td>Daha önce kopyaladığınız bir konumu yapıştırır.</td></tr>
 </table>
+
+<h3 id="edit-position">Edit position</h3>
+<p>Edit position, istediğiniz konumu elle kurmanızı ve SHARK'a o konumu sormanızı sağlar. <span class="ui">More</span> menüsünü açın ve <span class="ui">Edit position</span> seçeneğini seçin.</p>
+<p>Tahtanın üstünde bir panel açılır. Bir renk seçin, <span class="ui">White</span> veya <span class="ui">Black</span>, sonra tahtayı kullanın:</p>
+<ul>
+  <li>Seçili renkten <strong>bir pul</strong> eklemek için bir oka tıklayın.</li>
+  <li>Bir pulu kaldırmak için pula tıklayın.</li>
+  <li>Bir pulu taşımak için sürükleyin.</li>
+  <li>Yalnızca fareyi hareket ettirmek hiçbir şeyi değiştirmez.</li>
+</ul>
+<p>Panelde şu kontroller vardır:</p>
+<table>
+  <tr><th>Kontrol</th><th>Ne yapar</th></tr>
+  <tr><td><span class="ui">Clear board</span></td><td>Tahtadaki tüm pulları kaldırır.</td></tr>
+  <tr><td><span class="ui">Start position</span></td><td>Pulları başlangıç konumuna geri koyar.</td></tr>
+  <tr><td><span class="ui">Undo</span> ve <span class="ui">Redo</span></td><td>Son değişikliğinizi geri alır veya yeniden uygular.</td></tr>
+  <tr><td>İki zar (<span class="ui">Dice:</span>)</td><td>Konumun zarlarını ayarlar. İkisini de "-" olarak bırakabilirsiniz.</td></tr>
+  <tr><td>Sıranın kimde olduğu (<span class="ui">On roll:</span>)</td><td>Zarı kimin atacağını seçer.</td></tr>
+  <tr><td>Küp (<span class="ui">Cube:</span> değer, <span class="ui">owned by</span> Centre, White veya Black)</td><td>Küpün değerini ve sahibini ayarlar.</td></tr>
+</table>
+<p>Her rengin toplam 15 pulu vardır; tahtadaki pullar ve toplanmış pullar birlikte sayılır. Bu yüzden imkânsız bir konum kuramazsınız. Bir tıklama pul ekleyemiyorsa panelde kırmızı bir mesaj görünür.</p>
+<p>Panelin iki büyük butonu vardır:</p>
+<ul>
+  <li><span class="btn">Back to the game</span> Edit position'dan çıkar ve asıl konumu tam olduğu gibi geri getirir.</li>
+  <li><span class="btn primary">Analyze this position</span> açık maçın yerine düzenlediğiniz konumu koyar; bu yüzden SHARK önce size sorar. Maç henüz kaydedilmediyse <span class="ui">Save and analyze</span> seçeneğini seçebilirsiniz. Sonra SHARK ipucunu gösterir: iki zar da ayarlıysa bir hamle ipucu, hiç zar ayarlı değilse bir küp kararı. Oyun listesinde, <span class="ui">Paste position</span> sonrasındaki gibi bir <em>(set board ...)</em> satırı belirir.</li>
+</ul>
+<p>SHARK konumu analiz etmeden önce denetler:</p>
+<ul>
+  <li>Her tarafın tahtada ya da barda en az bir pulu olmalıdır.</li>
+  <li>İki zar da ayarlı olmalıdır ya da hiçbiri ayarlı olmamalıdır.</li>
+  <li>Zar yoksa konum bir küp kararı olarak analiz edilir. Bunun için bir küp kararının bulunması gerekir. Küp kapalıysa, maç 1 puanlıksa, Crawford oyunundaysanız ya da küp rakibin elindeyse bu mümkün değildir. O zaman <span class="btn primary">Analyze this position</span> grileşir ve paneldeki mesaj nedenini söyler.</li>
+</ul>
+<p><span class="ui">Home</span>'a gitmek, oyun listesinden bir şey seçmek, yeni bir maç başlatmak, bir konum yapıştırmak veya bir dosya açmak da Edit position'ı bitirir.</p>
 
 <h3 id="panel">Panel butonu</h3>
 <p><span class="ui">Panel</span>, sağ paneli gizler veya gösterir. Panel gizlendiğinde tahta daha fazla yer kazanır.</p>

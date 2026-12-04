@@ -2065,7 +2065,7 @@ PasteIDs(void)
         return;
 
     if (editing)
-        click_edit();
+        ToolbarEditStop(FALSE); /* pasting replaces the position: leave the editor (it is not re-entered) */
 
     sz = g_strdup_printf("set gnubgid %s", text);
     g_free(text);
@@ -2085,9 +2085,6 @@ PasteIDs(void)
     if (fX)
         GTKSet(ap);
 #endif                          /* USE_GTK */
-
-    if (editing)
-        click_edit();
 }
 
 extern void
@@ -2223,6 +2220,11 @@ GTKUndoUser(void)
 {
     BoardData *bd = BOARD(pwBoard)->board_data;
 
+    if (board_edit_active()) {  /* editing a position: Undo takes back the last edit */
+        if (bd->drag_point < 0)
+            board_edit_undo();
+        return;
+    }
     if (fGUIUndoStep) {
         if (bd->drag_point >= 0) {      /* a checker in the hand: just put it back */
             GdkEventButton dummyEvent;
@@ -5329,6 +5331,7 @@ GTKClassicMenuSync(void)
 }
 static GtkWidget *pwLeftHolder = NULL, *pwLeftHandle = NULL;
 static int fReviewMode = FALSE;
+static int fReviewUnsaved = FALSE;      /* review of a finished match that was played here and not saved yet */
 
 static int fLeftMenuLocked = FALSE;     /* a match without a human player is running: only Stop is wanted */
 
@@ -5511,6 +5514,7 @@ extern void
 GTKSetReviewMode(int f)
 {
     GTKShowRematch(FALSE);      /* (GTKMatchOver shows it again right after a match end) */
+    fReviewUnsaved = FALSE;     /* (GTKMatchOver sets it again right after a match end) */
     if ((f != 0) == (fReviewMode != 0))
         return;                 /* nothing changes (also keeps the panel as the player left it in a running match) */
     fReviewMode = f;
@@ -5545,6 +5549,7 @@ GTKShowGamePage(void)
 extern void
 GTKShowStartPage(void)
 {
+    ToolbarEditStop(TRUE);      /* leaving the board (Home): the position editor (if open) is left cleanly */
     if (pwStack)
         gtk_stack_set_visible_child_name(GTK_STACK(pwStack), "start");
 }
@@ -5996,7 +6001,15 @@ GTKRematch(void)
 extern void
 GTKMatchOver(void)
 {
+    fReviewUnsaved = TRUE;      /* the finished match exists only in memory until it is saved */
     GTKShowRematch(pStartCmds && pStartCmds->len > 0);
+}
+
+/* the match was saved (as a SHARK file): leaving its analysis view needs no question any more */
+extern void
+GTKMatchSaved(void)
+{
+    fReviewUnsaved = FALSE;
 }
 
 static void
@@ -6937,7 +6950,96 @@ LeftMenuToStartClicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
         MatchLeftOnPurpose();   /* the answer was given here: a new match does not ask again */
     } else if (plGame && !GTKInReviewMode())
         MatchLeftOnPurpose();   /* a stopped match between computers is left for good: a new match does not ask */
+    else if (plGame && fReviewUnsaved) {
+        /* the analysis view of a finished match that was played here and never saved (an opened file or a saved
+         * match is not asked about) */
+        GtkWidget *dlg = gtk_message_dialog_new(GTK_WINDOW(pwMain), GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
+                                                GTK_BUTTONS_NONE, "%s", _("Save the match?"));
+        int res;
+
+        gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dlg), "%s",
+                                                 _("Your match isn't saved. You can't come back to it from the start screen."));
+        gtk_dialog_add_button(GTK_DIALOG(dlg), _("Cancel"), GTK_RESPONSE_CANCEL);
+        gtk_dialog_add_button(GTK_DIALOG(dlg), _("Leave without saving"), GTK_RESPONSE_NO);
+        gtk_dialog_add_button(GTK_DIALOG(dlg), _("Save"), GTK_RESPONSE_YES);
+        gtk_dialog_set_default_response(GTK_DIALOG(dlg), GTK_RESPONSE_YES);
+        res = gtk_dialog_run(GTK_DIALOG(dlg));
+        gtk_widget_destroy(dlg);
+
+        if (res == GTK_RESPONSE_YES) {
+            GTKSave(NULL, 0, NULL);
+            if (fReviewUnsaved)
+                return;         /* the save window was cancelled (or failed): stay in the match */
+        } else if (res != GTK_RESPONSE_NO)
+            return;
+        MatchLeftOnPurpose();   /* the answer was given here: a new match does not ask again */
+    }
     GTKShowStartPage();
+}
+
+/* "Analyze this position" of the position editor: the edited position is opened as a new match (the same as pasting
+ * its IDs) and analysed with Hint: the best moves for the dice that were set, or the cube decision when there are none.
+ * The match that was on the screen is closed (a saved file is not touched), so the user is asked first. */
+extern void
+GTKEditAnalyze(void)
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    char szID[160], szMsg[200], szKeep0[MAX_NAME_LEN], szKeep1[MAX_NAME_LEN], *sz;
+    int fUnsaved = plGame && ((!GTKInReviewMode() && (ap[0].pt == PLAYER_HUMAN || ap[1].pt == PLAYER_HUMAN))
+                              || fReviewUnsaved);
+
+    if (!board_edit_make_id(bd, szID, sizeof szID, szMsg, sizeof szMsg)) {
+        GtkWidget *dlg = gtk_message_dialog_new(GTK_WINDOW(pwMain), GTK_DIALOG_MODAL, GTK_MESSAGE_INFO, GTK_BUTTONS_OK,
+                                                "%s", "This position cannot be analyzed yet.");
+
+        gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dlg), "%s", szMsg);
+        gtk_dialog_run(GTK_DIALOG(dlg));
+        gtk_widget_destroy(dlg);
+        return;
+    }
+
+    if (plGame) {
+        GtkWidget *dlg = gtk_message_dialog_new(GTK_WINDOW(pwMain), GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
+                                                GTK_BUTTONS_NONE, "%s", "Analyze this position?");
+        int res;
+
+        gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dlg), "%s", fUnsaved ?
+                                                 "The position opens as a new match, so the match you are looking at is closed. Your match isn't saved."
+                                                 : "The position opens as a new match, so the match you are looking at is closed. A file you saved is not changed.");
+        gtk_dialog_add_button(GTK_DIALOG(dlg), "Cancel", GTK_RESPONSE_CANCEL);
+        if (fUnsaved) {
+            gtk_dialog_add_button(GTK_DIALOG(dlg), "Analyze without saving", GTK_RESPONSE_NO);
+            gtk_dialog_add_button(GTK_DIALOG(dlg), "Save and analyze", GTK_RESPONSE_YES);
+            gtk_dialog_set_default_response(GTK_DIALOG(dlg), GTK_RESPONSE_YES);
+        } else {
+            gtk_dialog_add_button(GTK_DIALOG(dlg), "Analyze", GTK_RESPONSE_YES);
+            gtk_dialog_set_default_response(GTK_DIALOG(dlg), GTK_RESPONSE_YES);
+        }
+        res = gtk_dialog_run(GTK_DIALOG(dlg));
+        gtk_widget_destroy(dlg);
+
+        if (res == GTK_RESPONSE_YES && fUnsaved) {
+            GTKSave(NULL, 0, NULL);
+            if (fReviewUnsaved)
+                return;         /* the save window was cancelled (or failed): stay in the editor */
+        } else if (res != GTK_RESPONSE_YES && res != GTK_RESPONSE_NO)
+            return;
+        MatchLeftOnPurpose();   /* the answer was given here: the new match does not ask again */
+    }
+
+    ToolbarEditStop(FALSE);
+
+    /* keep the player names (e.g. the bot the user chose): an ID only sets a position / match state */
+    g_strlcpy(szKeep0, ap[0].szName, sizeof(szKeep0));
+    g_strlcpy(szKeep1, ap[1].szName, sizeof(szKeep1));
+    sz = g_strdup_printf("set gnubgid %s", szID);
+    UserCommand(sz);
+    g_free(sz);
+    g_strlcpy(ap[0].szName, szKeep0, sizeof(ap[0].szName));
+    g_strlcpy(ap[1].szName, szKeep1, sizeof(ap[1].szName));
+    GTKSet(ap);
+
+    UserCommand("hint");
 }
 #endif
 
@@ -7061,6 +7163,11 @@ CreateMainWindow(void)
         gtk_accel_group_connect(pagMain, GDK_KEY_F11, GDK_CONTROL_MASK | GDK_SHIFT_MASK, GTK_ACCEL_VISIBLE,
                                 g_cclosure_new(G_CALLBACK(DeveloperAccel), NULL, NULL));
     }
+#endif
+
+#if GTK_CHECK_VERSION(3,0,0) && !GTK_CHECK_VERSION(4,0,0)
+    /* Edit position: the panel with the tools, shown above the board only while a position is edited */
+    box_append_compat(GTK_BOX(pwVbox), board_edit_panel_new(), FALSE, FALSE, 0);
 #endif
 
 #if GTK_CHECK_VERSION(3,0,0)
@@ -10969,7 +11076,6 @@ GTKDumpStatcontextOld(int game)
 {
     GtkWidget *copyMenu, *menu_item, *pvbox, *pwUsePanels;
     GtkWidget *navi_combo;
-    GtkWidget *addToDbButton;
 
     /* the 3D graph seems buggy and makes gnubg crash, removing for now */
 
@@ -10999,12 +11105,6 @@ GTKDumpStatcontextOld(int game)
 
     pwStatDialog = GTKCreateDialog("", DT_INFO, NULL, DIALOG_FLAG_MODAL, G_CALLBACK(gtk_widget_destroy), NULL);
     // pwStatDialog = GTKCreateDialog("", DT_INFO, NULL, DIALOG_FLAG_NONE, G_CALLBACK(gtk_widget_destroy), NULL);
-
-    if (!fAutoDB) {
-        addToDbButton = gtk_dialog_add_button(
-            GTK_DIALOG(pwStatDialog), _("Add to DB"), 1);
-        g_signal_connect(addToDbButton, "clicked", G_CALLBACK(GtkRelationalAddMatch), pwStatDialog);
-    }
 
     pwNotebook = gtk_notebook_new();
     gtk_notebook_set_scrollable(GTK_NOTEBOOK(pwNotebook), TRUE);
@@ -11764,6 +11864,14 @@ RevDetails(GtkWidget * box, const statcontext * psc)
             ng[p][1] = psc->anGood[p][1];
         }
 
+        /* cube tab: cube analysis exists but this player had no counted cube decision -> PR 0.00 */
+        if (what == 2 && fCube) {
+            for (p = 0; p < 2; p++)
+                if (!afPR[p]) {
+                    afPR[p] = TRUE;
+                    adPR[p] = 0.0;
+                }
+        }
         s0 = afPR[0] ? g_strdup_printf("%.2f", adPR[0]) : g_strdup(_("n/a"));
         s1 = afPR[1] ? g_strdup_printf("%.2f", adPR[1]) : g_strdup(_("n/a"));
         RevDetailRow(grid, row++, _("PR"), NULL, s0, s1, REV_ROW_BIG);

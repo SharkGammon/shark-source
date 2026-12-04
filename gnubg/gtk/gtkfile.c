@@ -59,6 +59,45 @@ FilterAdd(const char *fn, const char *pt, GtkFileChooser * fc)
     gtk_file_chooser_add_filter(fc, aff);
 }
 
+/* GTK sizes a file chooser from its parent window, so with a maximised main window on a small
+ * screen the dialog came out taller than the screen and its Save/Open/Cancel buttons were
+ * unreachable.  Give every chooser an explicit default size that fits the work area. */
+static void
+FitFileDialogToScreen(GtkWidget * fc)
+{
+    gint w = 900, h = 600;      /* comfortable size on a large screen */
+    gint maxw = 0, maxh = 0;
+#if GTK_CHECK_VERSION(3,22,0)
+    GdkDisplay *display = gdk_display_get_default();
+    GdkMonitor *monitor = NULL;
+    GdkRectangle area;
+
+    if (pwMain && gtk_widget_get_window(pwMain))
+        monitor = gdk_display_get_monitor_at_window(display, gtk_widget_get_window(pwMain));
+    if (!monitor)
+        monitor = gdk_display_get_primary_monitor(display);
+    if (monitor) {
+        gdk_monitor_get_workarea(monitor, &area);
+        if (area.width > 0 && area.height > 0) {
+            maxw = area.width * 9 / 10;
+            maxh = area.height * 8 / 10;
+            w = MIN(w, maxw);
+            h = MIN(h, maxh);
+        }
+    }
+#endif
+    gtk_window_set_default_size(GTK_WINDOW(fc), w, h);
+    /* GTK's file chooser overrides the default size when it is mapped, so also set an upper
+     * limit; this is what really keeps the dialog (and its buttons) on the screen. */
+    if (maxw > 0 && maxh > 0) {
+        GdkGeometry geom;
+
+        geom.max_width = maxw;
+        geom.max_height = maxh;
+        gtk_window_set_geometry_hints(GTK_WINDOW(fc), NULL, &geom, GDK_HINT_MAX_SIZE);
+    }
+}
+
 static GtkWidget *
 GnuBGFileDialog(const gchar * prompt, const gchar * folder, const gchar * name, GtkFileChooserAction action)
 {
@@ -104,6 +143,7 @@ GnuBGFileDialog(const gchar * prompt, const gchar * folder, const gchar * name, 
     }
     gtk_window_set_modal(GTK_WINDOW(fc), TRUE);
     gtk_window_set_transient_for(GTK_WINDOW(fc), GTK_WINDOW(pwMain));
+    FitFileDialogToScreen(fc);
 
     if (folder && *folder && g_file_test(folder, G_FILE_TEST_IS_DIR))
         gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(fc), folder);
@@ -277,6 +317,8 @@ SaveCommon(guint f, gchar * prompt)
             UserCommand(cmd);
             UserCommand("save settings");
             g_free(cmd);
+            if (type == EXPORT_SGF && gtk_combo_box_get_active(GTK_COMBO_BOX(so.mgp)) == 0)
+                GTKMatchSaved();        /* the whole match is on disk now */
         }
         g_free(fn);
     }

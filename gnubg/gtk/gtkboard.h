@@ -174,7 +174,16 @@ extern unsigned int convert_point(int i, int player);
 
 extern void board_create_pixmaps(GtkWidget * board, BoardData * bd);
 extern void board_free_pixmaps(BoardData * bd);
-extern void board_edit(BoardData * bd);
+/* Shark position editor (see gtkboard.c) */
+extern GtkWidget *board_edit_panel_new(void);
+extern void board_edit_enter(BoardData * bd);
+extern void board_edit_leave(BoardData * bd, int fRestore);
+extern gboolean board_edit_active(void);
+extern void board_edit_update_panel(BoardData * bd);
+extern void board_edit_undo(void);
+extern void board_edit_redo(void);
+extern void board_edit_set_roll(int fMove);
+extern gboolean board_edit_make_id(BoardData * bd, char *sz, size_t cb, char *msg, size_t cbmsg);
 
 extern void InitBoardPreview(BoardData * bd);
 

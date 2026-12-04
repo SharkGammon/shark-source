@@ -96,6 +96,37 @@ static randctx rctx;
 static gint board_set(Board * board, gchar * board_text, gint resigned, gint cube_use);
 static void InitialPos(BoardData * bd);
 
+/* ---- SHARK position editor ("Edit position") ----------------------------------------------------------------------
+ * While editing, the board shows a position of its own: bd->points plus the values below.  Nothing of the game in the
+ * program is touched (no "set board" and the like), so "Back to the game" is just ShowBoard().  Positive points are the
+ * bottom player's checkers, negative the top player's, whoever is on roll.  The 15 checkers of a colour are always
+ * somewhere: on the board, on the bar, or (the rest) in the bear-off tray. */
+typedef struct {
+    gint points[28];
+    gint fMove;                 /* player on roll: 0 = top, 1 = bottom */
+    guint dice[2];              /* 0 = not set */
+    gint nCube;                 /* cube value 1, 2, 4, ... */
+    gint fCubeOwner;            /* -1 centre, 0 top, 1 bottom */
+} EditSnap;
+
+#define EDIT_UNDO_MAX 200
+typedef struct {
+    gboolean active;
+    gint colour;                /* checkers added by a click: 1 = bottom player's, -1 = top player's */
+    gint fMove;
+    guint dice[2];
+    gint nCube;
+    gint fCubeOwner;
+    gint nUndo, nRedo;
+    EditSnap undo[EDIT_UNDO_MAX], redo[EDIT_UNDO_MAX];
+    GtkWidget *panel, *status, *bAnalyze, *bUndo, *bRedo;
+    GtkWidget *bColour[2];      /* [0] top player's checkers, [1] bottom player's */
+    GtkWidget *bRoll[2];
+    GtkWidget *cDie[2], *cCube, *cOwner;
+    gboolean fBusy;             /* the panel is being set from the state: ignore its signals */
+} EditState;
+static EditState ed;
+
 #if GTK_CHECK_VERSION(3,0,0)
 /* default orientation is horizontal, set to vertical in board_init() */
 G_DEFINE_TYPE(Board, board, GTK_TYPE_BOX)
@@ -1002,7 +1033,9 @@ board_update_actions(BoardData * bd, toolbarcontrol c)
 {
     gboolean fRoll = FALSE, fAnswer = FALSE, fBeaver = FALSE, fRerollChoice = FALSE;
 
-    if (GTKInReviewMode()) {
+    if (ed.active) {
+        /* a position is being edited: no game buttons on the board */
+    } else if (GTKInReviewMode()) {
         /* analysis layout (match over, file opened): nothing to roll or double, no buttons on the board
          * (Analyze and Game Review are real buttons above the board, see bd->topbar) */
     } else if (RerollPending() && bd->playing && !ToolbarIsEditing(pwToolbar)) {
@@ -1021,8 +1054,9 @@ board_update_actions(BoardData * bd, toolbarcontrol c)
     bd->actionShow[ACT_TAKE] = bd->actionShow[ACT_PASS] = fAnswer;
     bd->actionShow[ACT_BEAVER] = fBeaver;
     bd->actionShow[ACT_REROLL] = bd->actionShow[ACT_CONFIRM] = fRerollChoice;
-    if (bd->topbar && gtk_widget_get_visible(bd->topbar) != (GTKInReviewMode() != 0)) {
-        gtk_widget_set_visible(bd->topbar, GTKInReviewMode() != 0);
+    /* (not while a position is being edited: the edit panel above the board has the buttons then) */
+    if (bd->topbar && gtk_widget_get_visible(bd->topbar) != (GTKInReviewMode() != 0 && !ed.active)) {
+        gtk_widget_set_visible(bd->topbar, GTKInReviewMode() != 0 && !ed.active);
         gtk_widget_queue_resize(bd->topbar);
     }
     board_action_hover(bd, -1, -1);     /* the buttons changed: no hover colour, normal pointer */
@@ -2593,177 +2627,899 @@ updateBoard(GtkWidget * UNUSED(board), BoardData * bd)
 #endif
 }
 
-/* Snowie style editing: we will try to place i chequers of the
- * indicated colour on point n.  The x,y coordinates will be used to
- * map to a point n and a checker position i.
- *
- * Clicking on a point occupied by the opposite color clears the point
- * first.  If not enough chequers are available in the bearoff tray,
- * we try to add what we can.  So if there are no chequers in the
- * bearoff tray, no chequers will be added.  This may be a point of
- * confusion during usage.  Clicking on the outside border of a point
- * corresponds to i=0, i.e. remove all chequers from that point. */
-static void
-board_quick_edit(GtkWidget * board, BoardData * bd, int x, int y, int dragging)
+/* ---- SHARK position editor: state changes, undo, checks ---------------------------------------------------------- */
+
+#if GTK_CHECK_VERSION(3,0,0) && !GTK_CHECK_VERSION(4,0,0)
+
+static void update_buttons(BoardData * bd);
+static char edit_msg[200];      /* what the last click could not do ("" = nothing to say) */
+
+/* The two sides' checker colours, as the board draws them: the lighter one is called White, the other Black. */
+static const char *
+edit_colour_name(const BoardData * bd, int iSide)
 {
-    int current, delta, c_chequer;
-    int off, opponent_off;
-    int opponent_bar;
-    int n, i;
+    float lum[2];
+    int i;
 
-    int colour = bd->drag_button == 1 ? 1 : -1;
+    for (i = 0; i < 2; i++)
+        lum[i] = 0.2126f * bd->rd->aarColour[i][0] + 0.7152f * bd->rd->aarColour[i][1] + 0.0722f * bd->rd->aarColour[i][2];
+    if (lum[iSide] == lum[1 - iSide])
+        return iSide ? "Black" : "White";
+    return lum[iSide] > lum[1 - iSide] ? "White" : "Black";
+}
 
+/* iSide: 0 = the top player's checkers (negative points), 1 = the bottom player's */
+static int
+edit_count_on_board(const BoardData * bd, int colour)
+{
+    int i, n = 0;
+
+    for (i = 0; i <= 25; i++)
+        if (bd->points[i] * colour > 0)
+            n += abs(bd->points[i]);
+    return n;
+}
+
+/* the board as a TanBoard with [0] = top player, [1] = bottom player */
+static void
+edit_tan_board(const BoardData * bd, TanBoard an)
+{
+    int i;
+
+    for (i = 0; i < 24; i++) {
+        an[0][i] = bd->points[24 - i] < 0 ? (unsigned int) -bd->points[24 - i] : 0;
+        an[1][i] = bd->points[i + 1] > 0 ? (unsigned int) bd->points[i + 1] : 0;
+    }
+    an[0][24] = (unsigned int) abs(bd->points[0]);
+    an[1][24] = (unsigned int) abs(bd->points[25]);
+}
+
+/* TRUE when the position can be analysed; msg says what is wrong (or is empty) */
+static gboolean
+edit_check(const BoardData * bd, char *msg, size_t cb)
+{
+    if (msg && cb)
+        msg[0] = 0;
+    if (edit_count_on_board(bd, 1) == 0 || edit_count_on_board(bd, -1) == 0) {
+        if (msg)
+            g_snprintf(msg, cb, "%s", "Each side needs at least one checker on the board or on the bar.");
+        return FALSE;
+    }
+    if ((ed.dice[0] == 0) != (ed.dice[1] == 0)) {
+        if (msg)
+            g_snprintf(msg, cb, "%s", "Set both dice, or neither (then the cube decision is analyzed).");
+        return FALSE;
+    }
+    if (ed.dice[0] == 0) {
+        /* no dice: the cube decision of the player on roll is analyzed; say now when there is none */
+        int nMatchTo = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->match)));
+        const char *why = NULL;
+
+        if (!ms.fCubeUse)
+            why = "The cube is not in use in this game.";
+        else if (nMatchTo == 1)
+            why = "There is no cube in a 1-point match.";
+        else if (bd->crawford && gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(bd->crawford)) && nMatchTo)
+            why = "There is no cube in the Crawford game.";
+        else if (ed.fCubeOwner >= 0 && ed.fCubeOwner != ed.fMove)
+            why = "The cube belongs to the other side, so the player on roll cannot double.";
+        if (why) {
+            if (msg)
+                g_snprintf(msg, cb, "%s Set both dice to analyze the move.", why);
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+static void edit_refresh(BoardData * bd);
+
+static void
+edit_say(const char *msg)
+{
+    g_snprintf(edit_msg, sizeof edit_msg, "%s", msg ? msg : "");
+}
+
+static void
+edit_snap_take(const BoardData * bd, const int *points, EditSnap * s)
+{
+    memcpy(s->points, points ? points : bd->points, sizeof s->points);
+    s->fMove = ed.fMove;
+    s->dice[0] = ed.dice[0];
+    s->dice[1] = ed.dice[1];
+    s->nCube = ed.nCube;
+    s->fCubeOwner = ed.fCubeOwner;
+}
+
+static void
+edit_snap_put(BoardData * bd, const EditSnap * s)
+{
+    memcpy(bd->points, s->points, sizeof bd->points);
+    ed.fMove = s->fMove;
+    ed.dice[0] = s->dice[0];
+    ed.dice[1] = s->dice[1];
+    ed.nCube = s->nCube;
+    ed.fCubeOwner = s->fCubeOwner;
+}
+
+/* Remember how things were before a change (points = the board before it, NULL = as it is now). */
+static void
+edit_push_undo(BoardData * bd, const int *points)
+{
+    if (ed.nUndo >= EDIT_UNDO_MAX) {
+        memmove(&ed.undo[0], &ed.undo[1], sizeof(EditSnap) * (EDIT_UNDO_MAX - 1));
+        ed.nUndo--;
+    }
+    edit_snap_take(bd, points, &ed.undo[ed.nUndo++]);
+    ed.nRedo = 0;
+}
+
+static void
+edit_undo(BoardData * bd)
+{
+    if (ed.nUndo <= 0)
+        return;
+    edit_snap_take(bd, NULL, &ed.redo[ed.nRedo++]);
+    edit_snap_put(bd, &ed.undo[--ed.nUndo]);
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_redo(BoardData * bd)
+{
+    if (ed.nRedo <= 0)
+        return;
+    edit_snap_take(bd, NULL, &ed.undo[ed.nUndo++]);
+    edit_snap_put(bd, &ed.redo[--ed.nRedo]);
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+extern void
+board_edit_undo(void)
+{
+    if (ed.active)
+        edit_undo(BOARD(pwBoard)->board_data);
+}
+
+extern void
+board_edit_redo(void)
+{
+    if (ed.active)
+        edit_redo(BOARD(pwBoard)->board_data);
+}
+
+/* put the editor's position on the board and update everything that shows it */
+static void
+edit_refresh(BoardData * bd)
+{
+    TanBoard an;
+    char sz[512];
+    int i;
+
+    edit_tan_board(bd, an);
+    FIBSBoard(sz, an, ed.fMove, ap[1].szName, ap[0].szName, ms.nMatchTo, ms.anScore[1], ms.anScore[0],
+              (int) ed.dice[0], (int) ed.dice[1], ed.nCube, ed.fCubeOwner, 0, ed.fMove, ms.fCrawford,
+              bd->nchequers ? bd->nchequers : 15, ms.fPostCrawford);
+    board_set(BOARD(pwBoard), sz, 0, ms.fCubeUse);
+    bd->computer_turn = 0;
+    update_buttons(bd);
+    if (bd->rd->nSize != 0) {
+        for (i = 0; i < 28; i++)
+            board_invalidate_point(bd, i);
+        gtk_widget_queue_draw(bd->drawing_area);
+    }
+    board_edit_update_panel(bd);
+}
+
+/* ---- adding, removing, moving checkers ---- */
+
+static void
+edit_add(BoardData * bd, int n)
+{
+    int c = ed.colour, tray = c > 0 ? 26 : 27, before[28];
+    char sz[160];
+
+    if (n == (c > 0 ? 0 : 25)) {
+        edit_say("That bar is for the other side's checkers.");
+        board_edit_update_panel(bd);
+        return;
+    }
+    if (bd->points[n] * c < 0) {
+        edit_say("That point holds the other side's checkers. Remove them first.");
+        board_edit_update_panel(bd);
+        return;
+    }
+    if (bd->points[tray] == 0) {
+        g_snprintf(sz, sizeof sz, "All %d %s checkers are already on the board. Remove one first.", bd->nchequers,
+                   edit_colour_name(bd, c > 0 ? 1 : 0));
+        edit_say(sz);
+        board_edit_update_panel(bd);
+        return;
+    }
+    memcpy(before, bd->points, sizeof before);
+    edit_push_undo(bd, before);
+    bd->points[tray] -= c;
+    bd->points[n] += c;
+    edit_say(NULL);
+    playSound(SOUND_CHEQUER);
+    edit_refresh(bd);
+}
+
+/* where the pointer is: a point 0..25 (with slot = which checker place of it), a tray 26 / 27, or something else */
+static int
+edit_hit(GtkWidget * board, BoardData * bd, int x, int y, int *pslot)
+{
+    int n;
+
+    *pslot = -1;
 #if defined(USE_BOARD3D)
-    if (display_is_3d(bd->rd))
+    if (display_is_3d(bd->rd)) {
+        GtkAllocation allocation;
+
+        gtk_widget_get_allocation(board, &allocation);
+        y = allocation.height - y;
         n = BoardPoint3d(bd, x, y);
-    else
-#endif
-        /* Map (x,y) to a point from 0..27 using a version of
-         * board_point() that ignores the dice and cube and which allows
-         * clicking on a narrow border */
-        n = board_point_with_border(board, bd, x, y);
-
-    if (!dragging && (n == POINT_UNUSED0 || n == POINT_UNUSED1 || n == 26 || n == 27)) {
-        board_invalidate_dice(bd);
-        board_invalidate_cube(bd);
-        if (n == 26 || n == 27) {       /* click on bearoff tray in edit mode -- bear off all chequers */
-            for (i = 0; i < 26; i++) {
-                bd->points[i] = 0;
-            }
-            bd->points[26] = bd->nchequers;
-            bd->points[27] = -bd->nchequers;
-            /* Reset dice and cube */
-            ms.anDice[0] = ms.anDice[1] = 0;
-            ms.fTurn = ms.fMove = 1;
-            ms.fResigned = ms.fDoubled = 0;
-            bd->diceRoll[0] = bd->diceRoll[1] = 0;
-            bd->diceShown = DICE_BELOW_BOARD;
-            bd->turn = 1;
-            ms.nCube = 1;
-            bd->cube = 0;
-            ms.fCubeOwner = -1;
-            bd->cube_owner = 0;
-            ms.gs = GAME_PLAYING;
-        } else {                /* if (n == POINT_UNUSED0 || n == POINT_UNUSED1) */
-            /* click on unused bearoff tray in edit mode -- reset to starting position */
-            TanBoard anBoard;
-            InitBoard(anBoard, ms.bgv);
-            /* Reset dice and cube */
-            ms.anDice[0] = ms.anDice[1] = 0;
-            ms.fTurn = ms.fMove = 1;
-            ms.fResigned = ms.fDoubled = 0;
-            bd->diceRoll[0] = bd->diceRoll[1] = 0;
-            bd->diceShown = DICE_BELOW_BOARD;
-            bd->turn = 1;
-            ms.nCube = 1;
-            bd->cube = 0;
-            ms.fCubeOwner = -1;
-            bd->cube_owner = 0;
-            ms.gs = GAME_PLAYING;
-            write_board(bd, anBoard);
-        }
-#if defined(USE_BOARD3D)
-        if (!display_is_3d(bd->rd))
-#endif
-        {
-            board_invalidate_cube(bd);
-            for (i = 0; i < 28; i++)
-                board_invalidate_point(bd, i);
-        }
-
-        updateBoard(board, bd);
+        if (n >= 0 && n <= 25)
+            *pslot = BoardSubPoint3d(bd, x, y, n);
+        return n;
     }
-
-    /* Only points or bar allowed */
-    if (n < 0 || n > 25)
-        return;
-
-    /* Make sure that if we drag across a bar, we started on that bar.
-     * This is to make sure that if you drag a prime across say point
-     * 4 to point 9, you don't inadvertently add chequers to the bar */
-    if (dragging && (n == 0 || n == 25) && n != bd->qedit_point)
-        return;
-
-    bd->qedit_point = n;
-
-    off = (colour == 1) ? 26 : 27;
-    opponent_off = (colour == 1) ? 27 : 26;
-
-    opponent_bar = (colour == 1) ? 0 : 25;
-
-    /* Can't add checkers to the wrong bar */
-    if (n == opponent_bar)
-        return;
-
-    c_chequer = (n == 0 || n == 25) ? 3 : 5;
-
-    current = abs(bd->points[n]);
-
-    /* Given n, map (x, y) to the ith checker position on point n */
-#if defined(USE_BOARD3D)
-    if (display_is_3d(bd->rd))
-        i = BoardSubPoint3d(bd, x, y, n);
-    else
 #endif
-        i = board_chequer_number(board, bd, n, x, y);
-    if (i < 0)
-        return;
+    n = board_point_with_border(board, bd, x, y);
+    if (n >= 0 && n <= 25)
+        *pslot = board_chequer_number(board, bd, n, x, y);
+    return n;
+}
 
-    /* We are at the maximum position in the point, so we should not
-     * respond to dragging.  Each click will try to add one more
-     * chequer */
-    if (!dragging && i >= c_chequer && current >= c_chequer)
-        i = current + 1;
+/* Left button down: on an empty place of a point one checker of the chosen colour is added; on a checker (or on the
+ * tray, which holds the checkers that are not on the board) the checker is picked up, and the release decides. */
+static gboolean
+edit_press(GtkWidget * board, BoardData * bd, GdkEventButton * event)
+{
+    int x = (int) event->x, y = (int) event->y, n, slot;
 
-    /* Clear chequers of the other colour from this point */
-    if (current && ((SGN(bd->points[n])) != colour)) {
-        bd->points[opponent_off] += current * -colour;
-        bd->points[n] = 0;
-        current = 0;
-
-#if defined(USE_BOARD3D)
-        if (display_is_3d(bd->rd)) {
-            gtk_widget_queue_draw(board);
-            updatePieceOccPos(bd, bd->bd3d);
-        } else
-#endif
-        {
-            board_invalidate_point(bd, n);
-            board_invalidate_point(bd, opponent_off);
-        }
+    edit_say(NULL);
+    if (event->button != 1) {
+        board_edit_update_panel(bd);
+        return TRUE;
     }
-
-    delta = i - current;
-
-    /* No chequers of our colour added or removed */
-    if (delta == 0)
-        return;
-
-    if (delta < 0) {            /* Need to remove some chequers of the same colour */
-        bd->points[off] -= delta * colour;
-        bd->points[n] += delta * colour;
+    n = edit_hit(board, bd, x, y, &slot);
+    if (n == 26 || n == 27) {
+        if (bd->points[n] == 0) {
+            board_edit_update_panel(bd);
+            return TRUE;
+        }
+    } else if (n >= 0 && n <= 25) {
+        if (bd->points[n] == 0 || slot < 1 || slot > abs(bd->points[n])) {
+            edit_add(bd, n);
+            return TRUE;
+        }
     } else {
-        int mv, avail = abs(bd->points[off]);
-        /* any free chequers? */
-        if (!avail)
-            return;
-        /* move up to delta chequers, from avail chequers to point n */
-        mv = (avail > delta) ? delta : avail;
-
-        bd->points[off] -= mv * colour;
-        bd->points[n] += mv * colour;
+        board_edit_update_panel(bd);
+        return TRUE;
     }
+
+    bd->drag_button = 1;
+    bd->click_time = gdk_event_get_time((GdkEvent *) event);
+    bd->DragTargetHelp = 0;
+    board_start_drag(board, bd, n, x, y);
+    board_drag(board, bd, x, y);
+    return TRUE;
+}
+
+static gboolean
+edit_release(GtkWidget * board, BoardData * bd, GdkEventButton * event)
+{
+    int x = (int) event->x, y = (int) event->y, src, c, tray, dest, slot;
+    gboolean fMoved = FALSE;
+    guint32 dt;
+
+    if (bd->drag_point < 0)
+        return TRUE;
 
 #if defined(USE_BOARD3D)
     if (!display_is_3d(bd->rd))
 #endif
+        board_end_drag(board, bd);
+
+    src = bd->drag_point;
+    c = bd->drag_colour;
+    tray = c > 0 ? 26 : 27;
+    dest = edit_hit(board, bd, x, y, &slot);
+    dt = gdk_event_get_time((GdkEvent *) event) - bd->click_time;
+    bd->drag_point = -1;
+    bd->DragTargetHelp = 0;
+
+    if (dest == 26 || dest == 27 || dest == POINT_UNUSED0 || dest == POINT_UNUSED1)
+        dest = tray;            /* dropped on a tray: the checker leaves the board */
+    else if (dest == src && dt < CLICK_TIME)
+        dest = tray;            /* a click on a checker removes it */
+
+    if (dest == tray) {
+        if (src != tray) {
+            bd->points[tray] += c;
+            fMoved = TRUE;
+        } else
+            bd->points[src] += c;
+    } else if (dest >= 0 && dest <= 25 && dest != src) {
+        if (dest == (c > 0 ? 0 : 25)) {
+            edit_say("That bar is for the other side's checkers.");
+            bd->points[src] += c;
+        } else if (bd->points[dest] * c < 0) {
+            edit_say("That point holds the other side's checkers. Remove them first.");
+            bd->points[src] += c;
+        } else {
+            bd->points[dest] += c;
+            fMoved = TRUE;
+        }
+    } else
+        bd->points[src] += c;   /* nowhere (or back where it came from): it goes back */
+
+    if (fMoved) {
+        edit_push_undo(bd, bd->preDrag);
+        playSound(SOUND_CHEQUER);
+    }
+    edit_refresh(bd);
+    return TRUE;
+}
+
+static gboolean
+edit_motion(GtkWidget * board, BoardData * bd, GdkEventMotion * event)
+{
+    if (bd->drag_point >= 0)
+        board_drag(board, bd, (int) event->x, (int) event->y);
+    return TRUE;
+}
+
+/* ---- the edit panel above the board ---- */
+
+#define EDIT_CSS \
+    ".shark-edit-panel { background-color: #FFF4D6; border-bottom: 2px solid #E0A800; padding: 6px 12px; }" \
+    ".shark-edit-title { font-weight: bold; font-size: 15px; color: #7A5200; }" \
+    ".shark-edit-status { color: #0C447C; }" \
+    ".shark-edit-warn { color: #A32D2D; font-weight: bold; }" \
+    ".shark-edit-label { color: #0C447C; font-weight: bold; }" \
+    ".shark-edit-big { min-height: 34px; padding: 4px 22px; font-weight: bold; font-size: 14px; }"
+
+static void
+edit_set_names(BoardData * bd)
+{
+    int i;
+    char sz[120];
+
+    ed.fBusy = TRUE;
+    for (i = 0; i < 2; i++) {
+        GtkWidget *lab;
+
+        g_snprintf(sz, sizeof sz, "%s", edit_colour_name(bd, i));
+        lab = g_object_get_data(G_OBJECT(ed.bColour[i]), "label");
+        gtk_label_set_text(GTK_LABEL(lab), sz);
+        lab = g_object_get_data(G_OBJECT(ed.bRoll[i]), "label");
+        gtk_label_set_text(GTK_LABEL(lab), sz);
+        g_snprintf(sz, sizeof sz, "%s's checkers", i ? ap[1].szName : ap[0].szName);
+        gtk_widget_set_tooltip_text(ed.bColour[i], sz);
+        g_snprintf(sz, sizeof sz, "%s is on roll", i ? ap[1].szName : ap[0].szName);
+        gtk_widget_set_tooltip_text(ed.bRoll[i], sz);
+    }
+    gtk_combo_box_text_remove_all(GTK_COMBO_BOX_TEXT(ed.cOwner));
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ed.cOwner), "Centre");
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ed.cOwner), edit_colour_name(bd, 0));
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ed.cOwner), edit_colour_name(bd, 1));
+    ed.fBusy = FALSE;
+}
+
+extern void
+board_edit_update_panel(BoardData * bd)
+{
+    char msg[200];
+    gboolean ok;
+    int k;
+
+    if (!ed.active || !ed.panel)
+        return;
+
+    ed.fBusy = TRUE;
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(ed.bColour[ed.colour > 0 ? 1 : 0]), TRUE);
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(ed.bRoll[ed.fMove ? 1 : 0]), TRUE);
+    for (k = 0; k < 2; k++)
+        gtk_combo_box_set_active(GTK_COMBO_BOX(ed.cDie[k]), (int) ed.dice[k]);
     {
-        board_invalidate_point(bd, n);
-        board_invalidate_point(bd, off);
+        int e = 0, v = ed.nCube;
+
+        while (v > 1 && e < 6) {
+            v >>= 1;
+            e++;
+        }
+        gtk_combo_box_set_active(GTK_COMBO_BOX(ed.cCube), e);
+        gtk_combo_box_set_active(GTK_COMBO_BOX(ed.cOwner), ed.fCubeOwner < 0 ? 0 : ed.fCubeOwner == 0 ? 1 : 2);
+    }
+    {
+        gboolean fCube = ms.fCubeUse && !(bd->crawford && gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(bd->crawford)));
+
+        gtk_widget_set_sensitive(ed.cCube, fCube);
+        gtk_widget_set_sensitive(ed.cOwner, fCube);
+    }
+    gtk_widget_set_sensitive(ed.bUndo, ed.nUndo > 0);
+    gtk_widget_set_sensitive(ed.bRedo, ed.nRedo > 0);
+    ed.fBusy = FALSE;
+
+    ok = edit_check(bd, msg, sizeof msg);
+    gtk_widget_set_sensitive(ed.bAnalyze, ok);
+    {
+        GtkStyleContext *sc = gtk_widget_get_style_context(ed.status);
+
+        if (edit_msg[0]) {
+            gtk_label_set_text(GTK_LABEL(ed.status), edit_msg);
+            gtk_style_context_add_class(sc, "shark-edit-warn");
+            gtk_style_context_remove_class(sc, "shark-edit-status");
+        } else if (!ok) {
+            gtk_label_set_text(GTK_LABEL(ed.status), msg);
+            gtk_style_context_add_class(sc, "shark-edit-warn");
+            gtk_style_context_remove_class(sc, "shark-edit-status");
+        } else {
+            gtk_label_set_text(GTK_LABEL(ed.status),
+                               "Click a point to add a checker. Click a checker to remove it. Drag a checker to move it.");
+            gtk_style_context_remove_class(sc, "shark-edit-warn");
+            gtk_style_context_add_class(sc, "shark-edit-status");
+        }
+    }
+}
+
+static void
+edit_colour_toggled(GtkToggleButton * tb, gpointer p)
+{
+    if (ed.fBusy || !gtk_toggle_button_get_active(tb))
+        return;
+    ed.colour = GPOINTER_TO_INT(p) ? 1 : -1;
+    edit_say(NULL);
+    board_edit_update_panel(BOARD(pwBoard)->board_data);
+}
+
+static void
+edit_roll_toggled(GtkToggleButton * tb, gpointer p)
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    int f = GPOINTER_TO_INT(p) ? 1 : 0;
+
+    if (ed.fBusy || !gtk_toggle_button_get_active(tb) || ed.fMove == f)
+        return;
+    edit_push_undo(bd, NULL);
+    ed.fMove = f;
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_die_changed(GtkComboBox * cb, gpointer p)
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    int k = GPOINTER_TO_INT(p), v = gtk_combo_box_get_active(cb);
+
+    if (ed.fBusy || v < 0 || (guint) v == ed.dice[k])
+        return;
+    edit_push_undo(bd, NULL);
+    ed.dice[k] = (guint) v;
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_cube_changed(GtkComboBox * cb, gpointer UNUSED(p))
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    int e = gtk_combo_box_get_active(cb);
+
+    if (ed.fBusy || e < 0 || ed.nCube == (1 << e))
+        return;
+    edit_push_undo(bd, NULL);
+    ed.nCube = 1 << e;
+    if (ed.nCube == 1)
+        ed.fCubeOwner = -1;
+    else if (ed.fCubeOwner < 0)
+        ed.fCubeOwner = ed.fMove;       /* a cube above 1 is always owned by somebody: the player on roll */
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_owner_changed(GtkComboBox * cb, gpointer UNUSED(p))
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    int i = gtk_combo_box_get_active(cb), owner = i - 1;
+
+    if (ed.fBusy || i < 0 || ed.fCubeOwner == owner)
+        return;
+    edit_push_undo(bd, NULL);
+    ed.fCubeOwner = owner;
+    if (owner < 0)
+        ed.nCube = 1;           /* a cube in the centre is at 1 */
+    else if (ed.nCube == 1)
+        ed.nCube = 2;           /* a cube at 1 belongs to nobody */
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_clear_clicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    int i;
+
+    edit_push_undo(bd, NULL);
+    for (i = 0; i < 26; i++)
+        bd->points[i] = 0;
+    bd->points[26] = bd->nchequers;
+    bd->points[27] = -bd->nchequers;
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_start_clicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    TanBoard an;
+    int i, n0 = 0, n1 = 0;
+
+    edit_push_undo(bd, NULL);
+    InitBoard(an, ms.bgv);
+    for (i = 0; i < 28; i++)
+        bd->points[i] = 0;
+    for (i = 0; i < 24; i++) {
+        if (an[1][i])
+            bd->points[i + 1] = (int) an[1][i];
+        if (an[0][i])
+            bd->points[24 - i] = -(int) an[0][i];
+    }
+    bd->points[25] = (int) an[1][24];
+    bd->points[0] = -(int) an[0][24];
+    for (i = 0; i <= 25; i++) {
+        if (bd->points[i] > 0)
+            n1 += bd->points[i];
+        else
+            n0 -= bd->points[i];
+    }
+    bd->points[26] = bd->nchequers - n1;
+    bd->points[27] = -(bd->nchequers - n0);
+    ed.fMove = 1;
+    ed.dice[0] = ed.dice[1] = 0;
+    ed.nCube = 1;
+    ed.fCubeOwner = -1;
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+static void
+edit_undo_clicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
+{
+    board_edit_undo();
+}
+
+static void
+edit_redo_clicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
+{
+    board_edit_redo();
+}
+
+static void
+edit_back_clicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
+{
+    ToolbarEditStop(TRUE);
+}
+
+static void
+edit_analyze_clicked(GtkWidget * UNUSED(pw), gpointer UNUSED(p))
+{
+    GTKEditAnalyze();
+}
+
+static gboolean
+edit_chip_draw(GtkWidget * UNUSED(w), cairo_t * cr, gpointer p)
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+    const float *c = bd->rd->aarColour[GPOINTER_TO_INT(p) ? 1 : 0];
+
+    cairo_arc(cr, 11, 11, 8.5, 0, 2 * G_PI);
+    cairo_set_source_rgb(cr, c[0], c[1], c[2]);
+    cairo_fill_preserve(cr);
+    cairo_set_source_rgb(cr, 0.05, 0.17, 0.32);
+    cairo_set_line_width(cr, 1.5);
+    cairo_stroke(cr);
+    return FALSE;
+}
+
+static GtkWidget *
+edit_side_button(GtkWidget * group_with, int iSide, GCallback cb)
+{
+    GtkWidget *rb = group_with ? gtk_radio_button_new_from_widget(GTK_RADIO_BUTTON(group_with)) : gtk_radio_button_new(NULL);
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6), *chip = gtk_drawing_area_new(), *lab = gtk_label_new("");
+
+    gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(rb), FALSE);
+    gtk_widget_set_size_request(chip, 22, 22);
+    g_signal_connect(chip, "draw", G_CALLBACK(edit_chip_draw), GINT_TO_POINTER(iSide));
+    gtk_box_pack_start(GTK_BOX(box), chip, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), lab, FALSE, FALSE, 0);
+    gtk_container_add(GTK_CONTAINER(rb), box);
+    g_object_set_data(G_OBJECT(rb), "label", lab);
+    g_signal_connect(rb, "toggled", cb, GINT_TO_POINTER(iSide));
+    return rb;
+}
+
+static GtkWidget *
+edit_label(const char *text)
+{
+    GtkWidget *l = gtk_label_new(text);
+
+    gtk_style_context_add_class(gtk_widget_get_style_context(l), "shark-edit-label");
+    return l;
+}
+
+static GtkWidget *
+edit_button(const char *text, GCallback cb)
+{
+    GtkWidget *b = gtk_button_new_with_label(text);
+
+    g_signal_connect(b, "clicked", cb, NULL);
+    return b;
+}
+
+/* the panel, made once; shown only while a position is edited */
+extern GtkWidget *
+board_edit_panel_new(void)
+{
+    GtkWidget *panel, *row1, *row2, *title, *bBack, *box;
+    GtkCssProvider *prov;
+    int k;
+    char sz[8];
+
+    if (ed.panel)
+        return ed.panel;
+
+    prov = gtk_css_provider_new();
+    gtk_css_provider_load_from_data(prov, EDIT_CSS, -1, NULL);
+    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(prov),
+                                              GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+    g_object_unref(prov);
+
+    panel = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
+    gtk_style_context_add_class(gtk_widget_get_style_context(panel), "shark-edit-panel");
+
+    /* row 1: what this is, what to do, the two big buttons */
+    row1 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 14);
+    title = gtk_label_new("EDIT POSITION");
+    gtk_style_context_add_class(gtk_widget_get_style_context(title), "shark-edit-title");
+    gtk_box_pack_start(GTK_BOX(row1), title, FALSE, FALSE, 0);
+    ed.status = gtk_label_new("");
+    gtk_label_set_xalign(GTK_LABEL(ed.status), 0.0f);
+    gtk_label_set_line_wrap(GTK_LABEL(ed.status), TRUE);
+    gtk_box_pack_start(GTK_BOX(row1), ed.status, TRUE, TRUE, 0);
+    bBack = edit_button("Back to the game", G_CALLBACK(edit_back_clicked));
+    gtk_style_context_add_class(gtk_widget_get_style_context(bBack), "shark-edit-big");
+    gtk_widget_set_tooltip_text(bBack, "Leave edit mode. The game is shown again exactly as it was.");
+    gtk_box_pack_end(GTK_BOX(row1), bBack, FALSE, FALSE, 0);
+    ed.bAnalyze = edit_button("Analyze this position", G_CALLBACK(edit_analyze_clicked));
+    gtk_style_context_add_class(gtk_widget_get_style_context(ed.bAnalyze), "shark-edit-big");
+    gtk_style_context_add_class(gtk_widget_get_style_context(ed.bAnalyze), "suggested-action");
+    gtk_widget_set_tooltip_text(ed.bAnalyze, "Finish editing and analyze the position you have set up.");
+    gtk_box_pack_end(GTK_BOX(row1), ed.bAnalyze, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(panel), row1, FALSE, FALSE, 0);
+
+    /* row 2: the tools */
+    row2 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+
+    gtk_box_pack_start(GTK_BOX(row2), edit_label("Add checkers:"), FALSE, FALSE, 0);
+    ed.bColour[0] = edit_side_button(NULL, 0, G_CALLBACK(edit_colour_toggled));
+    ed.bColour[1] = edit_side_button(ed.bColour[0], 1, G_CALLBACK(edit_colour_toggled));
+    box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_box_pack_start(GTK_BOX(box), ed.bColour[0], FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), ed.bColour[1], FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(row2), box, FALSE, FALSE, 0);
+
+    gtk_box_pack_start(GTK_BOX(row2), edit_label("On roll:"), FALSE, FALSE, 8);
+    ed.bRoll[0] = edit_side_button(NULL, 0, G_CALLBACK(edit_roll_toggled));
+    ed.bRoll[1] = edit_side_button(ed.bRoll[0], 1, G_CALLBACK(edit_roll_toggled));
+    box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_box_pack_start(GTK_BOX(box), ed.bRoll[0], FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), ed.bRoll[1], FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(row2), box, FALSE, FALSE, 0);
+
+    gtk_box_pack_start(GTK_BOX(row2), edit_label("Dice:"), FALSE, FALSE, 8);
+    for (k = 0; k < 2; k++) {
+        int v;
+
+        ed.cDie[k] = gtk_combo_box_text_new();
+        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ed.cDie[k]), "-");
+        for (v = 1; v <= 6; v++) {
+            g_snprintf(sz, sizeof sz, "%d", v);
+            gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ed.cDie[k]), sz);
+        }
+        gtk_combo_box_set_active(GTK_COMBO_BOX(ed.cDie[k]), 0);
+        g_signal_connect(ed.cDie[k], "changed", G_CALLBACK(edit_die_changed), GINT_TO_POINTER(k));
+        gtk_widget_set_tooltip_text(ed.cDie[k], "Set both dice, or leave both at - to analyze the cube decision.");
+        gtk_box_pack_start(GTK_BOX(row2), ed.cDie[k], FALSE, FALSE, 0);
     }
 
-    updateBoard(board, bd);
+    gtk_box_pack_start(GTK_BOX(row2), edit_label("Cube:"), FALSE, FALSE, 8);
+    ed.cCube = gtk_combo_box_text_new();
+    for (k = 0; k <= 6; k++) {
+        g_snprintf(sz, sizeof sz, "%d", 1 << k);
+        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ed.cCube), sz);
+    }
+    gtk_combo_box_set_active(GTK_COMBO_BOX(ed.cCube), 0);
+    g_signal_connect(ed.cCube, "changed", G_CALLBACK(edit_cube_changed), NULL);
+    gtk_box_pack_start(GTK_BOX(row2), ed.cCube, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(row2), edit_label("owned by"), FALSE, FALSE, 0);
+    ed.cOwner = gtk_combo_box_text_new();
+    g_signal_connect(ed.cOwner, "changed", G_CALLBACK(edit_owner_changed), NULL);
+    gtk_box_pack_start(GTK_BOX(row2), ed.cOwner, FALSE, FALSE, 0);
+
+    ed.bUndo = edit_button("Undo", G_CALLBACK(edit_undo_clicked));
+    ed.bRedo = edit_button("Redo", G_CALLBACK(edit_redo_clicked));
+    gtk_box_pack_end(GTK_BOX(row2), edit_button("Start position", G_CALLBACK(edit_start_clicked)), FALSE, FALSE, 0);
+    gtk_box_pack_end(GTK_BOX(row2), edit_button("Clear board", G_CALLBACK(edit_clear_clicked)), FALSE, FALSE, 0);
+    gtk_box_pack_end(GTK_BOX(row2), ed.bRedo, FALSE, FALSE, 0);
+    gtk_box_pack_end(GTK_BOX(row2), ed.bUndo, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(panel), row2, FALSE, FALSE, 0);
+
+    ed.panel = panel;
+    gtk_widget_show_all(panel);
+    gtk_widget_set_no_show_all(panel, TRUE);
+    gtk_widget_hide(panel);
+    return panel;
 }
+
+/* ---- entering and leaving ---- */
+
+extern gboolean
+board_edit_active(void)
+{
+    return ed.active;
+}
+
+/* the match length or the Crawford box was changed: what can be analyzed may have changed */
+static void
+edit_match_widget_changed(GtkWidget * UNUSED(w), gpointer UNUSED(p))
+{
+    if (ed.active)
+        board_edit_update_panel(BOARD(pwBoard)->board_data);
+}
+
+extern void
+board_edit_enter(BoardData * bd)
+{
+    int e;
+    static gboolean fConnected = FALSE;
+
+    if (ed.active || !ed.panel)
+        return;
+
+    if (!fConnected) {
+        fConnected = TRUE;
+        g_signal_connect(bd->match, "value-changed", G_CALLBACK(edit_match_widget_changed), NULL);
+        if (bd->crawford)
+            g_signal_connect(bd->crawford, "toggled", G_CALLBACK(edit_match_widget_changed), NULL);
+    }
+
+    ed.active = TRUE;
+    ed.colour = 1;
+    ed.nUndo = ed.nRedo = 0;
+    edit_msg[0] = 0;
+    bd->drag_point = -1;
+    ed.fMove = bd->turn > 0 ? 1 : bd->turn < 0 ? 0 : (ms.fMove ? 1 : 0);
+    if (bd->diceShown == DICE_ON_BOARD && bd->diceRoll[0] >= 1 && bd->diceRoll[0] <= 6 && bd->diceRoll[1] >= 1
+        && bd->diceRoll[1] <= 6) {
+        ed.dice[0] = bd->diceRoll[0];
+        ed.dice[1] = bd->diceRoll[1];
+    } else
+        ed.dice[0] = ed.dice[1] = 0;
+    ed.nCube = ms.nCube > 0 ? ms.nCube : 1;
+    for (e = 1; e < 64 && e < ed.nCube; e <<= 1);
+    ed.nCube = MIN(e, 64);
+    ed.fCubeOwner = (ed.nCube > 1 && ms.fCubeOwner >= 0) ? ms.fCubeOwner : -1;
+    if (ed.nCube == 1)
+        ed.fCubeOwner = -1;
+
+    /* the score, the match length and the Crawford / Jacoby boxes can be set; the names stay */
+    gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore0), bd->score0);
+    gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore1), bd->score1);
+    gtk_multiview_set_current(GTK_MULTIVIEW(bd->mmatch), bd->match);
+    if (bd->crawford)
+        gtk_widget_set_sensitive(bd->crawford, TRUE);
+    if (bd->jacoby)
+        gtk_widget_set_sensitive(bd->jacoby, TRUE);
+    bd->grayBoard = FALSE;
+
+    /* Close hint window */
+    DestroyPanel(WINDOW_HINT);
+
+    edit_set_names(bd);
+    gtk_widget_show(ed.panel);
+    edit_refresh(bd);
+    gtk_widget_queue_resize(GTK_WIDGET(pwBoard));
+}
+
+/* fRestore: show the game in the program again (as it was); otherwise the caller shows what comes next */
+extern void
+board_edit_leave(BoardData * bd, int fRestore)
+{
+    if (!ed.active)
+        return;
+
+    ed.active = FALSE;
+    bd->drag_point = -1;
+    if (ed.panel)
+        gtk_widget_hide(ed.panel);
+
+    gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore0), bd->lscore0);
+    gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore1), bd->lscore1);
+    gtk_multiview_set_current(GTK_MULTIVIEW(bd->mmatch), bd->lmatch);
+    if (bd->crawford)
+        gtk_widget_set_sensitive(bd->crawford, FALSE);
+    if (bd->jacoby)
+        gtk_widget_set_sensitive(bd->jacoby, FALSE);
+
+    if (fRestore)
+        ShowBoard();
+    update_buttons(bd);
+    gtk_widget_queue_resize(GTK_WIDGET(pwBoard));
+    gtk_widget_queue_draw(bd->drawing_area);
+}
+
+/* "posid:matchid" of the edited position (what "set gnubgid" takes); FALSE (and msg) when it cannot be analysed */
+extern gboolean
+board_edit_make_id(BoardData * bd, char *sz, size_t cb, char *msg, size_t cbmsg)
+{
+    TanBoard an;
+    int anScore[2], nMatchTo, crawford = FALSE, jacoby = FALSE, nCube = ed.nCube, owner = ed.fCubeOwner;
+    char szPos[32], szMatch[64];
+
+    if (!ed.active || !edit_check(bd, msg, cbmsg))
+        return FALSE;
+
+    edit_tan_board(bd, an);
+    if (!ed.fMove)
+        SwapSides(an);          /* [1] = the player on roll */
+    anScore[0] = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->score0)));
+    anScore[1] = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->score1)));
+    nMatchTo = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->match)));
+    if (bd->crawford)
+        crawford = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(bd->crawford));
+    if (bd->jacoby)
+        jacoby = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(bd->jacoby));
+    if (nMatchTo) {
+        jacoby = FALSE;
+        if (anScore[0] >= nMatchTo || anScore[1] >= nMatchTo)
+            anScore[0] = anScore[1] = 0;
+    } else
+        crawford = FALSE;
+    if (crawford || !ms.fCubeUse) {
+        nCube = 1;
+        owner = -1;
+    }
+
+    g_snprintf(szPos, sizeof szPos, "%s", PositionID((ConstTanBoard) an));
+    g_snprintf(szMatch, sizeof szMatch, "%s",
+               MatchID(ed.dice, ed.fMove, 0, 0, ed.fMove, owner, crawford, nMatchTo, anScore, nCube, jacoby, GAME_PLAYING));
+    g_snprintf(sz, cb, "%s:%s", szPos, szMatch);
+    return TRUE;
+}
+
+/* Ctrl+Z / Ctrl+Y and Escape-free keyboard access while editing */
+extern void
+board_edit_set_roll(int fMove)
+{
+    BoardData *bd = BOARD(pwBoard)->board_data;
+
+    if (!ed.active || ed.fMove == (fMove ? 1 : 0))
+        return;
+    edit_push_undo(bd, NULL);
+    ed.fMove = fMove ? 1 : 0;
+    edit_say(NULL);
+    edit_refresh(bd);
+}
+
+#endif                          /* GTK3 position editor */
 
 static int
 ForcedMove(TanBoard anBoard, unsigned int anDice[2])
@@ -2906,6 +3662,12 @@ board_button_press(GtkWidget * board, GdkEventButton * event, BoardData * bd)
     /* Ignore double-clicks and multiple presses */
     if (event->type != GDK_BUTTON_PRESS || bd->drag_point >= 0)
         return TRUE;
+
+#if GTK_CHECK_VERSION(3,0,0) && !GTK_CHECK_VERSION(4,0,0)
+    /* Edit position: the editor has its own click rules (nothing else on the board reacts) */
+    if (ed.active)
+        return edit_press(board, bd, event);
+#endif
 
 #if GTK_CHECK_VERSION(3,0,0)
     /* Roll / Double / Take / Pass buttons painted on the board */
@@ -3097,12 +3859,6 @@ board_button_press(GtkWidget * board, GdkEventButton * event, BoardData * bd)
             return TRUE;
         }
 
-        if (editing && !(event->state & GDK_CONTROL_MASK)) {
-            board_quick_edit(board, bd, x, y, 0);
-            bd->drag_point = -1;
-            return TRUE;
-        }
-
         if ((bd->drag_point == POINT_UNUSED0) || (bd->drag_point == POINT_UNUSED1)) {   /* Clicked in un-used bear-off tray */
             bd->drag_point = -1;
             return TRUE;
@@ -3271,6 +4027,10 @@ board_button_release(GtkWidget * board, GdkEventButton * event, BoardData * bd)
     int y = (int) event->y;
     int editing = ToolbarIsEditing(pwToolbar);
 
+#if GTK_CHECK_VERSION(3,0,0) && !GTK_CHECK_VERSION(4,0,0)
+    if (ed.active)
+        return edit_release(board, bd, event);
+#endif
 #if GTK_CHECK_VERSION(3,0,0)
     board_action_hover(bd, x, y);
 #endif
@@ -3394,6 +4154,10 @@ board_motion_notify(GtkWidget * board, GdkEventMotion * event, BoardData * bd)
     int y = (int) event->y;
     int editing = ToolbarIsEditing(pwToolbar);
 
+#if GTK_CHECK_VERSION(3,0,0) && !GTK_CHECK_VERSION(4,0,0)
+    if (ed.active)
+        return edit_motion(board, bd, event);   /* moving the pointer alone changes nothing */
+#endif
 #if GTK_CHECK_VERSION(3,0,0)
     board_action_hover(bd, x, y);
 #endif
@@ -3406,12 +4170,6 @@ board_motion_notify(GtkWidget * board, GdkEventMotion * event, BoardData * bd)
         y = allocation.height - y;
     }
 #endif
-
-    /* In quick editing mode, dragging across points */
-    if (editing && !(event->state & GDK_CONTROL_MASK) && bd->drag_point == -1) {
-        board_quick_edit(board, bd, x, y, 1);
-        return TRUE;
-    }
 
     if (bd->drag_point < 0)
         return TRUE;
@@ -3758,7 +4516,7 @@ board_set(Board * board, gchar * board_text, const gint resigned, const gint cub
     /* Going back before a roll hides the dice but keeps their values (shaken values below the board); coming forward to
      * the same roll then finds the same values, so no change is seen and the dice would stay hidden (x_dice < 0). */
     if (bd->diceRoll[0] != old_dice[0] ||
-        bd->diceRoll[1] != old_dice[1] || (bd->diceRoll[0] > 0 && old_diceShown == DICE_BELOW_BOARD) || editing
+        bd->diceRoll[1] != old_dice[1] || (bd->diceRoll[0] > 0 && old_diceShown == DICE_BELOW_BOARD) || (editing && !ed.active)
 #if defined(USE_BOARD3D)
         || (bd->diceRoll[0] > 0 && bd->x_dice[0] < 0 && display_is_2d(bd->rd))
 #else
@@ -4210,18 +4968,14 @@ game_set(Board * board, TanBoard points, int roll,
     BoardData *bd = board->board_data;
     TanBoard old_points;
 
-    /* Treat a reset of the position to old_board as a no-op while
-     * in edit mode. */
-    if (ToolbarIsEditing(pwToolbar) &&
-        bd->playing && EqualBoards((ConstTanBoard) bd->old_board, (ConstTanBoard) points)) {
-        read_board(bd, old_points);
-        if (bd->turn < 0)
-            SwapSides(old_points);
-        points = old_points;
-    } else {
-        memcpy(bd->old_board, points, sizeof(bd->old_board));
-        bd->nUndo = 0;          /* the position was set again: no checker moves of a move in progress */
-    }
+    /* While a position is edited the board is the editor's: nothing else may reset it (this was the "the board suddenly
+     * resets" of the old edit mode).  The game is shown again, by ShowBoard(), when the editor is left. */
+    if (ed.active)
+        return 0;
+
+    (void) old_points;
+    memcpy(bd->old_board, points, sizeof(bd->old_board));
+    bd->nUndo = 0;              /* the position was set again: no checker moves of a move in progress */
 
     FIBSBoard(board_str, points, roll, name, opp_name, matchto, score,
               opp_score, die0, die1, ms.nCube, ms.fCubeOwner, ms.fDoubled, ms.fTurn, ms.fCrawford, nchequers,
@@ -4520,7 +5274,7 @@ board_size_allocate(GtkWidget * board, GtkAllocation * allocation)
     } else {
         /* analysis layout: keep a strip free above and below the board for Analyze / Game Review */
         new_size = MIN(allocation->width / BOARD_WIDTH,
-                       (allocation->height - 2 - (GTKInReviewMode() ? 112 : 0)) / BOARD_HEIGHT);
+                       (allocation->height - 2 - (GTKInReviewMode() && !ed.active ? 112 : 0)) / BOARD_HEIGHT);
     }
 #endif
 
@@ -4812,146 +5566,6 @@ board_set_jacoby(GtkWidget * UNUSED(pw), BoardData * bd)
     }
 }
 
-extern void
-board_edit(BoardData * bd)
-{
-    int f = ToolbarIsEditing(pwToolbar);
-    int changed = FALSE;
-
-    update_move(bd);
-    update_buttons(bd);
-
-    if (bd->crawford)
-        gtk_widget_set_sensitive(bd->crawford, f);
-
-    if (bd->jacoby)
-        gtk_widget_set_sensitive(bd->jacoby, f);
-
-    if (fGUIGrayEdit)
-        bd->grayBoard = f;
-    else
-        bd->grayBoard = FALSE;
-
-#if defined(USE_BOARD3D)
-    if (display_is_3d(bd->rd)) {
-        DrawScene3d(bd->bd3d);
-    } else
-#endif
-    {
-        board_free_pixmaps(bd);
-        board_create_pixmaps(pwBoard, bd);
-        gtk_widget_queue_draw(bd->drawing_area);
-    }
-
-    if (f) {
-        /* Close hint window */
-        DestroyPanel(WINDOW_HINT);
-
-        /* Entering edit mode: enable entry fields for names and scores */
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mname0), bd->name0);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mname1), bd->name1);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore0), bd->score0);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore1), bd->score1);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mmatch), bd->match);
-    } else {
-        /* Editing complete; set board. */
-        TanBoard points;
-        int anScoreNew[2], nMatchToNew, crawford, jacoby;
-        const char *pch0, *pch1;
-        char sz[64];            /* "set board XXXXXXXXXXXXXX" */
-
-        /* We need to query all the widgets before issuing any commands,
-         * since those commands have side effects which disturb other
-         * widgets. */
-        crawford = jacoby = FALSE;
-        if (bd->crawford)
-            crawford = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(bd->crawford));
-        if (bd->jacoby)
-            jacoby = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(bd->jacoby));
-
-#if GTK_CHECK_VERSION(4,0,0)
-        pch0 = gtk_editable_get_text(GTK_EDITABLE(bd->name0));
-        pch1 = gtk_editable_get_text(GTK_EDITABLE(bd->name1));
-#else
-        pch0 = gtk_entry_get_text(GTK_ENTRY(bd->name0));
-        pch1 = gtk_entry_get_text(GTK_ENTRY(bd->name1));
-#endif
-        anScoreNew[0] = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->score0)));
-        anScoreNew[1] = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->score1)));
-        nMatchToNew = (int) gtk_adjustment_get_value(gtk_spin_button_get_adjustment(GTK_SPIN_BUTTON(bd->match)));
-        read_board(bd, points);
-
-        outputpostpone();
-
-        /* NB: these comparisons are case-sensitive, and do not use
-         * CompareNames(), so that the user can modify the case of names. We
-         * need to change the names together, because set player 0 name changes
-         * the contents of the player 1 gtk_entry and thereby pch1. */
-        if (strcmp(pch0, ap[0].szName) || strcmp(pch1, ap[1].szName)) {
-            char sz0[64], sz1[64];
-            sprintf(sz0, "set player 0 name %s", pch0);
-            sprintf(sz1, "set player 1 name %s", pch1);
-            UserCommand(sz0);
-            UserCommand(sz1);
-        }
-
-        if (bd->playing && !EqualBoards(msBoard(), (ConstTanBoard) points)) {
-            sprintf(sz, "set board %s", PositionID((ConstTanBoard) points));
-            UserCommand(sz);
-        }
-
-        if (anScoreNew[0] != ms.anScore[0] || anScoreNew[1] != ms.anScore[1])
-            changed = TRUE;
-
-        if (jacoby != bd->jacoby_flag || nMatchToNew != ms.nMatchTo) {
-            if (!nMatchToNew)
-                bd->crawford_game = crawford = FALSE;
-            else
-                ms.fJacoby = bd->jacoby_flag = jacoby;
-            changed = TRUE;
-        }
-
-        if (nMatchToNew != ms.nMatchTo || changed) {
-            /* new match length; issue "set matchid ..." command */
-            if (nMatchToNew)
-                if ((anScoreNew[0] >= nMatchToNew) || (anScoreNew[1] >= nMatchToNew))
-                    anScoreNew[0] = anScoreNew[1] = 0;
-
-            if ((bd->diceRoll[0] > 6) || (bd->diceRoll[1] > 6)) {
-                bd->diceRoll[0] = bd->diceRoll[1] = 0;
-            }
-            sprintf(sz, "set matchid %s",
-                    MatchID(bd->diceRoll,
-                            ms.fTurn,
-                            ms.fResigned,
-                            ms.fDoubled,
-                            ms.fMove, ms.fCubeOwner, crawford, nMatchToNew, anScoreNew, bd->cube, jacoby, ms.gs));
-            UserCommand(sz);
-        }
-
-        /* Update if crawford was changed. */
-        if (crawford != bd->crawford_game) {
-            sprintf(sz, "set crawford %s", crawford ? "on" : "off");
-            UserCommand(sz);
-            bd->crawford_game = ms.fCrawford = crawford;
-        }
-        if (crawford) {
-            ms.fCubeOwner = -1;
-            ms.nCube = 1;
-            bd->cube_owner = 0;
-            bd->cube = 0;
-            bd->doubled = 0;
-        }
-
-        outputresume();
-
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mname0), bd->lname0);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mname1), bd->lname1);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore0), bd->lscore0);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mscore1), bd->lscore1);
-        gtk_multiview_set_current(GTK_MULTIVIEW(bd->mmatch), bd->lmatch);
-    }
-}
 
 static void
 DrawAlphaImage(cairo_t * cr, int x, int y, unsigned char *puchSrc, int nStride, int cx, int cy)
@@ -5056,8 +5670,8 @@ dice_press(GtkWidget * UNUSED(dice), GdkEvent * UNUSED(event), BoardData * UNUSE
 static gboolean
 key_press(GtkWidget * UNUSED(pw), GdkEvent * UNUSED(event), void *p)
 {
-    if (ToolbarIsEditing(pwToolbar))
-        UserCommand(p ? "set turn 1" : "set turn 0");
+    if (ed.active)
+        board_edit_set_roll(p != NULL);
 
     return TRUE;
 }

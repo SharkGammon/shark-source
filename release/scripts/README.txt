@@ -1,4 +1,4 @@
-﻿SHARK 1.0
+SHARK 1.1
 =========
 
 SHARK is a backgammon program for Windows: play against computer players (bots)
@@ -6,7 +6,7 @@ of different styles, analyse your games and see where you made mistakes.
 It is based on GNU Backgammon.
 
 HOW TO START
-  Unzip the whole "Shark-1.0" folder anywhere (for example to your Desktop) and
+  Unzip the whole "Shark-1.1" folder anywhere (for example to your Desktop) and
   double-click "Start Shark.bat" (or bin\gnubg.exe).
   Nothing else needs to be installed. Do not run it from inside the zip file.
 

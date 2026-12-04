@@ -29,6 +29,7 @@
 #include "drawboard.h"
 #include "positionid.h"
 #include "gtk/gtkgame.h"
+#include "gtktoolbar.h"
 #include "util.h"
 
 static GtkListStore *plsGameList;
@@ -74,6 +75,7 @@ GL_Redraw(void)
 extern void
 GTKClearMoveRecord(void)
 {
+    ToolbarEditStop(TRUE);      /* a new game record: the position editor (if open) is left */
     gtk_list_store_clear(plsGameList);
 }
 
@@ -94,6 +96,8 @@ GameListSelectRow(GtkTreeView * tree_view, gpointer UNUSED(p))
     /* GTK3 may emit cursor-changed while the gamelist is being rebuilt */
     if (frozen)
         return;
+
+    ToolbarEditStop(TRUE);      /* going to another move: the position editor (if open) is left */
 
     gtk_tree_view_get_cursor(tree_view, &path, &column);
     if (!path)
@@ -160,6 +164,9 @@ GameListSelectRow(GtkTreeView * tree_view, gpointer UNUSED(p))
     if (pmr && (pmr->mt == MOVE_NORMAL || pmr->mt == MOVE_SETDICE)) {
         /* roll dice */
         ms.gs = GAME_PLAYING;
+        /* the player of the selected move is on roll: before the opening roll of a game nobody was, and then
+         * the board would show no turn, so the move arrows could not be matched to it */
+        ms.fMove = ms.fTurn = pmr->fPlayer;
         ms.anDice[0] = pmr->anDice[0];
         ms.anDice[1] = pmr->anDice[1];
     }
@@ -944,6 +951,8 @@ GTKSetMoveRecord(moverecord * pmr)
     GtkTreeIter iter;
     moverecord *apmr[2];
     gboolean iterValid, lastRow = FALSE;
+
+    ToolbarEditStop(TRUE);      /* the game moved on: the position editor (if open) is left */
     /* Avoid lots of screen updates */
     if (!frozen)
         SetAnnotation(pmr);

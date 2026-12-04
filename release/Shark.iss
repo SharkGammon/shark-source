@@ -1,14 +1,14 @@
-; Shark.iss - Inno Setup script for the SHARK 1.0 Windows installer.
+; Shark.iss - Inno Setup script for the SHARK 1.1 Windows installer.
 ; STATUS: written but NOT TESTED (Inno Setup was not installed on the build machine when this was written).
 ;
-; Build:  1) run  release\scripts\make-package.ps1  (creates release\Shark-1.0\)
+; Build:  1) run  release\scripts\make-package.ps1  (creates release\Shark-1.1\)
 ;         2) "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" release\Shark.iss
-;         -> release\Shark-1.0-Setup.exe
+;         -> release\Shark-1.1-Setup.exe
 ; The installer copies the same folder as the portable zip. It writes nothing to the user's profile
 ; (settings live in %USERPROFILE%\.gnubg and are kept when SHARK is uninstalled).
 
 #define AppName "SHARK"
-#define AppVersion "1.0"
+#define AppVersion "1.1"
 #define AppURL "https://sharkgammon.com"
 
 [Setup]
@@ -25,10 +25,10 @@ DefaultDirName={autopf}\Shark
 DefaultGroupName=SHARK
 DisableProgramGroupPage=yes
 ; licence page shows the GNU GPL text
-LicenseFile=Shark-1.0\COPYING
-InfoAfterFile=Shark-1.0\SHARK-NOTICE.txt
+LicenseFile=Shark-1.1\COPYING
+InfoAfterFile=Shark-1.1\SHARK-NOTICE.txt
 OutputDir=.
-OutputBaseFilename=Shark-1.0-Setup
+OutputBaseFilename=Shark-1.1-Setup
 Compression=lzma2/max
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
@@ -46,7 +46,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "Shark-1.0\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "Shark-1.1\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
 ; the start folder is bin (the program also finds its data when started from anywhere)

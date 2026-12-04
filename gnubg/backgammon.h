@@ -34,7 +34,7 @@
 
 #define BUILD_DATE_STR STRINGIZE(BUILD_DATE)
 
-#define SHARK_VERSION "1.0"     /* public SHARK version; VERSION stays the GNU Backgammon base (1.08.003) */
+#define SHARK_VERSION "1.1"     /* public SHARK version; VERSION stays the GNU Backgammon base (1.08.003) */
 #define VERSION_STRING "SHARK " SHARK_VERSION " " BUILD_DATE_STR
 #define GNUBG_CHARSET "UTF-8"
 

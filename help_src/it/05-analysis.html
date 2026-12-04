@@ -66,12 +66,45 @@
 <h3 id="more">Il menu More</h3>
 <table>
   <tr><th>Voce</th><th>Che cosa fa</th></tr>
-  <tr><td><span class="ui">Edit position</span></td><td>Permette di cambiare a mano la posizione sulla tavola.</td></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Permette di preparare una posizione a mano e di analizzarla. Vedere <a href="#edit-position">Edit position</a> più sotto.</td></tr>
   <tr><td><span class="ui">Direction: play clockwise</span></td><td>Mostra la tavola nel senso opposto, così le pedine percorrono l'altra direzione.</td></tr>
   <tr><td><span class="ui">End game</span></td><td>Fa giocare al computer entrambi i lati fino alla fine della partita. Non è un abbandono.</td></tr>
   <tr><td><span class="ui">Copy position</span></td><td>Un elenco: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> e <span class="ui">Position as text</span>. Ognuna copia la posizione negli appunti, per incollarla altrove. Serve una posizione di una partita: fare prima clic su una mossa.</td></tr>
   <tr><td><span class="ui">Paste position</span></td><td>Incolla una posizione copiata in precedenza.</td></tr>
 </table>
+
+<h3 id="edit-position">Edit position</h3>
+<p>Edit position permette di preparare a mano una posizione qualsiasi e di chiederne il parere a SHARK. Aprire il menu <span class="ui">More</span> e scegliere <span class="ui">Edit position</span>.</p>
+<p>Sopra la tavola si apre un pannello. Scegliere un colore, <span class="ui">White</span> o <span class="ui">Black</span>, poi usare la tavola:</p>
+<ul>
+  <li>Fare clic su un punto per aggiungere <strong>una pedina</strong> del colore scelto.</li>
+  <li>Fare clic su una pedina per toglierla.</li>
+  <li>Trascinare una pedina per spostarla.</li>
+  <li>Muovere soltanto il mouse non cambia nulla.</li>
+</ul>
+<p>Il pannello ha questi comandi:</p>
+<table>
+  <tr><th>Comando</th><th>Cosa fa</th></tr>
+  <tr><td><span class="ui">Clear board</span></td><td>Toglie tutte le pedine dalla tavola.</td></tr>
+  <tr><td><span class="ui">Start position</span></td><td>Rimette le pedine nella posizione iniziale.</td></tr>
+  <tr><td><span class="ui">Undo</span> e <span class="ui">Redo</span></td><td>Annullano o ripetono l'ultima modifica.</td></tr>
+  <tr><td>I due dadi (<span class="ui">Dice:</span>)</td><td>Impostano i dadi della posizione. Si possono lasciare entrambi su «-».</td></tr>
+  <tr><td>Il giocatore di turno (<span class="ui">On roll:</span>)</td><td>Sceglie a chi tocca giocare.</td></tr>
+  <tr><td>Il cubo (<span class="ui">Cube:</span> valore, <span class="ui">owned by</span> Centre, White o Black)</td><td>Imposta il valore del cubo e chi lo possiede.</td></tr>
+</table>
+<p>Ogni colore ha sempre 15 pedine in tutto, contando le pedine sulla tavola e quelle portate fuori. Perciò non si può costruire una posizione impossibile. Se un clic non può aggiungere una pedina, nel pannello compare un messaggio rosso.</p>
+<p>Il pannello ha due grandi pulsanti:</p>
+<ul>
+  <li><span class="btn">Back to the game</span> esce da Edit position e ripristina la posizione originale esattamente com'era.</li>
+  <li><span class="btn primary">Analyze this position</span> sostituisce il match aperto con la posizione modificata, perciò SHARK chiede prima. Se il match non è ancora salvato, si può scegliere <span class="ui">Save and analyze</span>. Poi SHARK mostra il suggerimento: un suggerimento di mossa se i due dadi sono impostati, oppure una decisione sul cubo se non ci sono dadi impostati. Nell'elenco delle partite compare una riga <em>(set board ...)</em>, come dopo <span class="ui">Paste position</span>.</li>
+</ul>
+<p>SHARK controlla la posizione prima di analizzarla:</p>
+<ul>
+  <li>Ogni lato ha bisogno di almeno una pedina sulla tavola o sulla barra.</li>
+  <li>Entrambi i dadi devono essere impostati, oppure nessuno.</li>
+  <li>Senza dadi, la posizione viene analizzata come una decisione sul cubo. Serve che esista una decisione sul cubo. Non è possibile se il cubo è disattivato, se il match è a 1 punto, nella partita Crawford, o se il cubo appartiene all'altro lato. In quel caso <span class="btn primary">Analyze this position</span> è grigio, e il messaggio nel pannello ne spiega il motivo.</li>
+</ul>
+<p>Edit position termina anche quando si va a <span class="ui">Home</span>, si sceglie qualcosa nell'elenco delle partite, si inizia un nuovo match, si incolla una posizione o si apre un file.</p>
 
 <h3 id="panel">Il pulsante Panel</h3>
 <p><span class="ui">Panel</span> nasconde o mostra il pannello di destra. Quando il pannello è nascosto, la tavola ha più spazio.</p>

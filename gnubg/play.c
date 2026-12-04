@@ -3461,6 +3461,18 @@ ChangeGame(listOLD * plGameNew)
             ms.anDice[0] = pmr_cur->anDice[0];
             ms.anDice[1] = pmr_cur->anDice[1];
         }
+#if defined (USE_GTK)
+        /* A game was opened (game list / Next game ...): its first move is the current one, so show it the way
+         * selecting that move in the list does: dice rolled, its player on roll. Without this the board shows the
+         * start position of the game with nobody on roll, and the arrows of the move list cannot be matched to it. */
+        if (fX && plGameNew && ms.gs == GAME_NONE && plLastMove->plNext && plLastMove->plNext->p == pmr_cur &&
+            (pmr_cur->mt == MOVE_NORMAL || pmr_cur->mt == MOVE_SETDICE) && pmr_cur->anDice[0] &&
+            pmr_cur->fPlayer == ms.fTurn) {
+            ms.gs = GAME_PLAYING;
+            ms.anDice[0] = pmr_cur->anDice[0];
+            ms.anDice[1] = pmr_cur->anDice[1];
+        }
+#endif
     }
     UpdateGame(FALSE);
     ShowBoard();

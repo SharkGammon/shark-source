@@ -66,12 +66,45 @@
 <h3 id="more">Le menu More</h3>
 <table>
   <tr><th>Entrée</th><th>Ce qu'elle fait</th></tr>
-  <tr><td><span class="ui">Edit position</span></td><td>Vous permet de modifier à la main la position sur le plateau.</td></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Vous permet de mettre en place une position à la main et de l'analyser. Voir <a href="#edit-position">Edit position</a> ci-dessous.</td></tr>
   <tr><td><span class="ui">Direction: play clockwise</span></td><td>Montre le plateau dans l'autre sens, de sorte que les pions circulent dans l'autre direction.</td></tr>
   <tr><td><span class="ui">End game</span></td><td>Laisse l'ordinateur jouer les deux camps jusqu'à la fin de la partie. Ce n'est pas un abandon.</td></tr>
   <tr><td><span class="ui">Copy position</span></td><td>Une liste&nbsp;: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> et <span class="ui">Position as text</span>. Chacun copie la position dans le presse-papiers pour que vous puissiez la coller ailleurs. Il vous faut une position d'une partie&nbsp;: cliquez d'abord sur un coup.</td></tr>
   <tr><td><span class="ui">Paste position</span></td><td>Colle une position que vous avez copiée auparavant.</td></tr>
 </table>
+
+<h3 id="edit-position">Edit position</h3>
+<p>Edit position vous permet de mettre en place n'importe quelle position à la main et de la soumettre à SHARK. Ouvrez le menu <span class="ui">More</span> et choisissez <span class="ui">Edit position</span>.</p>
+<p>Un panneau s'ouvre au-dessus du plateau. Choisissez une couleur, <span class="ui">White</span> ou <span class="ui">Black</span>, puis utilisez le plateau&nbsp;:</p>
+<ul>
+  <li>Cliquez sur un point pour ajouter <strong>un pion</strong> de la couleur choisie.</li>
+  <li>Cliquez sur un pion pour le retirer.</li>
+  <li>Faites glisser un pion pour le déplacer.</li>
+  <li>Déplacer seulement la souris ne change rien.</li>
+</ul>
+<p>Le panneau a ces commandes&nbsp;:</p>
+<table>
+  <tr><th>Commande</th><th>Ce qu'elle fait</th></tr>
+  <tr><td><span class="ui">Clear board</span></td><td>Retire tous les pions du plateau.</td></tr>
+  <tr><td><span class="ui">Start position</span></td><td>Remet les pions dans la position de départ.</td></tr>
+  <tr><td><span class="ui">Undo</span> et <span class="ui">Redo</span></td><td>Annulent ou refont votre dernière modification.</td></tr>
+  <tr><td>Les deux dés (<span class="ui">Dice:</span>)</td><td>Fixent les dés de la position. Vous pouvez laisser les deux sur «&nbsp;-&nbsp;».</td></tr>
+  <tr><td>Le joueur au trait (<span class="ui">On roll:</span>)</td><td>Choisit qui doit jouer.</td></tr>
+  <tr><td>Le videau (<span class="ui">Cube:</span> valeur, <span class="ui">owned by</span> Centre, White ou Black)</td><td>Fixe la valeur du videau et son propriétaire.</td></tr>
+</table>
+<p>Chaque couleur a toujours 15 pions au total, en comptant les pions sur le plateau et les pions sortis. Vous ne pouvez donc pas construire une position impossible. Si un clic ne peut pas ajouter de pion, un message rouge apparaît dans le panneau.</p>
+<p>Le panneau a deux grands boutons&nbsp;:</p>
+<ul>
+  <li><span class="btn">Back to the game</span> quitte Edit position et rétablit la position d'origine exactement comme elle était.</li>
+  <li><span class="btn primary">Analyze this position</span> remplace le match ouvert par la position modifiée, donc SHARK vous demande d'abord. Si le match n'est pas encore enregistré, vous pouvez choisir <span class="ui">Save and analyze</span>. Ensuite SHARK montre l'indice&nbsp;: un indice de coup si les deux dés sont fixés, ou une décision de videau si aucun dé n'est fixé. Une ligne <em>(set board ...)</em> apparaît dans la liste des parties, comme après <span class="ui">Paste position</span>.</li>
+</ul>
+<p>SHARK vérifie la position avant de l'analyser&nbsp;:</p>
+<ul>
+  <li>Chaque camp a besoin d'au moins un pion sur le plateau ou sur la barre.</li>
+  <li>Les deux dés doivent être fixés, ou aucun.</li>
+  <li>Sans dés, la position est analysée comme une décision de videau. Il faut donc qu'une décision de videau existe. Ce n'est pas possible si le videau est désactivé, si le match est en 1 point, dans la partie Crawford, ou si le videau appartient à l'autre camp. Alors <span class="btn primary">Analyze this position</span> est grisé, et le message du panneau en donne la raison.</li>
+</ul>
+<p>Edit position se termine aussi quand vous allez à <span class="ui">Home</span>, choisissez quelque chose dans la liste des parties, commencez un nouveau match, collez une position ou ouvrez un fichier.</p>
 
 <h3 id="panel">Le bouton Panel</h3>
 <p><span class="ui">Panel</span> cache ou affiche le panneau de droite. Quand le panneau est caché, le plateau a plus de place.</p>

@@ -1,9 +1,9 @@
-﻿# SHARK 1.0 - source code
+# SHARK 1.1 - source code
 
 SHARK is a backgammon program for Windows, a modified version of GNU Backgammon 1.08.003.
 Downloads and information: https://sharkgammon.com
 
-This repository holds the complete corresponding source of the SHARK 1.0 release,
+This repository holds the complete corresponding source of the SHARK 1.1 release,
 under the GNU General Public License, version 3 or (at your option) any later version.
 The full licence text is in `COPYING`. SHARK has NO WARRANTY.
 
@@ -27,10 +27,13 @@ The full licence text is in `COPYING`. SHARK has NO WARRANTY.
 make -j12 && make install
 ```
 
-Run these in `gnubg/`. The release exe was built with PGO; see `docs/pgo_build_2026-12.txt`. Files changed after the profile was recorded (the board point-number change) were compiled without profile data.
+Run these in `gnubg/`. The release exe was built with PGO; see `docs/pgo_build_2026-12.txt`. The profile was recorded earlier; the files changed after that (the 1.0.x fixes and the 1.1 Edit position, file-dialog and statistics changes, all in the user interface) were compiled with `-fprofile-use -Wno-coverage-mismatch`, so the old profile still applies to the unchanged engine code. A plain build without PGO works too and is only a few percent slower.
 `release/scripts/make-package.ps1` then assembles the package folder from the installed files
 (adjust the paths at the top of the script to your own folders).
 
+## Note for people who copy this tree into a new git repository
+
+`gnubg/.gitignore` contains the pattern `AUTHORS`, which also matches `gnubg/non-src/AUTHORS`. The build needs that file, so after copying the tree into a fresh repository add it explicitly: `git add -f gnubg/non-src/AUTHORS` (check with `git status --ignored`). The other `.gitignore` files are harmless.
 ## What is not covered by the GPL
 
 The name "SHARK", the logo, the bot portraits (`gnubg/bot_portraits`, `gnubg/start_bg.png`) and the

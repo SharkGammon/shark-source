@@ -66,12 +66,45 @@
 <h3 id="more">El menú More</h3>
 <table>
   <tr><th>Entrada</th><th>Qué hace</th></tr>
-  <tr><td><span class="ui">Edit position</span></td><td>Le permite cambiar a mano la posición en el tablero.</td></tr>
+  <tr><td><span class="ui">Edit position</span></td><td>Le permite montar una posición a mano y analizarla. Vea <a href="#edit-position">Edit position</a> más abajo.</td></tr>
   <tr><td><span class="ui">Direction: play clockwise</span></td><td>Muestra el tablero al revés, de modo que las fichas recorren el tablero en el otro sentido.</td></tr>
   <tr><td><span class="ui">End game</span></td><td>Hace que la computadora juegue los dos lados hasta que termine la partida. No es un abandono.</td></tr>
   <tr><td><span class="ui">Copy position</span></td><td>Una lista: <span class="ui">Position ID</span>, <span class="ui">Match ID</span>, <span class="ui">Position and match ID</span> y <span class="ui">Position as text</span>. Cada una copia la posición al portapapeles para que pueda pegarla en otro lugar. Necesita una posición de una partida: haga clic primero en una jugada.</td></tr>
   <tr><td><span class="ui">Paste position</span></td><td>Pega una posición que copió antes.</td></tr>
 </table>
+
+<h3 id="edit-position">Edit position</h3>
+<p>Edit position le permite montar cualquier posición a mano y preguntarle a SHARK por ella. Abra el menú <span class="ui">More</span> y elija <span class="ui">Edit position</span>.</p>
+<p>Encima del tablero se abre un panel. Elija un color, <span class="ui">White</span> o <span class="ui">Black</span>, y luego use el tablero:</p>
+<ul>
+  <li>Haga clic en un punto para añadir <strong>una ficha</strong> del color elegido.</li>
+  <li>Haga clic en una ficha para quitarla.</li>
+  <li>Arrastre una ficha para moverla.</li>
+  <li>Mover solo el ratón no cambia nada.</li>
+</ul>
+<p>El panel tiene estos controles:</p>
+<table>
+  <tr><th>Control</th><th>Qué hace</th></tr>
+  <tr><td><span class="ui">Clear board</span></td><td>Quita todas las fichas del tablero.</td></tr>
+  <tr><td><span class="ui">Start position</span></td><td>Vuelve a poner las fichas en la posición inicial.</td></tr>
+  <tr><td><span class="ui">Undo</span> y <span class="ui">Redo</span></td><td>Deshacen o rehacen su último cambio.</td></tr>
+  <tr><td>Los dos dados (<span class="ui">Dice:</span>)</td><td>Fijan los dados de la posición. Puede dejar ambos en «-».</td></tr>
+  <tr><td>El jugador con el turno (<span class="ui">On roll:</span>)</td><td>Elige a quién le toca jugar.</td></tr>
+  <tr><td>El cubo (<span class="ui">Cube:</span> valor, <span class="ui">owned by</span> Centre, White o Black)</td><td>Fija el valor del cubo y quién lo posee.</td></tr>
+</table>
+<p>Cada color tiene siempre 15 fichas en total, contando las fichas del tablero y las fichas retiradas. Por eso no puede construir una posición imposible. Si un clic no puede añadir una ficha, aparece un mensaje rojo en el panel.</p>
+<p>El panel tiene dos botones grandes:</p>
+<ul>
+  <li><span class="btn">Back to the game</span> sale de Edit position y recupera la posición original exactamente como estaba.</li>
+  <li><span class="btn primary">Analyze this position</span> reemplaza el partido abierto por la posición editada, así que SHARK le pregunta antes. Si el partido aún no está guardado, puede elegir <span class="ui">Save and analyze</span>. Después SHARK muestra la pista: una pista de jugada si los dos dados están fijados, o una decisión de cubo si no hay dados fijados. En la lista de partidas aparece una fila <em>(set board ...)</em>, como después de <span class="ui">Paste position</span>.</li>
+</ul>
+<p>SHARK comprueba la posición antes de analizarla:</p>
+<ul>
+  <li>Cada bando necesita al menos una ficha en el tablero o en la barra.</li>
+  <li>Los dos dados deben estar fijados, o ninguno.</li>
+  <li>Sin dados, la posición se analiza como una decisión de cubo. Para eso tiene que existir una decisión de cubo. No es posible si el cubo está desactivado, si el partido es a 1 punto, en la partida Crawford, o si el cubo pertenece al otro bando. Entonces <span class="btn primary">Analyze this position</span> aparece en gris, y el mensaje del panel dice por qué.</li>
+</ul>
+<p>Edit position también termina cuando va a <span class="ui">Home</span>, elige algo en la lista de partidas, empieza un partido nuevo, pega una posición o abre un archivo.</p>
 
 <h3 id="panel">El botón Panel</h3>
 <p><span class="ui">Panel</span> oculta o muestra el panel derecho. Cuando el panel está oculto, el tablero tiene más espacio.</p>

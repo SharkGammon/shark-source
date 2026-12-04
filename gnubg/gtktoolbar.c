@@ -327,16 +327,43 @@ ToggleClockwise(GtkToggleAction * action, gpointer UNUSED(user_data))
 
 static int editing = FALSE;
 
+#if GTK_CHECK_VERSION(3,0,0)
+/* Enter edit mode (when not in it), or leave it, back to the game as it was (when in it). */
 extern void
 click_edit(void)
 {
     if (!inCallback) {
-        GtkAction *editstatus = gtk_ui_manager_get_action(puim, "/MainMenu/EditMenu/EditPosition");
-        gtk_toggle_action_set_active(GTK_TOGGLE_ACTION(editstatus), !gtk_toggle_action_get_active(GTK_TOGGLE_ACTION(editstatus)));
+        toolbarwidget *ptw = g_object_get_data(G_OBJECT(pwToolbar), "toolbarwidget");
+
+        if (editing)
+            ToolbarEditStop(TRUE);
+        else if (ptw && ptw->pwEdit)
+            gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(ptw->pwEdit), TRUE);
     }
 }
 
-#if GTK_CHECK_VERSION(3,0,0)
+/* Leave edit mode from the code (the panel's "Back to the game", other windows, navigation, a new match).
+ * fRestore: show the game again as it was; FALSE when the caller shows something else next. */
+extern void
+ToolbarEditStop(int fRestore)
+{
+    toolbarwidget *ptw;
+    BoardData *pbd;
+
+    if (!editing)
+        return;
+    ptw = g_object_get_data(G_OBJECT(pwToolbar), "toolbarwidget");
+    pbd = BOARD(pwBoard)->board_data;
+    editing = FALSE;
+    if (ptw && ptw->pwEdit) {
+        /* untick the toggle (and with it the item in the More menu) without running ToggleEdit again */
+        g_signal_handlers_block_by_func(G_OBJECT(ptw->pwEdit), (gpointer) G_CALLBACK(ToggleEdit), NULL);
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(ptw->pwEdit), FALSE);
+        g_signal_handlers_unblock_by_func(G_OBJECT(ptw->pwEdit), (gpointer) G_CALLBACK(ToggleEdit), NULL);
+    }
+    board_edit_leave(pbd, fRestore);
+}
+
 extern void
 ToggleEdit(GtkWidget *widget, gpointer UNUSED(user_data))
 {
@@ -349,17 +376,28 @@ ToggleEdit(GtkWidget *widget, gpointer UNUSED(user_data))
         active = gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(widget));
 
     if (active) {
+        if (editing)
+            return;
         if (ms.gs == GAME_NONE)
             edit_new(nDefaultLength);
         GTKUndo();
         editing = TRUE;
-    } else {
+        board_edit_enter(pbd);
+    } else if (editing) {
         editing = FALSE;
+        board_edit_leave(pbd, TRUE);        /* back to the game, exactly as it was */
     }
-
-    board_edit(pbd);
 }
 #else
+extern void
+click_edit(void)
+{
+    if (!inCallback) {
+        GtkAction *editstatus = gtk_ui_manager_get_action(puim, "/MainMenu/EditMenu/EditPosition");
+        gtk_toggle_action_set_active(GTK_TOGGLE_ACTION(editstatus), !gtk_toggle_action_get_active(GTK_TOGGLE_ACTION(editstatus)));
+    }
+}
+
 extern void
 ToggleEdit(GtkToggleAction * action, gpointer UNUSED(user_data))
 {
@@ -372,10 +410,11 @@ ToggleEdit(GtkToggleAction * action, gpointer UNUSED(user_data))
          * entering edit mode, should be done before editing is true */
         GTKUndo();
         editing = TRUE;
-    } else
+        board_edit_enter(pbd);
+    } else {
         editing = FALSE;
-
-    board_edit(pbd);
+        board_edit_leave(pbd, TRUE);
+    }
 }
 #endif
 

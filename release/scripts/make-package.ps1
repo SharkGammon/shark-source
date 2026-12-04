@@ -17,7 +17,7 @@ param(
   [string]$Msys     = 'C:\msys64\ucrt64',
   [string]$Exe      = 'C:\TavlaProjesi\speedtest\pgo_final\stage_final\c\TavlaProjesi\install\bin\gnubg.exe',
   [string]$DataDir  = 'C:\TavlaProjesi\install\share\gnubg',
-  [string]$Out      = 'C:\TavlaProjesi\release\Shark-1.0',
+  [string]$Out      = 'C:\TavlaProjesi\release\Shark-1.1',
   [string]$ZipPath  = '',
   [switch]$Zip,
   [bool]$WithAdwaita = $true, [bool]$WithSvg = $true, [switch]$AllLoaders, [switch]$WithLocale
